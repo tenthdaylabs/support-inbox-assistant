@@ -24,6 +24,7 @@ model_engine:
   model: gemini-flash-lite      # one of the keys under "models" below
   timeout_seconds: 45
   temperature: 0
+  est_output_tokens: 350        # used only to estimate the cost of a run before it starts
 
 providers:
   openrouter:
@@ -32,6 +33,8 @@ providers:
     api_style: openai-chat            # OpenAI compatible /chat/completions
     extra_headers:
       X-Title: Support inbox assistant (sample data demo)
+    extra_body:
+      usage: {include: true}          # ask the provider to report the real cost of each call
 
 models:
   gemini-flash-lite:

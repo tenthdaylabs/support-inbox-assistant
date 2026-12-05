@@ -11,5 +11,6 @@ First version.
 - Checks on every reply: order number, owner of the order, amounts, dates, day counts, promises outside the policy,
   risky emails (legal, safety, very angry, refund above the limit), overdue delivery, returns window, low confidence.
 - Outbox of approved replies only (JSON and text), nothing sent, and an audit log of who approved what and what was edited.
+- `scripts/live_eval.py`: cost estimate, daily budget check and a spend ledger before a paid model run.
 - 36 invented sample emails (10 of them a holdout) with ground truth, an evaluation command with dated reports,
   a planted-fault test for the checks, and a batch test page.

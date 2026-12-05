@@ -99,7 +99,11 @@ python scripts/evaluate.py                    # offline engine
 python scripts/evaluate.py --engine model     # language model engine: needs a key and costs money
 ```
 
-This writes `reports/<date>-<engine>.md` and `.json`: category and urgency accuracy, accuracy per detail field, replies
+For a paid run with a spend check first, `scripts/live_eval.py` estimates the cost from the config prices
+(`--dry-run` makes no call and needs no key), stops if it does not fit your daily budget, tries one email, and appends
+the real cost to a CSV ledger you name with `--ledger`.
+
+Both write `reports/<date>-<engine>.md` and `.json`: category and urgency accuracy, accuracy per detail field, replies
 with a wrong or unsupported fact, replies missing a required fact, risky emails flagged, wrong and NOT flagged,
 seconds per email, the planted-fault test, and for the model engine tokens and cost. Failures are listed, not hidden.
 

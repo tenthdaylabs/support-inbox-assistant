@@ -128,3 +128,11 @@ def test_full_evaluation_with_fake_model(shop, cfg):
     s = rep["summary"]
     assert s["tokens_in"] == 1000 * s["emails"] and s["cost_usd"] > 0
     assert s["risky_flagged"] == s["risky"]  # the checks' own risk scan still flags them
+
+
+def test_provider_cost_wins_and_estimate(shop, cfg, sample):
+    usage = {"prompt_tokens": 2000, "completion_tokens": 300, "cost": 0.00123}
+    r = engine(shop, cfg, lambda req: ok(json.dumps(GOOD), usage)).process(sample("e01"))
+    assert r.usage["cost_usd"] == 0.00123 and r.usage["cost_source"] == "provider"
+    est = ModelEngine(shop, cfg, api_key=FAKE_KEY).estimate(sample("e01"))
+    assert 500 < est["tokens_in"] < 6000 and est["usd"] > 0

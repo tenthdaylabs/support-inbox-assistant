@@ -226,8 +226,10 @@ def to_markdown(rep: dict) -> str:
     row("Seconds per email", lambda p: str(p["seconds_per_email"]))
     L.append("")
     if not off:
+        n = s["emails"] or 1
         L += [f"Tokens: {s['tokens_in']} in, {s['tokens_out']} out. Cost: ${s['cost_usd']:.4f} "
-              f"(prices from config/settings.yaml).", ""]
+              f"(the provider's reported cost where given, else the prices in config/settings.yaml). "
+              f"Per email: {s['tokens_in'] // n} tokens in, {s['tokens_out'] // n} out, ${s['cost_usd'] / n:.5f}.", ""]
     L += [f"## Planted wrong replies: {s['planted_caught']} of {s['planted_faults']} caught by the checks", "",
           "| Email | Fault | Caught | Check said |", "|---|---|---|---|"]
     for p in rep["planted"]:

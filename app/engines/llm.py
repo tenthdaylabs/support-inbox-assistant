@@ -83,6 +83,16 @@ class ModelEngine(Engine):
         self._api_key = api_key
         self.label = f"model ({self.model_key})"
 
+    def estimate(self, email: Email) -> dict:
+        """Rough cost of one call before it is made: about 4 characters per input token."""
+        order, how, _ = match_order(email, self.shop)
+        body = self.build_request(email, order, how)
+        tin = len(json.dumps(body, ensure_ascii=False)) // 4
+        tout = int(self.config.get("model_engine", {}).get("est_output_tokens", 350))
+        usd = tin / 1e6 * float(self.model.get("usd_per_million_input", 0)) + \
+            tout / 1e6 * float(self.model.get("usd_per_million_output", 0))
+        return {"tokens_in": tin, "tokens_out": tout, "usd": usd}
+
     def _key(self) -> str:
         if self._api_key:
             return self._api_key
@@ -197,6 +207,12 @@ class ModelEngine(Engine):
         cost = tin / 1e6 * float(self.model.get("usd_per_million_input", 0)) + \
             tout / 1e6 * float(self.model.get("usd_per_million_output", 0))
         usage = {"tokens_in": tin, "tokens_out": tout, "cost_usd": round(cost, 6), "model": self.model["id"]}
+        if isinstance(u.get("cost"), (int, float)):  # the provider's own figure wins over the config prices
+            usage["config_cost_usd"] = usage["cost_usd"]
+            usage["cost_usd"] = round(float(u["cost"]), 6)
+            usage["cost_source"] = "provider"
+        else:
+            usage["cost_source"] = "config prices"
         return Result(category=cat, urgency=urg, details=details, reply=str(raw.get("reply") or ""), reply_kind=kind,
                       engine=self.label, secondary=sec, risk=risk, confidence=conf,
                       order_id=order["id"] if order else None, order_match=how, notes=notes,
