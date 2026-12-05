@@ -12,22 +12,22 @@ from fastapi import Body, FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
-from app import emails as email_io
-from app.checks import run_checks
-from app.config import ROOT, data_dir, load_config, shop_paths
-from app.engines.base import CATEGORIES, CATEGORY_LABELS, DETAIL_FIELDS, RISKS, URGENCIES, get_engine
-from app.shop import Shop
-from app.store import STATUSES, Store
+from support_inbox import emails as email_io
+from support_inbox import mailbox
+from support_inbox.checks import run_checks
+from support_inbox.config import SAMPLES, data_dir, load_config
+from support_inbox.engines.base import CATEGORIES, CATEGORY_LABELS, DETAIL_FIELDS, RISKS, URGENCIES, get_engine
+from support_inbox.shop import make_shop
+from support_inbox.store import STATUSES, Store
 
 STATIC = Path(__file__).parent / "static"
-SAMPLES = ROOT / "samples"
 MAX_BYTES = 2 * 1024 * 1024
 
 
 def create_app(data: Path | None = None) -> FastAPI:
     cfg = load_config()
-    shop = Shop(*shop_paths(cfg))
-    store = Store(data or data_dir())
+    shop = make_shop(cfg)
+    store = Store(data or data_dir(cfg))
     settings = cfg.get("checks", {})
     app = FastAPI(title="Support inbox assistant", docs_url=None, redoc_url=None)
     app.state.store = store
@@ -57,7 +57,7 @@ def create_app(data: Path | None = None) -> FastAPI:
             raise HTTPException(400, str(exc)) from None
         except Exception:
             raise HTTPException(400, "Could not read that file as an email.") from None
-        eid = store.add(name, em.to_dict(), who)
+        eid = store.add(name, em.to_dict(), who)  # files may be added twice on purpose
         return summary(store.get(eid))
 
     def merged(r: dict, edits: dict) -> tuple[dict, dict]:
@@ -97,13 +97,17 @@ def create_app(data: Path | None = None) -> FastAPI:
 
     @app.get("/api/info")
     def info():
-        return {"default_engine": cfg.get("default_engine", "offline"), "shop": shop.name,
+        from support_inbox.engines.base import resolve_engine_name
+        return {"default_engine": cfg.get("default_engine", "auto"), "engine_now": resolve_engine_name(None, cfg),
+                "demo": bool(cfg.get("_demo")), "shop": shop.name,
                 "categories": CATEGORIES, "category_labels": CATEGORY_LABELS, "urgencies": URGENCIES,
                 "risks": RISKS, "detail_fields": DETAIL_FIELDS, "model_name": cfg.get("model_engine", {}).get("model"),
                 "statuses": STATUSES, "refund_limit": settings.get("refund_limit")}
 
     @app.get("/api/samples")
     def samples():
+        if not cfg.get("_demo"):
+            return []  # the sample emails belong to the invented sample shop
         out = []
         for p in sorted((SAMPLES / "truth").glob("*.json")):
             t = json.loads(p.read_text(encoding="utf-8"))
@@ -192,10 +196,50 @@ def create_app(data: Path | None = None) -> FastAPI:
                   "fields_changed": {k: v for k, v in changed.items() if k != "reply"},
                   "open_flags_acknowledged": [f"{c['label']}: {c['message']}" for c in open_flags],
                   "engine": r.get("engine")}
+        mb = mailbox.settings(cfg)
+        draft = None
+        if mb["enabled"] and mb["save_drafts"] and res.get("reply_kind") != "none" and (res.get("reply") or "").strip():
+            e = r["email"]
+            try:
+                folder = mailbox.save_draft(cfg, e["from_name"], e["from_addr"], "Re: " + (e["subject"] or "your message"),
+                                            res["reply"], e.get("message_id") or None)
+                draft = {"saved_to": folder}
+            except mailbox.MailboxError as exc:
+                draft = {"error": str(exc)}
+            detail["draft"] = draft
         store.decide(eid, "Approved", who, res, ck, detail)
         ob = store.write_outbox()
-        return {"status": "Approved", "outbox": ob, "audit": store.audit(eid)[-1],
+        return {"status": "Approved", "outbox": ob, "audit": store.audit(eid)[-1], "draft": draft,
                 "archived": res.get("reply_kind") == "none"}
+
+    @app.get("/api/mailbox")
+    def mailbox_info():
+        mb = mailbox.settings(cfg)
+        return {"enabled": bool(mb["enabled"]), "folder": mb["folder"], "read_only": not mb["mark_as_read"],
+                "save_drafts": bool(mb["save_drafts"]), "drafts_folder": mb["drafts_folder"]}
+
+    @app.post("/api/mailbox/fetch")
+    def mailbox_fetch(who: str = "Reviewer"):
+        mb = mailbox.settings(cfg)
+        if not mb["enabled"]:
+            raise HTTPException(400, "No mailbox is set up. See 'Connect a mailbox' in the README.")
+        try:
+            msgs = mailbox.fetch_unread(cfg)
+        except mailbox.MailboxError as exc:
+            raise HTTPException(502, str(exc)) from None
+        imported = skipped = 0
+        for uid, raw in msgs:
+            try:
+                em = email_io.parse_eml(raw)
+            except Exception:
+                skipped += 1
+                continue
+            if store.has_message(em.message_id):
+                skipped += 1
+                continue
+            store.add(f"{mb['folder']} #{uid}", em.to_dict(), who, source="imap")
+            imported += 1
+        return {"imported": imported, "skipped": skipped, "folder": mb["folder"], "read_only": not mb["mark_as_read"]}
 
     @app.post("/api/emails/{eid}/send-back")
     def send_back(eid: int, payload: dict = Body(...)):
@@ -225,7 +269,7 @@ def create_app(data: Path | None = None) -> FastAPI:
 
     @app.post("/api/evaluate")
     def run_eval(engine: str = "offline"):
-        from app.evaluate import evaluate
+        from support_inbox.evaluate import evaluate
         try:
             return evaluate(engine)
         except Exception as exc:
