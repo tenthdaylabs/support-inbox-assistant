@@ -4,15 +4,101 @@ or fail (the reply is wrong or the email must go to a person).
 """
 from __future__ import annotations
 
+import re
 from datetime import date
 
-from app import facts
-from app.emails import Email
-from app.engines.base import RISKS
-from app.risk import scan
-from app.shop import Shop
+from support_inbox import facts
+from support_inbox.emails import Email
+from support_inbox.engines.base import RISKS
+from support_inbox.risk import scan
+from support_inbox.shop import Shop
 
 NEEDS_ORDER = {"order_status", "refund_return", "billing"}
+CANCEL = re.compile(r"\bcancel", re.I)
+DAMAGE = re.compile(r"\b(broken|damaged?|cracked|crushed|torn)\b", re.I)
+DOUBLE = re.compile(r"\b(twice|two times|double(?:d)? charge|duplicate charge)\b", re.I)
+SHIP = re.compile(r"\bshipping\b", re.I)
+INVOICE = re.compile(r"\b(invoice|gst)\b", re.I)
+SIZE_Q = re.compile(r"\b(size|cm|dimensions?|how big|come in|fit)\b", re.I)
+BULK = re.compile(r"\b(bulk|wholesale)\b", re.I)
+STORE = re.compile(r"\b(shop|store|showroom) in\b", re.I)
+
+
+def required_facts(shop: Shop, o: dict | None, email: Email, cat: str | None, secondary: str | None) -> list[dict]:
+    """The facts a reply in this situation must contain, worked out from the order data and the policy.
+
+    Each item: {"what": words, "any": [text alternatives]} or {"what", "date"} or {"what", "amounts": [...]}.
+    Only situations the data can answer are listed; anything else is left to a person.
+    """
+    req: list[dict] = []
+    on = date.fromisoformat(email.date)
+    text = email.text
+    cats = {c for c in (cat, secondary) if c}
+    prod = shop.find_product(text)
+    if o and "order_status" in cats:
+        req.append({"what": "the order number", "any": [o["id"]]})
+        if o["status"] in ("processing", "dispatched") and o.get("expected"):
+            req.append({"what": "the expected delivery date", "date": o["expected"]})
+        if o["status"] == "dispatched" and o.get("tracking"):
+            req.append({"what": "the tracking number", "any": [o["tracking"]]})
+        if o["status"] in ("delivered", "returned") and o.get("delivered"):
+            req.append({"what": "the delivery date", "date": o["delivered"]})
+    if o and "refund_return" in cats:
+        line = next((it for it in o["items"] if prod and it.get("product") == prod["id"]), o["items"][0] if o["items"] else None)
+        if CANCEL.search(text) and o["status"] == "processing":
+            req.append({"what": "the refund amount", "amounts": [o["total"]]})
+        elif o.get("return_received"):
+            req.append({"what": "the date the return arrived", "date": o["return_received"]})
+            if "cash" in (o.get("payment") or "").lower():
+                req.append({"what": "how a cash on delivery refund is paid", "any": ["UPI", "bank transfer"]})
+        elif line and line.get("sale"):
+            req.append({"what": "the sale item rule", "any": ["exchange", "store credit"]})
+        elif DAMAGE.search(text) and shop.within_damage_window(o, on):
+            req.append({"what": "a request for a photo", "any": ["photo", "picture"]})
+            if line:
+                req.append({"what": "the refund amount if they choose a refund", "amounts": [line["price"] * line["qty"]]})
+        elif o.get("delivered") and o["status"] == "delivered":
+            dl = shop.return_deadline(o)
+            req.append({"what": "the last day of the returns window", "date": dl.isoformat()})
+            if on <= dl and line:
+                req.append({"what": "the refund amount", "amounts": [line["price"] * line["qty"], o["items_total"]]})
+    if o and "billing" in cats:
+        dup = shop.duplicate_charge(o)
+        if DOUBLE.search(text) and dup:
+            req.append({"what": "the duplicate charge", "amounts": [dup]})
+        elif SHIP.search(text) and shop.shipping_charged_in_error(o):
+            req.append({"what": "the shipping fee charged in error", "amounts": [o["shipping_fee"]]})
+        elif INVOICE.search(text):
+            req.append({"what": "the order number", "any": [o["id"]]})
+    if o and "complaint" in cats and o.get("delivered") and o.get("expected") and o["delivered"] > o["expected"]:
+        req.append({"what": "the date it was expected", "date": o["expected"]})
+    if prod and "product_question" in cats:
+        if SIZE_Q.search(text) and prod.get("size"):
+            m = re.search(r"\d+\s*x\s*\d+", prod["size"])
+            req.append({"what": "the size", "any": [m.group(0) if m else prod["size"]]})
+        if not prod.get("in_stock", True):
+            req.append({"what": "that it is out of stock", "any": ["out of stock", "not in stock"]})
+    if "other" in cats:
+        if BULK.search(text):
+            req.append({"what": "where to send bulk orders", "any": [shop.policy.get("other", {}).get("bulk_orders_email", "bulk")]})
+        elif STORE.search(text):
+            req.append({"what": "that the shop sells online only", "any": ["online only", "online"]})
+    return req
+
+
+def missing_facts(req: list[dict], reply: str, on: date) -> list[str]:
+    low = " ".join(reply.lower().split())
+    r_dates = set(facts.dates(reply, on))
+    r_amts = facts.amounts(reply)
+    out = []
+    for f in req:
+        if "any" in f and not any(" ".join(a.lower().split()) in low for a in f["any"]):
+            out.append(f"{f['what']} ({f['any'][0]})")
+        elif "date" in f and date.fromisoformat(f["date"]) not in r_dates:
+            out.append(f"{f['what']} ({facts.fmt_date(f['date'])})")
+        elif "amounts" in f and not any(abs(a - x) < 0.5 for a in r_amts for x in f["amounts"]):
+            out.append(f"{f['what']} ({facts.fmt_money(f['amounts'][0])})")
+    return out
 
 
 def _c(cid: str, label: str, status: str, message: str) -> dict:
@@ -99,7 +185,7 @@ def run_checks(email: Email, result: dict, reply: str, shop: Shop, settings: dic
         return finish(out, risk)
 
     # 3. order numbers in the reply
-    r_nums = facts.order_numbers(reply)
+    r_nums = facts.order_numbers(reply.replace(o["tracking"], " ") if o and o.get("tracking") else reply)
     bad = [n for n in r_nums if n not in nums and (not o or n != o["id"])]
     other = [n for n in r_nums if o and n == o["id"] and nums and n not in nums]
     if bad:
@@ -162,7 +248,20 @@ def run_checks(email: Email, result: dict, reply: str, shop: Shop, settings: dic
                       "Risky emails get a holding reply only. Take out the " + ", ".join(sorted(pr)) +
                       " promise, or make sure a manager agrees."))
 
-    # 8. situations a person should decide
+    if result.get("reply_kind") == "holding" and not risk:
+        out.append(_c("holding", "Holding reply", "warn",
+                      "The engine only wrote a holding reply. A person needs to write the real answer."))
+
+    # 8. completeness: the facts this situation needs must be in the reply (holding replies are exempt)
+    if result.get("reply_kind") == "draft" and not risk:
+        miss = missing_facts(required_facts(shop, o, email, cat, result.get("secondary")), reply, on)
+        if miss:
+            out.append(_c("complete", "Reply leaves out a fact", "warn",
+                          "The data has these facts, but the reply does not say them: " + "; ".join(miss) + "."))
+        else:
+            out.append(_c("complete", "Complete", "pass", "Every fact this situation needs is in the reply."))
+
+    # 9. situations a person should decide
     if o and o["status"] == "dispatched" and o.get("expected") and date.fromisoformat(o["expected"]) < on:
         out.append(_c("overdue", "Delivery overdue", "warn",
                       f"Expected on {facts.fmt_date(o['expected'])}, not delivered yet. A person should check with the courier."))
@@ -172,7 +271,7 @@ def run_checks(email: Email, result: dict, reply: str, shop: Shop, settings: dic
                       f"Delivered {facts.fmt_date(o['delivered'])}, window closed {facts.fmt_date(shop.return_deadline(o))}. "
                       f"A person decides on any exception."))
 
-    # 9. confidence
+    # 10. confidence
     conf = result.get("confidence") or {}
     lows = [k for k, v in conf.items() if isinstance(v, (int, float)) and v < low]
     if lows:

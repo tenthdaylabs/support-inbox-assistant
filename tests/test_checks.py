@@ -1,6 +1,6 @@
-from app.checks import run_checks
-from app.engines.offline import OfflineEngine
-from app.evaluate import PLANTED, planted_test
+from support_inbox.checks import run_checks
+from support_inbox.engines.offline import OfflineEngine
+from support_inbox.evaluate import PLANTED, planted_test
 
 
 def result(eng, e):

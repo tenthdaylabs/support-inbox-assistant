@@ -10,10 +10,10 @@ import re
 import time
 from datetime import date
 
-from app import facts
-from app.emails import Email
-from app.engines.base import Engine, Result, match_order
-from app.risk import scan
+from support_inbox import facts
+from support_inbox.emails import Email
+from support_inbox.engines.base import Engine, Result, match_order
+from support_inbox.risk import scan
 
 # (pattern, weight). Hindi words are written the way people type them in Latin letters.
 RULES: dict[str, list[tuple[str, float]]] = {
@@ -93,6 +93,7 @@ def customer_name(email: Email) -> str | None:
 
 class OfflineEngine(Engine):
     name = "offline"
+    label = "offline"
 
     def process(self, email: Email) -> Result:
         t0 = time.perf_counter()
@@ -113,7 +114,8 @@ class OfflineEngine(Engine):
         order, how, nums = match_order(email, self.shop)
         prod = self.shop.find_product(text)
         amts = facts.amounts(email.body)
-        dts = facts.dates(email.body, date.fromisoformat(email.date))
+        dts = facts.dates(email.body, date.fromisoformat(email.date)) or \
+            facts.relative_dates(email.body, date.fromisoformat(email.date))
         details = {
             "customer_name": customer_name(email),
             "order_number": nums[0] if nums else None,
@@ -163,16 +165,18 @@ class OfflineEngine(Engine):
     def _hours(self) -> str:
         return self.shop.policy["shop"]["contact_hours"]
 
-    def _wrap(self, name: str | None, paras: list[str], holding: bool = False) -> str:
+    def _wrap(self, name: str | None, paras: list[str], holding: bool = False, opening: str | None = None) -> str:
         first = (name or "").split()[0] if name else ""
         hi = f"Hi {first}," if first else "Hello,"
+        if opening:
+            paras = [opening, *paras]
         sig = self.shop.policy["shop"]["signature"]
         end = (f"We answer {self._hours()}." if holding else
                f"If anything is unclear, just reply to this email. We answer {self._hours()}.")
         return "\n\n".join([hi, *paras, end, f"Warm regards,\n{sig}"])
 
-    def holding_reply(self, email: Email, details: dict, risk: dict, prod: dict | None) -> str:
-        paras = ["Thank you for writing to us, and I am sorry for the trouble this has caused."]
+    def holding_reply(self, email: Email, details: dict, risk: dict, prod: dict | None, opening: str | None = None) -> str:
+        paras = [opening or "Thank you for writing to us, and I am sorry for the trouble this has caused."]
         if "safety" in risk:
             what = f"the {prod['name'].lower()}" if prod else "the product"
             paras.append(f"For your safety, please stop using {what} and keep it unplugged and away from children "
@@ -181,7 +185,7 @@ class OfflineEngine(Engine):
         return self._wrap(details.get("customer_name"), paras, holding=True)
 
     def draft(self, email: Email, cat: str, secondary: str | None, order: dict | None, how: str, nums: list[str],
-              prod: dict | None, details: dict) -> tuple[str, float, list[str]]:
+              prod: dict | None, details: dict, opening: str | None = None) -> tuple[str, float, list[str]]:
         paras, notes, conf = [], [], 0.85
         on = date.fromisoformat(email.date)
         missing = [n for n in nums if not self.shop.order(n)]
@@ -209,7 +213,7 @@ class OfflineEngine(Engine):
         if len(paras) == 0 or (cat == "other" and not paras):
             paras.append("Thank you for writing to us. A person from our team will reply to you.")
             conf = 0.5
-        return self._wrap(details.get("customer_name"), paras), conf, notes
+        return self._wrap(details.get("customer_name"), paras, opening=opening), conf, notes
 
     # one paragraph per category
 
@@ -341,6 +345,6 @@ class OfflineEngine(Engine):
         if STORE.search(email.text):
             return "We sell online only, so there is no physical store you can visit. " \
                    "Every product page has the size and care details."
-        if THANKS.search(email.text):
+        if THANKS.search(email.text) and "?" not in email.body:  # a question is not a thank you note
             return "Thank you so much for taking the time to write. It means a lot to our small team."
         return ""

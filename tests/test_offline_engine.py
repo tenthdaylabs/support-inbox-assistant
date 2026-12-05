@@ -1,6 +1,6 @@
 import pytest
 
-from app.engines.offline import OfflineEngine
+from support_inbox.engines.offline import OfflineEngine
 
 
 @pytest.fixture
