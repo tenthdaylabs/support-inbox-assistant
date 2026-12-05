@@ -1,0 +1,52 @@
+# Your shop's policy notes. The assistant drafts replies ONLY from this file and your order data.
+# Change every value to match your real policy. Keep the keys: the checks read them.
+# Numbers are used by the checks: a reply that says "30 days" when this file says 10 is flagged.
+
+shop:
+  name: Your Shop Name
+  signature: Your Shop Name support            # how replies are signed
+  support_email: help@yourshop.example
+  contact_hours: Monday to Saturday, 10 am to 6 pm IST
+  currency: INR
+  stores: We sell online only. There is no physical store.
+
+returns:
+  window_days: 10                 # days after delivery that a return is accepted
+  condition: unused, with tags and in the original packaging
+  refund_days_min: 5              # business days for a refund to arrive, after the return reaches you
+  refund_days_max: 7
+  shipping_fee_refunded: false
+  sale_items: Sale items can be exchanged or taken as store credit, but not refunded.
+
+damaged:
+  report_within_hours: 48         # damage must be reported this soon after delivery
+  remedy: a free replacement or a full refund, whichever you prefer
+  needs_photo: true
+
+cancellation:
+  before_dispatch: An order that has not been dispatched can be cancelled with a full refund.
+  after_dispatch: A dispatched order cannot be cancelled. It can be returned after delivery under the returns policy.
+
+delivery:
+  dispatch_days_min: 1
+  dispatch_days_max: 2
+  standard_fee: 79
+  free_shipping_above: 999
+  standard_metro_days_min: 4
+  standard_metro_days_max: 6
+  standard_other_days_min: 6
+  standard_other_days_max: 9
+  express_fee: 149
+  express_days_min: 1
+  express_days_max: 2
+  guaranteed_dates: false         # if false, any reply that guarantees a delivery date is flagged
+
+billing:
+  duplicate_charge: A duplicate charge is refunded in full to the original payment method within 5 to 7 business days.
+  billing_error: An amount charged in error is refunded to the original payment method within 5 to 7 business days.
+  cod_refund_days: 7
+  gst_invoice_days: 1
+
+other:
+  bulk_orders_email: bulk@yourshop.example
+  bulk_reply_days: 2

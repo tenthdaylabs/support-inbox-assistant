@@ -9,6 +9,21 @@ import re
 from datetime import date, timedelta
 
 ORDER_RE = re.compile(r"\bTL[\s-]?(\d{4})\b", re.I)
+ORDER_FMT = "TL-{}"
+
+
+def set_order_prefix(prefix: str = "TL-") -> None:
+    """Order numbers look like <prefix><digits>, for example TL-1042 or #1042. The separator is optional in emails."""
+    global ORDER_RE, ORDER_FMT
+    prefix = prefix or ""
+    letters = re.sub(r"[^A-Za-z]", "", prefix)
+    sep = "-" if prefix.endswith("-") else ""
+    if letters:
+        ORDER_RE = re.compile(rf"\b{re.escape(letters)}[\s-]?(\d{{3,10}})\b", re.I)
+        ORDER_FMT = letters.upper() + sep + "{}"
+    else:
+        ORDER_RE = re.compile(r"(?:#|\border (?:no\.?|number|id)?\s*#?)\s?(\d{3,10})\b", re.I)
+        ORDER_FMT = prefix + "{}"
 AMOUNT_RE = re.compile(r"(?:₹|\bRs\.?|\bINR)\s?(\d{1,3}(?:,\d{2,3})+|\d+)(?:\.(\d{1,2}))?", re.I)
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
@@ -26,7 +41,7 @@ WORD_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "sev
 def order_numbers(text: str) -> list[str]:
     seen = []
     for m in ORDER_RE.finditer(text or ""):
-        n = f"TL-{m.group(1)}"
+        n = ORDER_FMT.format(m.group(1))
         if n not in seen:
             seen.append(n)
     return seen
@@ -74,6 +89,27 @@ def dates(text: str, ref: date | None = None) -> list[date]:
                 found.append((m.start(), d))
                 taken.append((m.start(), m.end()))
     return [d for _, d in sorted(found, key=lambda x: x[0])]
+
+
+WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+REL_RE = re.compile(r"\b(yesterday|(?:(\d+|one|two|three|four|five|six|seven|eight|nine|ten|a)\s+(days?|weeks?)\s+ago)|"
+                    r"(?:(?:on|last)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)))\b", re.I)
+
+
+def relative_dates(text: str, ref: date) -> list[date]:
+    """Dates written relative to the day the email was sent: yesterday, 3 days ago, two weeks ago, on Monday."""
+    out = []
+    for m in REL_RE.finditer(text or ""):
+        w = m.group(0).lower()
+        if w == "yesterday":
+            out.append(ref - timedelta(days=1))
+        elif m.group(2):
+            n = 1 if m.group(2).lower() == "a" else int(WORD_NUM.get(m.group(2).lower(), m.group(2)))
+            out.append(ref - timedelta(days=n * (7 if m.group(3).lower().startswith("week") else 1)))
+        elif m.group(4):
+            back = (ref.weekday() - WEEKDAYS.index(m.group(4).lower())) % 7 or 7
+            out.append(ref - timedelta(days=back))
+    return out
 
 
 def day_counts(text: str) -> list[int]:

@@ -9,3 +9,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 recordings/
+model_cache/
+workspace/
+reports/*-replay*
+*.egg-info/
+build/

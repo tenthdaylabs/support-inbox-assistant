@@ -22,6 +22,7 @@ class Email:
     sent_at: str       # full timestamp as written in the email, or ""
     body: str
     to: str = ""
+    message_id: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -74,7 +75,8 @@ def parse_eml(raw: bytes) -> Email:
         body = re.sub(r"<[^>]+>", "", body)
     d, full = _date_parts(str(msg.get("Date", "")))
     return Email(from_name=name.strip(), from_addr=addr.strip().lower(), subject=str(msg.get("Subject", "")).strip(),
-                 date=d, sent_at=full, body=_clean_body(body), to=str(msg.get("To", "")))
+                 date=d, sent_at=full, body=_clean_body(body), to=str(msg.get("To", "")),
+                 message_id=str(msg.get("Message-ID", "")).strip())
 
 
 def parse_json(raw: bytes) -> Email:
@@ -91,7 +93,8 @@ def parse_json(raw: bytes) -> Email:
         name = name or n2
     d, full = _date_parts(str(j.get("date") or ""))
     return Email(from_name=name.strip(), from_addr=frm.strip().lower(), subject=str(j.get("subject") or "").strip(),
-                 date=d, sent_at=full, body=_clean_body(str(j["body"])), to=str(j.get("to") or ""))
+                 date=d, sent_at=full, body=_clean_body(str(j["body"])), to=str(j.get("to") or ""),
+                 message_id=str(j.get("message_id") or ""))
 
 
 def load_bytes(raw: bytes, file_name: str) -> Email:

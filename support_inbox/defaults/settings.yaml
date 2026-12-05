@@ -1,15 +1,37 @@
-# Support inbox assistant: engines, checks and model settings.
+# Support inbox assistant settings (built-in demo: the invented sample shop).
+# `support-inbox init` writes a commented copy of this file into your own workspace folder.
 # This is the only file that names a provider, a model or a price.
 # Prices were checked on 2026-12-05 from the provider's public model pages
 # (https://openrouter.ai/models). They change: check again before you rely on them.
 
-# Engine used to read and draft: "offline" (rules, no key, no network) or "model".
-default_engine: offline
+# Engine used to read and draft:
+#   auto     - "combined" when the model key is set, otherwise "offline"
+#   offline  - keyword rules and templates, no key, nothing leaves the machine
+#   combined - the model sorts the email and writes the opening line; every fact is filled in by code
+#   model    - the model writes the whole reply (kept for comparison; it leaves facts out more often)
+default_engine: auto
 
-# Your shop's facts. Draft replies may only use what is in these two files.
+# Your shop's facts. Draft replies may only use what is in these files.
 shop:
-  policy_file: samples/shop/policy.yaml
-  orders_file: samples/shop/orders.json
+  policy_file: ../samples/shop/policy.yaml
+  orders_file: ../samples/shop/orders.json     # .json like the sample, or .csv with orders_columns below
+  products_file:                               # .csv; not needed when orders_file is the sample .json
+  order_prefix: TL-                            # order numbers look like TL-1042 (the hyphen is optional in emails)
+
+# Mailbox (optional). Read only by default: unread mail is read with PEEK, nothing is marked, moved or deleted.
+# Credentials come only from environment variables or the system keyring, never from this file.
+mailbox:
+  enabled: false
+  host_env: SIA_IMAP_HOST
+  port: 993
+  ssl: true
+  user_env: SIA_IMAP_USER
+  password_env: SIA_IMAP_PASSWORD
+  folder: INBOX
+  max_messages: 50
+  mark_as_read: false          # true: set the Seen flag on mail that was imported
+  save_drafts: false           # true: an approved reply is also saved to the Drafts folder (IMAP APPEND). Never sent.
+  drafts_folder: Drafts
 
 # Checks (the trust layer)
 checks:
@@ -25,6 +47,8 @@ model_engine:
   timeout_seconds: 45
   temperature: 0
   est_output_tokens: 350        # used only to estimate the cost of a run before it starts
+  cache: "off"                  # off, record (save every model response) or replay (use saved responses, no calls)
+  # Saved responses go to <data folder>/model_cache. SIA_MODEL_CACHE and SIA_MODEL_CACHE_DIR override both.
 
 providers:
   openrouter:

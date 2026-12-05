@@ -1,0 +1,4 @@
+order_id,customer_name,customer_email,order_date,status,product,quantity,unit_price,sale_item,shipping_fee,order_total,payment_method,charges,dispatched_date,expected_date,delivered_date,courier,tracking_number,return_received_date
+EX-1001,Example Customer,customer@example.com,2026-12-01,dispatched,Example product,1,1450,no,0,1450,UPI,1450,2026-12-02,2026-12-08,,Example Courier,EX123456,
+EX-1002,Another Customer,another@example.com,2026-11-20,delivered,Example product,1,1450,no,0,2049,Card,2049,2026-11-21,2026-11-26,2026-11-25,Example Courier,EX123457,
+EX-1002,Another Customer,another@example.com,2026-11-20,delivered,Second product,1,599,yes,0,2049,Card,2049,2026-11-21,2026-11-26,2026-11-25,Example Courier,EX123457,

@@ -1,5 +1,8 @@
 #!/usr/bin/env sh
-# Start the support inbox assistant: creates .venv on first run, installs requirements, starts the app.
+# Start the support inbox assistant: creates .venv on first run, installs it, starts the app.
+# With no argument it runs the demo on the invented sample shop. Give a workspace folder to use your own data:
+#   ./run.sh                  demo
+#   ./run.sh my-shop          your workspace (make one with: .venv/bin/support-inbox init my-shop)
 set -e
 cd "$(dirname "$0")"
 PY="${PYTHON:-python3}"
@@ -7,7 +10,9 @@ if [ ! -d .venv ]; then
   "$PY" -m venv .venv
 fi
 .venv/bin/python -m pip install --quiet --upgrade pip
-.venv/bin/python -m pip install --quiet -r requirements.txt
-PORT="${PORT:-8000}"
-echo "Support inbox assistant: open http://127.0.0.1:$PORT  (Ctrl+C to stop)"
-exec .venv/bin/python -m uvicorn --factory app.main:create_app --host 127.0.0.1 --port "$PORT"
+.venv/bin/python -m pip install --quiet -e .
+if [ -n "$1" ]; then
+  exec .venv/bin/support-inbox serve "$1"
+else
+  exec .venv/bin/support-inbox demo
+fi

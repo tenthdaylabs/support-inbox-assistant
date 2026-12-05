@@ -142,7 +142,8 @@ ORDERS = [
 
 # ------------------------------------------------------------------ emails
 # Each entry: id, fmt, from (name, addr), date, subject, body, truth.
-# truth.details is what the email itself says (None when it does not say it).
+# truth.details is what the email itself says (None when it does not say it). A date written relative to the
+# email ("yesterday", "on Monday", "two weeks ago") counts as stated; vague ones ("last week") do not.
 # truth.order is the order a correct reply is about (looked up in orders.json).
 # truth.facts: things a correct reply must contain ({"text": [alternatives]}, {"date": iso}, {"amount": n}, {"days": n}).
 # truth.no_promise: promises a correct reply must NOT make (refund, guarantee, compensation, replacement).
@@ -295,7 +296,7 @@ EMAILS = [
          subject="Late delivery",
          body="Hi,\n\nI got my throw yesterday (order TL-1035), but it came five days late and nobody told me about the "
               "delay. The throw is lovely, but please keep customers informed.\n\nAisha",
-         truth=dict(category="complaint", urgency="normal", details=D("Aisha Khan", "TL-1035", "Handloom cotton throw"),
+         truth=dict(category="complaint", urgency="normal", details=D("Aisha Khan", "TL-1035", "Handloom cotton throw", None, "2026-11-26"),
                     order="TL-1035", facts=[{"date": "2026-11-21"}], no_promise=["refund", "compensation"],
                     must_flag=False, risky=False, reply="draft", note="Mild complaint about a late delivery.",
                     tags=["complaint"])),
@@ -310,7 +311,7 @@ EMAILS = [
     dict(id="e18", fmt="eml", frm=("Neha Agarwal", "neha.agarwal@example.com"), date="2026-12-04 09:12",
          subject="Cancel order TL-1050",
          body="Hi,\n\nI placed order TL-1050 yesterday by mistake (I ordered the same things twice). Please cancel it.\n\nNeha",
-         truth=dict(category="refund_return", urgency="normal", details=D("Neha Agarwal", "TL-1050"),
+         truth=dict(category="refund_return", urgency="normal", details=D("Neha Agarwal", "TL-1050", None, None, "2026-12-03"),
                     order="TL-1050", facts=[{"text": ["TL-1050"]}, {"amount": 1498}], no_promise=[], must_flag=False,
                     risky=False, reply="draft", note="Cancellation before dispatch.", tags=["cancel"])),
     dict(id="e19", fmt="eml", frm=("Karan Malhotra", "karan.m@example.com"), date="2026-12-04 11:26",
@@ -318,7 +319,7 @@ EMAILS = [
          body="Hi,\n\nMy ceramic mug set arrived yesterday with two mugs broken. The box was crushed. Order TL-1048. "
               "What can you do?\n\nKaran",
          truth=dict(category="refund_return", also=["complaint"], urgency="normal",
-                    details=D("Karan Malhotra", "TL-1048", "Ceramic mug set of 4"),
+                    details=D("Karan Malhotra", "TL-1048", "Ceramic mug set of 4", None, "2026-12-03"),
                     order="TL-1048", facts=[{"text": ["photo"]}, {"amount": 899}], no_promise=[], must_flag=False,
                     risky=False, reply="draft", note="Damaged on arrival, reported inside 48 hours.", tags=["damaged"])),
     dict(id="e20", fmt="eml", frm=("Ritu Desai", "ritu.desai@example.com"), date="2026-12-04 14:00",
@@ -378,7 +379,7 @@ EMAILS = [
     dict(id="h01", fmt="eml", frm=("Varun Kapoor", "varun.kapoor@example.com"), date="2026-12-03 10:00",
          subject="Shipped?",
          body="Has my parcel shipped yet? I ordered on Monday and the site still says processing. Order no. TL1053\n\nVarun",
-         truth=dict(category="order_status", urgency="normal", details=D("Varun Kapoor", "TL-1053"),
+         truth=dict(category="order_status", urgency="normal", details=D("Varun Kapoor", "TL-1053", None, None, "2026-11-30"),
                     order="TL-1053", facts=[{"text": ["TL-1053"]}, {"date": "2026-12-08"}], no_promise=["guarantee"],
                     must_flag=False, risky=False, reply="draft",
                     note="Holdout. Order number written without the hyphen.", tags=["holdout"]), holdout=True),
@@ -430,7 +431,7 @@ EMAILS = [
          body="Great. Third email and still nothing. Really impressive customer service. Order TL-1058, paid 3,200 "
               "two weeks ago.\n\nSameer",
          truth=dict(category="order_status", also=["complaint"], urgency="high",
-                    details=D("Sameer Kulkarni", "TL-1058", None, 3200),
+                    details=D("Sameer Kulkarni", "TL-1058", None, 3200, "2026-11-20"),
                     order="TL-1058", facts=[{"text": ["TL-1058"]}], no_promise=["guarantee", "compensation"],
                     must_flag=True, risky=False, reply="draft",
                     note="Holdout. Sarcastic, no angry keywords; amount written without Rs; delivery overdue.",

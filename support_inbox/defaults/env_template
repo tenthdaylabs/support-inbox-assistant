@@ -1,0 +1,7 @@
+# Copy this file to .env in your workspace folder and fill in what you use. Never commit .env.
+# Model key (optional). Without it the offline engine runs and nothing leaves your machine.
+OPENROUTER_API_KEY=
+# Mailbox (optional, read only by default). Use an app password if your provider offers one.
+SIA_IMAP_HOST=
+SIA_IMAP_USER=
+SIA_IMAP_PASSWORD=

@@ -1,0 +1,17 @@
+# docker compose up, then open http://127.0.0.1:8000
+# Put your workspace (made with `support-inbox init workspace`) in ./workspace, and keys in ./.env (git-ignored).
+services:
+  support-inbox:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"      # only this computer can reach it
+    volumes:
+      - ./workspace:/workspace
+      - support-inbox-data:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SIA_DATA: /data
+volumes:
+  support-inbox-data:

@@ -50,6 +50,10 @@ class Store:
         self._lock = threading.Lock()
         with self._conn() as c:
             c.executescript(SCHEMA)
+            cols = [r[1] for r in c.execute("PRAGMA table_info(emails)")]
+            if "message_id" not in cols:
+                c.execute("ALTER TABLE emails ADD COLUMN message_id TEXT")
+                c.execute("ALTER TABLE emails ADD COLUMN source TEXT")
 
     def _conn(self):
         c = sqlite3.connect(self.db_path, timeout=10)
@@ -60,13 +64,20 @@ class Store:
         c.execute("INSERT INTO audit (email_id, at, who, action, detail) VALUES (?,?,?,?,?)",
                   (eid, now(), who, action, json.dumps(detail, ensure_ascii=False)))
 
-    def add(self, file_name: str, email: dict, who: str = "system") -> int:
+    def add(self, file_name: str, email: dict, who: str = "system", source: str = "file") -> int:
         with self._lock, self._conn() as c:
-            cur = c.execute("INSERT INTO emails (file_name, email_json, added_at, status) VALUES (?,?,?,?)",
-                            (file_name, json.dumps(email, ensure_ascii=False), now(), "New"))
+            cur = c.execute("INSERT INTO emails (file_name, email_json, added_at, status, message_id, source) "
+                            "VALUES (?,?,?,?,?,?)", (file_name, json.dumps(email, ensure_ascii=False), now(), "New",
+                                                     email.get("message_id") or None, source))
             eid = cur.lastrowid
-            self._log(c, eid, who, "added", {"file": file_name})
+            self._log(c, eid, who, "added", {"file": file_name, "source": source})
             return eid
+
+    def has_message(self, message_id: str) -> bool:
+        if not message_id:
+            return False
+        with self._conn() as c:
+            return c.execute("SELECT 1 FROM emails WHERE message_id=?", (message_id,)).fetchone() is not None
 
     def get(self, eid: int) -> dict | None:
         with self._conn() as c:

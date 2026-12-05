@@ -18,7 +18,7 @@ let INFO = null;
 const who = $("#who");
 who.value = localStorage.getItem("sia_who") || "";
 who.addEventListener("input", () => localStorage.setItem("sia_who", who.value.trim()));
-const engineChoice = () => localStorage.getItem("sia_engine") || (INFO && INFO.default_engine) || "offline";
+const engineChoice = () => localStorage.getItem("sia_engine") || "auto";
 const catLabel = (c) => (INFO && INFO.category_labels[c]) || c || "";
 
 async function api(path, opts = {}) {
@@ -56,7 +56,7 @@ let listFilter = "All";
 
 async function showInbox() {
   setNav("inbox");
-  const [inbox, samples] = await Promise.all([api("/api/emails"), api("/api/samples")]);
+  const [inbox, samples, mb] = await Promise.all([api("/api/emails"), api("/api/samples"), api("/api/mailbox")]);
   const rows = inbox.body.emails;
   const counts = inbox.body.counts;
   const tabs = ["All", ...INFO.statuses];
@@ -72,14 +72,17 @@ async function showInbox() {
       <input id="file" type="file" accept=".eml,.json" multiple hidden></div>
     </div>
     <div class="card samplepick">
-      <b>Or pick a sample email</b>
+      ${mb.body.enabled ? `<b>Your mailbox</b>
+      <p class="meta" style="margin:0">Folder ${esc(mb.body.folder)}, ${mb.body.read_only ? "read only: nothing is marked, moved or deleted" : "imported mail is marked as read"}.${mb.body.save_drafts ? ` Approved replies are also saved to ${esc(mb.body.drafts_folder)}. Never sent.` : ""}</p>
+      <div class="row"><button class="btn" id="fetchmail">Fetch unread mail</button><span class="meta" id="fetchres"></span></div>` : ""}
+      ${samples.body.length ? `<b>${mb.body.enabled ? "Or try" : "Or pick"} a sample email</b>
       <select id="sample" aria-label="Sample email">${samples.body.map((s) => `<option value="${esc(s.id)}">${esc(s.id)}: ${esc(s.note)}</option>`).join("")}</select>
-      <div class="row">
-        <button class="btn" id="addsample">Add and draft</button>
-        <label class="engine">Engine <select id="engine">
+      <div class="row"><button class="btn" id="addsample">Add and draft</button></div>` : ""}
+      <label class="engine">Engine <select id="engine">
+          <option value="auto">automatic (${esc(INFO.engine_now)})</option>
           <option value="offline">offline rules (no key)</option>
-          <option value="model">language model (needs a key)</option></select></label>
-      </div>
+          <option value="combined">model sorts, code fills facts</option>
+          <option value="model">model writes the reply</option></select></label>
     </div>
   </section>
   <div class="tabs">${tabs.map((t) => `<button class="tab ${t === listFilter ? "on" : ""}" data-tab="${esc(t)}">${esc(t)}<b>${t === "All" ? rows.length : counts[t] || 0}</b></button>`).join("")}</div>
@@ -97,7 +100,17 @@ async function showInbox() {
   $("#engine").addEventListener("change", (e) => localStorage.setItem("sia_engine", e.target.value));
   $$(".tab").forEach((b) => b.addEventListener("click", () => { listFilter = b.dataset.tab; showInbox(); }));
   $$("tr.click").forEach((tr) => tr.addEventListener("click", () => (location.hash = `#/email/${tr.dataset.id}`)));
-  $("#addsample").addEventListener("click", async () => {
+  if ($("#fetchmail")) $("#fetchmail").addEventListener("click", async () => {
+    $("#fetchmail").disabled = true;
+    $("#fetchres").textContent = "Reading the mailbox...";
+    const r = await api(`/api/mailbox/fetch?who=${encodeURIComponent(who.value.trim() || "Reviewer")}`, { method: "POST" });
+    $("#fetchmail").disabled = false;
+    if (!r.ok) { $("#fetchres").textContent = r.body?.detail || "Could not read the mailbox."; return; }
+    sessionStorage.setItem("sia_fetch", `${r.body.imported} new, ${r.body.skipped} already here or unreadable.`);
+    showInbox();
+  });
+  if (sessionStorage.getItem("sia_fetch") && $("#fetchres")) { $("#fetchres").textContent = sessionStorage.getItem("sia_fetch"); sessionStorage.removeItem("sia_fetch"); }
+  if ($("#addsample")) $("#addsample").addEventListener("click", async () => {
     const b = $("#addsample");
     b.disabled = true;
     const r = await api(`/api/samples/${$("#sample").value}?who=${encodeURIComponent(who.value.trim() || "Reviewer")}`, { method: "POST" });
@@ -189,7 +202,8 @@ function renderEmail(fresh) {
   const done = CUR.status === "Approved" || CUR.status === "Sent back";
   view.innerHTML = `
   <div class="rhead"><a class="btn ghost small" href="#/">Back</a><h1>${esc(e.subject || "(no subject)")}</h1>${pill(CUR.status)}
-    ${res ? `<span class="meta">${esc(res.engine)} engine, ${Number(res.seconds || 0).toFixed(3)} s</span>` : ""}</div>
+    ${res ? `<span class="meta">Engine: ${esc(res.engine)}, ${Number(res.seconds || 0).toFixed(3)} s</span>` : ""}</div>
+  ${res && res.replay ? `<div class="replayband" id="replayband">${esc(res.replay)}. No model was called just now.</div>` : ""}
   <div class="review">
     <div class="mail">
       <div class="card mailcard"><div class="mailhead">
@@ -271,6 +285,8 @@ function approvedHtml() {
     ${spam ? "No reply, nothing in the outbox." : `The reply is in the outbox: <code>data/outbox/outbox.txt</code> and <code>outbox.json</code>. <b>Nothing was sent.</b>`}
     ${d.reply_edited ? `<br>Reply edited by hand (${d.lines_changed.length} lines changed).` : ""}
     ${d.open_flags_acknowledged && d.open_flags_acknowledged.length ? `<br>Approved with ${d.open_flags_acknowledged.length} open ${d.open_flags_acknowledged.length === 1 ? "check" : "checks"}, recorded in the audit log.` : ""}
+    ${d.draft && d.draft.saved_to ? `<br>Also saved to <b>${esc(d.draft.saved_to)}</b> in your mailbox as a draft. Not sent.` : ""}
+    ${d.draft && d.draft.error ? `<br>Could not save the draft in your mailbox: ${esc(d.draft.error)}` : ""}
     ${spam ? "" : `<br><a href="#/outbox">Open the outbox</a>`}</div>`;
 }
 
@@ -331,7 +347,10 @@ async function showBatch() {
   view.innerHTML = `<h1>Batch test</h1>
   <p class="sub">Runs an engine on every sample email and compares the result with the known right answer. It also plants wrong replies to see if the checks catch them. Nothing is added to the inbox.</p>
   <div class="row" style="margin-bottom:12px"><button class="btn" id="run">Run all samples</button>
-    <label class="engine">Engine <select id="beng"><option value="offline">offline rules (no key)</option><option value="model">language model (needs a key, costs money)</option></select></label></div>
+    <label class="engine">Engine <select id="beng"><option value="auto">automatic (${esc(INFO.engine_now)})</option>
+          <option value="offline">offline rules (no key)</option>
+          <option value="combined">model sorts, code fills facts</option>
+          <option value="model">model writes the reply</option></select></label></div>
   <div id="bout"></div>`;
   $("#beng").value = engineChoice();
   $("#run").addEventListener("click", async () => {
@@ -348,6 +367,7 @@ function renderBatch(rep) {
   const s = rep.summary, ho = rep.holdout;
   const tile = (n, d, l, dark) => `<div class="stat ${dark ? "dark" : ""}"><div class="n">${n}${d != null ? `<small>/${d}</small>` : ""}</div><div class="l">${l}</div></div>`;
   $("#bout").innerHTML = `
+  ${rep.replay ? `<div class="replayband">${esc(rep.replay)}. Model ${esc(rep.model || "")}, prompt ${esc(rep.prompt_version || "")}. No model was called for this run.</div>` : ""}
   ${rep.engine === "offline" ? `<div class="caveat"><b>Best case.</b> The offline rules and these samples were written by the same person, and the rules were tuned on e01 to e26.
     Only the holdout (h01 to h10, marked with a green edge) was not used for tuning: category right on ${ho.category_right} of ${ho.emails} there. Expect lower numbers on real email.</div>` : ""}
   <div class="stats">
@@ -358,7 +378,7 @@ function renderBatch(rep) {
     ${tile(s.planted_caught, s.planted_faults, "planted wrong replies caught by the checks")}
     ${tile(s.wrong_not_flagged, null, "wrong and NOT flagged", true)}
   </div>
-  <p class="meta">${esc(rep.engine)} engine, ${s.seconds_per_email} s per email, ${s.must_flag_flagged} of ${s.must_flag} emails that need a person were flagged, ${s.flagged_not_needed} flagged though not needed.${s.cost_usd ? ` Cost $${s.cost_usd.toFixed(4)}.` : ""}</p>
+  <p class="meta">Engine: ${esc(rep.engine)}, ${s.seconds_per_email} s per email, ${s.must_flag_flagged} of ${s.must_flag} emails that need a person were flagged, ${s.flagged_not_needed} flagged though not needed.${s.cost_usd ? ` Cost $${s.cost_usd.toFixed(4)}.` : ""}</p>
   <div class="card" style="padding:0"><table class="res"><colgroup><col style="width:56px"><col style="width:23%"><col style="width:16%"><col style="width:72px"><col></colgroup>
   <thead><tr><th>Email</th><th>Category</th><th>Urgency</th><th>Flagged</th><th>Result</th></tr></thead><tbody>
   ${rep.emails.map((r, i) => {
