@@ -1,0 +1,54 @@
+# Support inbox assistant: engines, checks and model settings.
+# This is the only file that names a provider, a model or a price.
+# Prices were checked on 2026-12-05 from the provider's public model pages
+# (https://openrouter.ai/models). They change: check again before you rely on them.
+
+# Engine used to read and draft: "offline" (rules, no key, no network) or "model".
+default_engine: offline
+
+# Your shop's facts. Draft replies may only use what is in these two files.
+shop:
+  policy_file: samples/shop/policy.yaml
+  orders_file: samples/shop/orders.json
+
+# Checks (the trust layer)
+checks:
+  refund_limit: 5000            # refunds above this (in the shop currency) always go to a person, with a holding reply
+  low_confidence: 0.70          # results below this are flagged "Low confidence"
+  angry_signals: 3              # this many anger signals (shouting, "!!!", insults) marks a customer as very angry
+
+# Language model engine. Sends the email, the policy notes and the order record that the
+# code looked up, and asks for the result back as JSON that matches a schema.
+model_engine:
+  provider: openrouter
+  model: gemini-flash-lite      # one of the keys under "models" below
+  timeout_seconds: 45
+  temperature: 0
+
+providers:
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY   # read at run time from the environment or a git-ignored .env file
+    api_style: openai-chat            # OpenAI compatible /chat/completions
+    extra_headers:
+      X-Title: Support inbox assistant (sample data demo)
+
+models:
+  gemini-flash-lite:
+    provider: openrouter
+    id: google/gemini-3.5-flash-lite
+    usd_per_million_input: 0.30
+    usd_per_million_output: 2.50
+    checked: 2026-12-05
+  gpt-mini:
+    provider: openrouter
+    id: openai/gpt-4.1-mini
+    usd_per_million_input: 0.40
+    usd_per_million_output: 1.60
+    checked: 2026-12-05
+  mistral-small:
+    provider: openrouter
+    id: mistralai/mistral-small-3.2-24b-instruct
+    usd_per_million_input: 0.075
+    usd_per_million_output: 0.20
+    checked: 2026-12-05
