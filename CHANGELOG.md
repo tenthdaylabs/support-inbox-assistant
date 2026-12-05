@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.2.0 - 2026-12-05
+
+Plug and play, and fixes from the first measured model run.
+
+- Install with `pipx install` or `pip install`, then one command: `support-inbox demo | init | serve | doctor | eval`.
+  Dockerfile and compose file. run.bat and run.sh still work.
+- Your own data: `init` makes a workspace with a commented policy file, an orders CSV with a documented column
+  mapping, a products CSV and settings. Order number format is a setting.
+- Mailbox over IMAP, read only by default (EXAMINE and BODY.PEEK; nothing marked, moved or deleted unless
+  `mark_as_read` is on), no duplicates. Approved replies can also be saved to the Drafts folder. No sending: no SMTP.
+  Tested against a local fake IMAP server.
+- New "combined" engine, the default when a key is set: the model sorts the email and writes one opening sentence;
+  every fact in the reply is filled in by code from the order data and the policy.
+- New check: completeness. A reply that leaves out a fact the situation needs (dates, amounts, tracking, the returns
+  rule) is flagged. A holding reply with no risk found is flagged too.
+- Model responses can be recorded and replayed (labelled on screen) for demos without new calls.
+- Keys: Windows line endings and quotes are stripped; the system keyring is supported.
+- Details: dates written relative to the email ("yesterday", "on Monday", "two weeks ago") are read; ground truth
+  for five dates corrected to match (listed in the README).
+- Offline: a question is no longer answered with the thank-you template (found on holdout email h06).
+- The model engine prompt asks for every fact and for details from the email only (prompt model-2).
+
 ## 0.1.0 - 2026-12-05
 
 First version.
