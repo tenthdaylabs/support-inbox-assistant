@@ -143,23 +143,39 @@ order number, refunds outside the window, angry and legal emails, a safety issue
 rambling email, a one-line email, spam, a sale item, and two where the customer is right about the shop's mistake.
 h01 to h10 are a holdout. Run it yourself: `support-inbox eval --engine offline` (or `combined`, `model` with a key).
 
-| Measure (36 emails) | offline, 5 Dec | model (whole reply), 5 Dec | combined |
+| Measure (36 emails), all run on 5 Dec 2026 | offline | model writes the reply (prompt model-2) | combined (prompt combined-1) |
 |---|---|---|---|
-| Category right | 32 | 34 | measured in the next run |
-| Urgency right | 33 | 28 | |
-| Replies with a wrong or unsupported fact | 0 | 1 | |
-| Replies missing a required fact | 2 | 13 | |
-| Risky emails flagged | 5 of 5 | 5 of 5 | |
-| Wrong and NOT flagged | 0 | 11 with the 0.1 checks; 1 when its saved replies are re-checked with the 0.2 checks | |
-| Planted wrong replies caught by the checks | 12 of 12 | 12 of 12 | |
-| Seconds per email | 0.0004 | 1.7 | |
-| Cost for 36 emails | none | $0.045 | |
+| Category right | 32 | 35 | 35 |
+| Urgency right | 33 | 34 | 35 |
+| Detail right: name, order, product, amount, date | 36, 36, 36, 34, 36 | 24, 36, 36, 36, 34 | 26, 36, 33, 36, 34 |
+| Replies with a wrong or unsupported fact | 0 | 3 | 1 (h05, flagged) |
+| Replies missing a required fact | 2 | 15 | 2 (both flagged) |
+| Risky emails flagged | 5 of 5 | 5 of 5 | 5 of 5 |
+| Emails that need a person, flagged | 14 of 14 | 14 of 14 | 13 of 14 |
+| Flagged though not needed | 1 | 10 | 0 |
+| **Wrong and NOT flagged** | **0** | **2** | **2** (e16, h06) |
+| Planted wrong replies caught by the checks | 12 of 12 | 12 of 12 | 12 of 12 |
+| Holdout h01-h10: category right | 6 of 10 | 10 of 10 | 10 of 10 |
+| Seconds per email | 0.0005 | 1.6 | 1.5 |
+| Tokens and cost for 36 emails | none | 86,673 in, 8,295 out, $0.047 | 83,685 in, 5,680 out, $0.039 |
 
-**Read these honestly.** The offline rules and the samples were written by the same person and tuned on e01 to e26:
-26 of 26 there is a best case; on the ten holdout emails the rules got 6 categories right. The model column is from the
-first prompt, before the 0.2 changes; `python scripts/recheck_report.py reports/2026-12-05-model.json` re-runs today's
-checks on its saved replies without a model call (24 flagged, 10 of them not needed, 1 wrong and not flagged: e23,
-a store question sorted as a product question).
+Model: `google/gemini-3.5-flash-lite` through OpenRouter, cost as reported by the provider. Reports:
+`reports/2026-12-05-offline.md`, `-model.md`, `-combined.md`, and `-model-prompt1.md` for the first prompt (34 category,
+28 urgency, 13 replies missing a fact, 11 wrong and not flagged with the 0.1 checks).
+
+**Read these honestly.** The samples, the ground truth and the checks were written by the same person. The offline
+rules were tuned on e01 to e26, so the offline column is a best case; on the ten holdout emails they got 6 categories
+right. The model engines give first names where the ground truth has the full name from the From line, which is why
+"name" scores low for them. The combined engine needs a person on the same emails as the others, but its drafts are
+complete, and it flagged nothing that did not need a person.
+
+What the combined engine got wrong and the checks did not flag:
+- **e16** (late delivery complaint): sorted as "order status" instead of "complaint". The reply itself is right (it
+  apologises for the late delivery with both dates), so nothing in the text is wrong for a check to catch. Only the
+  label is wrong.
+- **h06** (holdout: can I change my delivery address?): sorted as "order status". The reply gives the order status and
+  does not answer the question. The policy says nothing about address changes, so a person must answer, but no check
+  can tell that a request went unanswered. Left as a known limit, not tuned.
 
 Ground truth changes in 0.2, all to the "date" detail, because the email states the date relative to the day it was
 sent: e16 and e18 and e19 ("yesterday"), h01 ("on Monday"), h07 ("two weeks ago"). No amount truth was changed: where
@@ -185,6 +201,11 @@ not allow.
 - Anger is spotted by shouting, "!!!" and insult words in the checks' own scan; calm sarcasm is missed by that scan.
 - The checks compare facts that can be pulled out of text: order numbers, amounts written with Rs or ₹, dates, day
   counts and known promise phrases. A wrong fact in words ("next Tuesday") or an unusual promise can get past them.
+- **A request the reply does not answer is not caught.** If the engine sorts "can I change my address?" as an order
+  status question, the reply gives the status, every check passes, and the question is ignored (holdout h06, combined
+  engine). Read the customer's email, not only the checks.
+- The model engines sometimes call a mildly impatient customer "very angry" (e09), which gives a holding reply where a
+  normal one would do. It is flagged, so a person sees it.
 - The completeness check only knows the situations listed above. For anything else (an address change, a payment
   method question) the reply is a "a person will reply" draft and is flagged by low confidence.
 - The order data is a file you export. It is not live.
@@ -200,6 +221,7 @@ pip install -e ".[dev]"
 python -m pytest -q                 # no key, no network: the model is a fake provider, the mailbox a fake IMAP server
 support-inbox eval                  # offline evaluation report in reports/
 python scripts/live_eval.py --ledger spend.csv --budget-inr 40 --cap-inr 100 --dry-run   # cost estimate for a paid run
+python scripts/recheck_report.py reports/2026-12-05-model.json   # re-run the current checks on saved replies
 python scripts/record_demo.py       # demo screen clips (needs: python -m playwright install chromium, and ffmpeg)
 ```
 

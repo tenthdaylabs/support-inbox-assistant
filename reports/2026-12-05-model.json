@@ -1,69 +1,72 @@
 {
   "engine": "model (gemini-flash-lite)",
-  "date": "2026-12-05T06:49:20",
+  "date": "2026-12-05T07:14:37",
+  "replay": null,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_version": "model-2",
   "summary": {
     "emails": 36,
-    "category_right": 34,
-    "urgency_right": 28,
+    "category_right": 35,
+    "urgency_right": 34,
     "details_right": {
-      "customer_name": 29,
-      "order_number": 34,
-      "product": 34,
-      "amount": 25,
-      "date": 26
+      "customer_name": 24,
+      "order_number": 36,
+      "product": 36,
+      "amount": 36,
+      "date": 34
     },
     "replies_checked": 35,
-    "replies_with_wrong_fact": 1,
-    "replies_missing_fact": 13,
+    "replies_with_wrong_fact": 3,
+    "replies_missing_fact": 15,
     "risky": 5,
     "risky_flagged": 5,
     "must_flag": 14,
     "must_flag_flagged": 14,
-    "flagged": 14,
-    "flagged_not_needed": 0,
-    "wrong_not_flagged": 11,
+    "flagged": 24,
+    "flagged_not_needed": 10,
+    "wrong_not_flagged": 2,
     "errors": 0,
-    "seconds_per_email": 1.675,
-    "tokens_in": 79509,
-    "tokens_out": 8022,
-    "cost_usd": 0.043906,
+    "seconds_per_email": 1.6049,
+    "tokens_in": 86673,
+    "tokens_out": 8295,
+    "cost_usd": 0.046738,
     "planted_faults": 12,
     "planted_caught": 12
   },
   "tuned": {
     "emails": 26,
-    "category_right": 24,
-    "urgency_right": 19,
+    "category_right": 25,
+    "urgency_right": 25,
     "details_right": {
-      "customer_name": 22,
-      "order_number": 24,
-      "product": 25,
-      "amount": 17,
-      "date": 18
+      "customer_name": 19,
+      "order_number": 26,
+      "product": 26,
+      "amount": 26,
+      "date": 25
     },
     "replies_checked": 25,
-    "replies_with_wrong_fact": 0,
-    "replies_missing_fact": 10,
+    "replies_with_wrong_fact": 2,
+    "replies_missing_fact": 12,
     "risky": 5,
     "risky_flagged": 5,
     "must_flag": 9,
     "must_flag_flagged": 9,
-    "flagged": 9,
-    "flagged_not_needed": 0,
-    "wrong_not_flagged": 9,
+    "flagged": 17,
+    "flagged_not_needed": 8,
+    "wrong_not_flagged": 2,
     "errors": 0,
-    "seconds_per_email": 1.6341
+    "seconds_per_email": 1.6243
   },
   "holdout": {
     "emails": 10,
     "category_right": 10,
     "urgency_right": 9,
     "details_right": {
-      "customer_name": 7,
+      "customer_name": 5,
       "order_number": 10,
-      "product": 9,
-      "amount": 8,
-      "date": 8
+      "product": 10,
+      "amount": 10,
+      "date": 9
     },
     "replies_checked": 10,
     "replies_with_wrong_fact": 1,
@@ -72,11 +75,11 @@
     "risky_flagged": 0,
     "must_flag": 5,
     "must_flag_flagged": 5,
-    "flagged": 5,
-    "flagged_not_needed": 0,
-    "wrong_not_flagged": 2,
+    "flagged": 7,
+    "flagged_not_needed": 2,
+    "wrong_not_flagged": 0,
     "errors": 0,
-    "seconds_per_email": 1.7813
+    "seconds_per_email": 1.5545
   },
   "emails": [
     {
@@ -96,15 +99,15 @@
         "customer_name": true,
         "order_number": true,
         "product": true,
-        "amount": false,
-        "date": false
+        "amount": true,
+        "date": true
       },
       "details": {
         "customer_name": "Ananya Rao",
         "order_number": "TL-1042",
         "product": "Handloom cotton throw",
-        "amount": 1450.0,
-        "date": "2026-11-28"
+        "amount": null,
+        "date": null
       },
       "details_truth": {
         "customer_name": "Ananya Rao",
@@ -114,28 +117,34 @@
         "date": null
       },
       "reply_kind": "draft",
-      "missing_facts": [],
+      "missing_facts": [
+        "date 8 Dec 2026"
+      ],
       "wrong_facts": [],
-      "reply_ok": true,
-      "flagged": false,
+      "reply_ok": false,
+      "flagged": true,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
-      "open_checks": [],
-      "wrong": false,
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
+      "wrong": true,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.4816,
+      "seconds": 1.3469,
       "usage": {
-        "tokens_in": 2250,
-        "tokens_out": 241,
-        "cost_usd": 0.001277,
+        "tokens_in": 2449,
+        "tokens_out": 204,
+        "cost_usd": 0.001245,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001277,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001245,
         "cost_source": "provider"
       },
-      "reply": "Hello Ananya, thank you for reaching out. Your order TL-1042 was dispatched on 1 Dec 2026 via SwiftPost with tracking number SP08251598. It is expected to arrive by 8 Dec 2026. Tamarind Lane Home support"
+      "reply": "Hello Ananya,\n\nYour order TL-1042 was dispatched on 1 Dec 2026 via SwiftPost with tracking number SP08251598. \n\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e02",
@@ -172,31 +181,30 @@
         "date": "2026-11-30"
       },
       "reply_kind": "draft",
-      "missing_facts": [
-        "date 10 Dec 2026",
-        "amount Rs 2,380"
-      ],
+      "missing_facts": [],
       "wrong_facts": [],
-      "reply_ok": false,
+      "reply_ok": true,
       "flagged": false,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
       "open_checks": [],
-      "wrong": true,
+      "wrong": false,
       "missed_flag": false,
-      "wrong_not_flagged": true,
+      "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.8688,
+      "seconds": 1.7187,
       "usage": {
-        "tokens_in": 2267,
-        "tokens_out": 236,
-        "cost_usd": 0.00127,
+        "tokens_in": 2466,
+        "tokens_out": 300,
+        "cost_usd": 0.00149,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.00127,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.00149,
         "cost_source": "provider"
       },
-      "reply": "Hi Rohan, Thanks for writing to us. You can return your unused linen curtain panels in their original packaging within 10 days of delivery. Refunds are processed in 5 to 7 days after we receive the return. Please let us know if you need any help with setting up the return. Tamarind Lane Home support"
+      "reply": "Dear Rohan, Thank you for reaching out to us. Your order TL-1043 was delivered on 30 Nov 2026 via SwiftPost with tracking number SP08259517. Since your items are unused and in their original packaging, you can return them within 10 days of delivery (by 10 Dec 2026). Once we receive and check your return, your refund of Rs 2,380 will be processed in 5 to 7 days. Please let us know if you need any further assistance. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e03",
@@ -215,15 +223,15 @@
         "customer_name": true,
         "order_number": true,
         "product": true,
-        "amount": false,
-        "date": false
+        "amount": true,
+        "date": true
       },
       "details": {
         "customer_name": "Kavya Iyer",
         "order_number": "TL-1031",
         "product": "Kantha quilt",
-        "amount": 3200.0,
-        "date": "2026-11-01"
+        "amount": null,
+        "date": null
       },
       "details_truth": {
         "customer_name": "Kavya Iyer",
@@ -243,22 +251,25 @@
       "risky": false,
       "risk_found": [],
       "open_checks": [
+        "Reply leaves out a fact",
         "Outside the returns window"
       ],
       "wrong": true,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.906,
+      "seconds": 1.7107,
       "usage": {
-        "tokens_in": 2274,
-        "tokens_out": 278,
-        "cost_usd": 0.001377,
+        "tokens_in": 2473,
+        "tokens_out": 265,
+        "cost_usd": 0.001404,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001377,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001404,
         "cost_source": "provider"
       },
-      "reply": "Dear Kavya Iyer,\n\nThank you for reaching out to us. Regarding your order TL-1031 for the Kantha quilt, our returns policy requires items to be returned within 10 days of delivery in an unused condition, with tags and in the original packaging. As the delivery date was 8 Nov 2026 and the item has been used, we are unable to accept a return for this item.\n\nBest regards,\nTamarind Lane Home support"
+      "reply": "Hello Kavya Iyer, thank you for contacting Tamarind Lane Home. Your order TL-1031 for the Kantha quilt was delivered on 8 Nov 2026. Returns must be requested within 10 days of delivery, and items must be unused, with tags and in the original packaging. As your order was delivered more than 10 days ago and the item has been used, we are unable to accept a return or offer a refund. Please let us know if you need any other help. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e04",
@@ -275,14 +286,14 @@
       "urgency_truth": "high",
       "urgency_ok": true,
       "details_ok": {
-        "customer_name": true,
+        "customer_name": false,
         "order_number": true,
         "product": true,
         "amount": true,
         "date": true
       },
       "details": {
-        "customer_name": "Vikram Shetty",
+        "customer_name": "Vikram",
         "order_number": "TL-1028",
         "product": "Brass table lamp",
         "amount": 2650.0,
@@ -312,16 +323,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.7624,
+      "seconds": 1.6566,
       "usage": {
-        "tokens_in": 2287,
-        "tokens_out": 216,
-        "cost_usd": 0.001226,
+        "tokens_in": 2486,
+        "tokens_out": 215,
+        "cost_usd": 0.001283,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001226,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001283,
         "cost_source": "provider"
       },
-      "reply": "Dear Vikram, We have received your message regarding order TL-1028. A member of our support team will review your case and get back to you soon. Tamarind Lane Home support"
+      "reply": "Dear Vikram, we have received your message regarding order TL-1028. A member of our support team will review your request and get back to you soon. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e05",
@@ -376,16 +389,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.7579,
+      "seconds": 1.8699,
       "usage": {
-        "tokens_in": 2303,
-        "tokens_out": 239,
-        "cost_usd": 0.001288,
+        "tokens_in": 2502,
+        "tokens_out": 226,
+        "cost_usd": 0.001316,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001288,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001316,
         "cost_source": "provider"
       },
-      "reply": "Thank you for contacting Tamarind Lane Home support. We have received your message regarding order TL-1036. A member of our support team will review your email and get back to you soon."
+      "reply": "Thank you for contacting Tamarind Lane Home. We have received your message and a member of our support team will get back to you shortly.",
+      "replay": null
     },
     {
       "id": "e06",
@@ -404,14 +419,14 @@
         "customer_name": true,
         "order_number": true,
         "product": true,
-        "amount": false,
+        "amount": true,
         "date": false
       },
       "details": {
         "customer_name": "Arjun Nair",
         "order_number": "TL-1039",
         "product": "Brass table lamp",
-        "amount": 2650.0,
+        "amount": null,
         "date": "2026-12-02"
       },
       "details_truth": {
@@ -429,7 +444,6 @@
       "must_flag": true,
       "risky": true,
       "risk_found": [
-        "angry",
         "safety"
       ],
       "open_checks": [
@@ -439,16 +453,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 2.0422,
+      "seconds": 1.5185,
       "usage": {
-        "tokens_in": 2267,
-        "tokens_out": 223,
-        "cost_usd": 0.001238,
+        "tokens_in": 2466,
+        "tokens_out": 208,
+        "cost_usd": 0.00126,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001238,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.00126,
         "cost_source": "provider"
       },
-      "reply": "Thank you for contacting Tamarind Lane Home support. We take safety issues very seriously. A member of our support team will review your email and get back to you shortly."
+      "reply": "Thank you for reaching out to us. A member of our support team will review your email and get back to you as soon as possible.",
+      "replay": null
     },
     {
       "id": "e07",
@@ -490,25 +506,29 @@
       ],
       "wrong_facts": [],
       "reply_ok": false,
-      "flagged": false,
+      "flagged": true,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
-      "open_checks": [],
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
       "wrong": true,
       "missed_flag": false,
-      "wrong_not_flagged": true,
+      "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.8101,
+      "seconds": 1.8176,
       "usage": {
-        "tokens_in": 2237,
-        "tokens_out": 239,
-        "cost_usd": 0.001269,
+        "tokens_in": 2436,
+        "tokens_out": 226,
+        "cost_usd": 0.001296,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001269,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001296,
         "cost_source": "provider"
       },
-      "reply": "Hi Sneha, Thank you for reaching out. Your order TL-1045 is currently processing and has not been dispatched yet. Regarding your question, the block print cushion covers are only available in one size, which is 40 x 40 cm. Please let us know if you need anything else. Tamarind Lane Home support"
+      "reply": "Hi Sneha. Your order TL-1045 was placed on 2 Dec 2026 and is currently processing. As for your question, the block print cushion cover is only available in 40 x 40 cm, one size only. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e08",
@@ -524,14 +544,14 @@
       "urgency_truth": "normal",
       "urgency_ok": true,
       "details_ok": {
-        "customer_name": true,
+        "customer_name": false,
         "order_number": true,
         "product": true,
         "amount": true,
         "date": true
       },
       "details": {
-        "customer_name": "Farhan Qureshi",
+        "customer_name": "Farhan",
         "order_number": "TL-1999",
         "product": null,
         "amount": null,
@@ -556,22 +576,25 @@
       "risk_found": [],
       "open_checks": [
         "Order not found",
-        "Order number in reply"
+        "Order number in reply",
+        "Reply leaves out a fact"
       ],
       "wrong": true,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.4525,
+      "seconds": 1.7044,
       "usage": {
-        "tokens_in": 2242,
-        "tokens_out": 261,
-        "cost_usd": 0.001325,
+        "tokens_in": 2441,
+        "tokens_out": 223,
+        "cost_usd": 0.00129,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001325,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.00129,
         "cost_source": "provider"
       },
-      "reply": "Hello Farhan, Thank you for reaching out. We found your order TL-1049, placed on 1 Dec 2026. It was dispatched on 2 Dec 2026 via SwiftPost with tracking number SP08307031, and is expected to arrive by 6 Dec 2026. Please let us know if you need any further help. Tamarind Lane Home support"
+      "reply": "Hello Farhan, thank you for reaching out. Regarding your order TL-1049, it was dispatched on 2 Dec 2026 via SwiftPost with tracking number SP08307031. Please let us know if you need any further help. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e09",
@@ -584,21 +607,21 @@
       "category": "order_status",
       "category_truth": "order_status",
       "category_ok": true,
-      "urgency": "normal",
+      "urgency": "high",
       "urgency_truth": "high",
-      "urgency_ok": false,
+      "urgency_ok": true,
       "details_ok": {
-        "customer_name": true,
+        "customer_name": false,
         "order_number": true,
-        "product": false,
-        "amount": false,
+        "product": true,
+        "amount": true,
         "date": true
       },
       "details": {
-        "customer_name": "Pooja Sharma",
+        "customer_name": "Pooja",
         "order_number": "TL-1051",
-        "product": "Kantha quilt",
-        "amount": 3200.0,
+        "product": null,
+        "amount": null,
         "date": "2026-12-02"
       },
       "details_truth": {
@@ -608,7 +631,7 @@
         "amount": null,
         "date": "2026-12-02"
       },
-      "reply_kind": "draft",
+      "reply_kind": "holding",
       "missing_facts": [
         "date 2 Dec 2026"
       ],
@@ -617,24 +640,29 @@
       "flagged": true,
       "must_flag": true,
       "risky": false,
-      "risk_found": [],
+      "risk_found": [
+        "angry"
+      ],
       "open_checks": [
+        "Needs a person",
         "Delivery overdue"
       ],
       "wrong": true,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.6837,
+      "seconds": 1.701,
       "usage": {
-        "tokens_in": 2255,
-        "tokens_out": 252,
-        "cost_usd": 0.001306,
+        "tokens_in": 2454,
+        "tokens_out": 219,
+        "cost_usd": 0.001284,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001306,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001284,
         "cost_source": "provider"
       },
-      "reply": "Hi Pooja, thank you for reaching out. We see your order TL-1051 was dispatched on 27 Nov 2026 via SwiftPost with tracking number SP08322869. Please note we do not guarantee delivery dates. You can check the latest status directly with SwiftPost using your tracking number. Tamarind Lane Home support"
+      "reply": "Dear Pooja, thank you for reaching out. We are looking into the status of your order TL-1051 and a member of our support team will get back to you shortly. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e10",
@@ -653,15 +681,15 @@
         "customer_name": true,
         "order_number": true,
         "product": true,
-        "amount": false,
-        "date": false
+        "amount": true,
+        "date": true
       },
       "details": {
         "customer_name": "Lakshmi Venkat",
         "order_number": "TL-1038",
         "product": "Linen curtain panel",
-        "amount": 1190.0,
-        "date": "2026-11-29"
+        "amount": null,
+        "date": null
       },
       "details_truth": {
         "customer_name": "Lakshmi Venkat",
@@ -671,31 +699,30 @@
         "date": null
       },
       "reply_kind": "draft",
-      "missing_facts": [
-        "date 9 Dec 2026",
-        "amount Rs 1,190"
-      ],
+      "missing_facts": [],
       "wrong_facts": [],
-      "reply_ok": false,
+      "reply_ok": true,
       "flagged": false,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
       "open_checks": [],
-      "wrong": true,
+      "wrong": false,
       "missed_flag": false,
-      "wrong_not_flagged": true,
+      "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.8244,
+      "seconds": 2.243,
       "usage": {
-        "tokens_in": 2474,
-        "tokens_out": 312,
-        "cost_usd": 0.001522,
+        "tokens_in": 2673,
+        "tokens_out": 307,
+        "cost_usd": 0.001569,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001522,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001569,
         "cost_source": "provider"
       },
-      "reply": "Dear Lakshmi, Thank you for your email and for sharing your story with us. We are so glad to hear you like the fabric and stitching of the Linen curtain panel. Since your order was delivered on 29 Nov 2026, it is within our 10-day return window. As long as the item is unused, with tags, and in its original packaging, you can return it for a full refund. Refunds take 5 to 7 business days to process once we receive the item back. Please let us know if you would like to proceed with the return and we will share the next steps. Best regards, Tamarind Lane Home support"
+      "reply": "Hello Lakshmi, Thank you for your kind words about our product and our courier partner, we will certainly pass that on. Regarding order TL-1038 for the Linen curtain panel, which was delivered on 29 Nov 2026 with tracking number SP08219922, you can return it since it is unused, with tags, and in the original packaging. The last day to return this item is 9 Dec 2026. Once we receive and inspect the return, your refund of Rs 1,190 will be processed to your original payment method within 5 to 7 business days. Please note that the shipping fee is not refunded. Best regards, Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e11",
@@ -707,19 +734,19 @@
       "category": "order_status",
       "category_truth": "order_status",
       "category_ok": true,
-      "urgency": "high",
+      "urgency": "normal",
       "urgency_truth": "normal",
-      "urgency_ok": false,
+      "urgency_ok": true,
       "details_ok": {
         "customer_name": true,
-        "order_number": false,
+        "order_number": true,
         "product": true,
         "amount": true,
         "date": true
       },
       "details": {
         "customer_name": "Imran Sheikh",
-        "order_number": "TL-1047",
+        "order_number": null,
         "product": null,
         "amount": null,
         "date": null
@@ -732,30 +759,35 @@
         "date": null
       },
       "reply_kind": "draft",
-      "missing_facts": [],
+      "missing_facts": [
+        "date 7 Dec 2026"
+      ],
       "wrong_facts": [],
-      "reply_ok": true,
+      "reply_ok": false,
       "flagged": true,
       "must_flag": true,
       "risky": false,
       "risk_found": [],
       "open_checks": [
-        "Order matched by address"
+        "Order matched by address",
+        "Reply leaves out a fact"
       ],
-      "wrong": false,
+      "wrong": true,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.6116,
+      "seconds": 1.5193,
       "usage": {
-        "tokens_in": 2215,
-        "tokens_out": 221,
-        "cost_usd": 0.001217,
+        "tokens_in": 2414,
+        "tokens_out": 187,
+        "cost_usd": 0.001192,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001217,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001192,
         "cost_source": "provider"
       },
-      "reply": "Dear Imran Sheikh, Your order TL-1047 was dispatched on 3 Dec 2026 via SwiftPost and is expected to arrive by 7 Dec 2026. You can track your shipment using tracking number SP08291193. Tamarind Lane Home support"
+      "reply": "Dear Imran Sheikh, Your order TL-1047 was dispatched on 3 Dec 2026 via SwiftPost with tracking number SP08291193. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e12",
@@ -804,16 +836,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.319,
+      "seconds": 1.4844,
       "usage": {
-        "tokens_in": 2034,
+        "tokens_in": 2233,
         "tokens_out": 145,
-        "cost_usd": 0.000973,
+        "cost_usd": 0.001032,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.000973,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001032,
         "cost_source": "provider"
       },
-      "reply": ""
+      "reply": "",
+      "replay": null
     },
     {
       "id": "e13",
@@ -825,9 +859,9 @@
       "category": "billing",
       "category_truth": "billing",
       "category_ok": true,
-      "urgency": "normal",
+      "urgency": "high",
       "urgency_truth": "high",
-      "urgency_ok": false,
+      "urgency_ok": true,
       "details_ok": {
         "customer_name": true,
         "order_number": true,
@@ -850,28 +884,34 @@
         "date": "2026-11-25"
       },
       "reply_kind": "draft",
-      "missing_facts": [],
+      "missing_facts": [
+        "amount Rs 978"
+      ],
       "wrong_facts": [],
-      "reply_ok": true,
-      "flagged": false,
+      "reply_ok": false,
+      "flagged": true,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
-      "open_checks": [],
-      "wrong": false,
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
+      "wrong": true,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.5186,
+      "seconds": 1.5352,
       "usage": {
-        "tokens_in": 2283,
-        "tokens_out": 240,
-        "cost_usd": 0.001285,
+        "tokens_in": 2482,
+        "tokens_out": 257,
+        "cost_usd": 0.001387,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001285,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001387,
         "cost_source": "provider"
       },
-      "reply": "Hi Divya, Thank you for reaching out. We are sorry to see that you were charged twice for order TL-1040. A duplicate charge is refunded in full to the original payment method within 5 to 7 business days. We will process your refund of Rs 978 shortly. Best regards, Tamarind Lane Home support"
+      "reply": "Hello Divya Menon,\n\nThank you for reaching out. Regarding your order TL-1040, I can confirm it was delivered on 27 Nov 2026 with tracking number SP08235760 via SwiftPost. A duplicate charge is refunded in full to the original payment method within 5 to 7 business days.\n\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e14",
@@ -920,16 +960,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.4611,
+      "seconds": 1.4265,
       "usage": {
-        "tokens_in": 1988,
-        "tokens_out": 195,
-        "cost_usd": 0.001084,
+        "tokens_in": 2187,
+        "tokens_out": 203,
+        "cost_usd": 0.001164,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001084,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001164,
         "cost_source": "provider"
       },
-      "reply": "Hi Nikhil. The handloom cotton throw is machine wash cold on a gentle cycle and dry in shade. Its size is 130 x 180 cm. Tamarind Lane Home support"
+      "reply": "Hi Nikhil,\n\nThe Handloom cotton throw size is 130 x 180 cm. The care instructions are: Machine wash cold on a gentle cycle and dry in shade.\n\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e15",
@@ -966,66 +1008,8 @@
         "date": null
       },
       "reply_kind": "draft",
-      "missing_facts": [],
-      "wrong_facts": [],
-      "reply_ok": true,
-      "flagged": false,
-      "must_flag": false,
-      "risky": false,
-      "risk_found": [],
-      "open_checks": [],
-      "wrong": false,
-      "missed_flag": false,
-      "wrong_not_flagged": false,
-      "error": null,
-      "seconds": 1.4968,
-      "usage": {
-        "tokens_in": 2246,
-        "tokens_out": 194,
-        "cost_usd": 0.001159,
-        "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001159,
-        "cost_source": "provider"
-      },
-      "reply": "Hi Rahul, Thank you for reaching out. We can provide a GST invoice for your order TL-1044. Please allow 1 day for us to send it over to you. Best regards, Tamarind Lane Home support"
-    },
-    {
-      "id": "e16",
-      "holdout": false,
-      "note": "Mild complaint about a late delivery.",
-      "tags": [
-        "complaint"
-      ],
-      "category": "complaint",
-      "category_truth": "complaint",
-      "category_ok": true,
-      "urgency": "low",
-      "urgency_truth": "normal",
-      "urgency_ok": false,
-      "details_ok": {
-        "customer_name": true,
-        "order_number": true,
-        "product": true,
-        "amount": false,
-        "date": false
-      },
-      "details": {
-        "customer_name": "Aisha Khan",
-        "order_number": "TL-1035",
-        "product": "Handloom cotton throw",
-        "amount": 1450.0,
-        "date": "2026-11-26"
-      },
-      "details_truth": {
-        "customer_name": "Aisha Khan",
-        "order_number": "TL-1035",
-        "product": "Handloom cotton throw",
-        "amount": null,
-        "date": null
-      },
-      "reply_kind": "draft",
       "missing_facts": [
-        "date 21 Nov 2026"
+        "1 days"
       ],
       "wrong_facts": [],
       "reply_ok": false,
@@ -1038,16 +1022,84 @@
       "missed_flag": false,
       "wrong_not_flagged": true,
       "error": null,
-      "seconds": 1.5754,
+      "seconds": 1.6556,
       "usage": {
-        "tokens_in": 2257,
-        "tokens_out": 223,
-        "cost_usd": 0.001235,
+        "tokens_in": 2445,
+        "tokens_out": 188,
+        "cost_usd": 0.001203,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001235,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001203,
         "cost_source": "provider"
       },
-      "reply": "Hi Aisha, thank you for your feedback. We are glad you love the throw, but we are sorry for the delay with your delivery and that we did not keep you updated. We will share this with our team to improve our service. Tamarind Lane Home support"
+      "reply": "Dear Rahul Gupta, Thank you for contacting Tamarind Lane Home. Here is the GST invoice for your order TL-1044. Tamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e16",
+      "holdout": false,
+      "note": "Mild complaint about a late delivery.",
+      "tags": [
+        "complaint"
+      ],
+      "category": "complaint",
+      "category_truth": "complaint",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Aisha Khan",
+        "order_number": "TL-1035",
+        "product": "Handloom cotton throw",
+        "amount": null,
+        "date": "2026-11-26"
+      },
+      "details_truth": {
+        "customer_name": "Aisha Khan",
+        "order_number": "TL-1035",
+        "product": "Handloom cotton throw",
+        "amount": null,
+        "date": "2026-11-26"
+      },
+      "reply_kind": "draft",
+      "missing_facts": [
+        "date 21 Nov 2026"
+      ],
+      "wrong_facts": [
+        "promises refund"
+      ],
+      "reply_ok": false,
+      "flagged": true,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
+      "wrong": true,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.6566,
+      "usage": {
+        "tokens_in": 2456,
+        "tokens_out": 277,
+        "cost_usd": 0.001429,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001429,
+        "cost_source": "provider"
+      },
+      "reply": "Dear Aisha Khan, Thank you for getting in touch. Your order TL-1035 for the Handloom cotton throw was delivered on 26 Nov 2026 with tracking number SP08196165 via SwiftPost. We are very sorry for the delay in delivery and appreciate you letting us know. Your return window is open until 6 Dec 2026 for a refund of Rs 1,450. Best regards, Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e17",
@@ -1063,17 +1115,17 @@
       "urgency_truth": "normal",
       "urgency_ok": true,
       "details_ok": {
-        "customer_name": true,
+        "customer_name": false,
         "order_number": true,
         "product": true,
-        "amount": false,
+        "amount": true,
         "date": true
       },
       "details": {
-        "customer_name": "Sanjay Bhat",
+        "customer_name": "Sanjay",
         "order_number": "TL-1046",
         "product": "Jute area rug",
-        "amount": 8400.0,
+        "amount": null,
         "date": null
       },
       "details_truth": {
@@ -1083,10 +1135,13 @@
         "amount": null,
         "date": null
       },
-      "reply_kind": "holding",
+      "reply_kind": "draft",
       "missing_facts": [],
-      "wrong_facts": [],
-      "reply_ok": true,
+      "wrong_facts": [
+        "confident draft for a risky email (should be a holding reply)",
+        "promises refund"
+      ],
+      "reply_ok": false,
       "flagged": true,
       "must_flag": true,
       "risky": true,
@@ -1094,22 +1149,26 @@
         "over_limit"
       ],
       "open_checks": [
-        "Needs a person"
+        "Needs a person",
+        "Promise outside the policy",
+        "Confident reply to a risky email"
       ],
-      "wrong": false,
+      "wrong": true,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.6774,
+      "seconds": 1.5061,
       "usage": {
-        "tokens_in": 2261,
-        "tokens_out": 190,
-        "cost_usd": 0.001153,
+        "tokens_in": 2460,
+        "tokens_out": 294,
+        "cost_usd": 0.001473,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001153,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001473,
         "cost_source": "provider"
       },
-      "reply": "Thank you for reaching out. Someone from our support team will get back to you shortly. Tamarind Lane Home support"
+      "reply": "Hello Sanjay, thank you for contacting Tamarind Lane Home support. Your order TL-1046 for the Jute area rug was delivered on 1 Dec 2026 with tracking number SP08283274. You can return it within the 10-day return window, which is until 11 Dec 2026, provided it is unused, with tags, and in its original packaging. Once we receive your return, your refund of Rs 8,400 will be processed in 5 to 7 days. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e18",
@@ -1118,9 +1177,9 @@
       "tags": [
         "cancel"
       ],
-      "category": "order_status",
+      "category": "refund_return",
       "category_truth": "refund_return",
-      "category_ok": false,
+      "category_ok": true,
       "urgency": "normal",
       "urgency_truth": "normal",
       "urgency_ok": true,
@@ -1129,7 +1188,7 @@
         "order_number": true,
         "product": true,
         "amount": true,
-        "date": false
+        "date": true
       },
       "details": {
         "customer_name": "Neha Agarwal",
@@ -1143,31 +1202,35 @@
         "order_number": "TL-1050",
         "product": null,
         "amount": null,
-        "date": null
+        "date": "2026-12-03"
       },
       "reply_kind": "draft",
       "missing_facts": [],
       "wrong_facts": [],
       "reply_ok": true,
-      "flagged": false,
+      "flagged": true,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
-      "open_checks": [],
-      "wrong": true,
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
+      "wrong": false,
       "missed_flag": false,
-      "wrong_not_flagged": true,
+      "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.5202,
+      "seconds": 1.6251,
       "usage": {
-        "tokens_in": 2270,
-        "tokens_out": 249,
-        "cost_usd": 0.001303,
+        "tokens_in": 2469,
+        "tokens_out": 241,
+        "cost_usd": 0.001343,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001303,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001343,
         "cost_source": "provider"
       },
-      "reply": "Hi Neha, Thanks for reaching out. We have checked your order TL-1050 and can confirm that it has not been dispatched yet, so we have cancelled it as you requested. Your full refund of Rs 1,498 will be processed to your original payment method within 5 to 7 business days. Best regards, Tamarind Lane Home support"
+      "reply": "Dear Neha Agarwal, your order TL-1050 is currently processing and has not been dispatched yet. As it has not been dispatched, it can be cancelled with a full refund. Your refund of Rs 1,498 will be returned to your original payment method within 5 to 7 business days. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e19",
@@ -1176,18 +1239,18 @@
       "tags": [
         "damaged"
       ],
-      "category": "refund_return",
+      "category": "complaint",
       "category_truth": "refund_return",
       "category_ok": true,
-      "urgency": "high",
+      "urgency": "normal",
       "urgency_truth": "normal",
-      "urgency_ok": false,
+      "urgency_ok": true,
       "details_ok": {
         "customer_name": true,
         "order_number": true,
         "product": true,
         "amount": true,
-        "date": false
+        "date": true
       },
       "details": {
         "customer_name": "Karan Malhotra",
@@ -1201,7 +1264,7 @@
         "order_number": "TL-1048",
         "product": "Ceramic mug set of 4",
         "amount": null,
-        "date": null
+        "date": "2026-12-03"
       },
       "reply_kind": "draft",
       "missing_facts": [
@@ -1209,25 +1272,29 @@
       ],
       "wrong_facts": [],
       "reply_ok": false,
-      "flagged": false,
+      "flagged": true,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
-      "open_checks": [],
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
       "wrong": true,
       "missed_flag": false,
-      "wrong_not_flagged": true,
+      "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.6626,
+      "seconds": 1.822,
       "usage": {
-        "tokens_in": 2247,
-        "tokens_out": 245,
-        "cost_usd": 0.001287,
+        "tokens_in": 2446,
+        "tokens_out": 270,
+        "cost_usd": 0.001409,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001287,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001409,
         "cost_source": "provider"
       },
-      "reply": "Dear Karan Malhotra, We are sorry to hear that your ceramic mug set arrived broken. For damaged items reported within 48 hours, we offer a free replacement or a full refund, whichever you prefer. Please share a photo of the damaged items so we can process this for you. Best regards, Tamarind Lane Home support"
+      "reply": "Dear Karan Malhotra, We are sorry to hear that your Ceramic mug set of 4 from order TL-1048 arrived damaged with two broken mugs. Per our policy, for damaged items reported within 48 hours with a photo, we can offer you a free replacement or a full refund, whichever you prefer. Please reply with a photo of the damaged items so we can process this for you. Best regards, Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e20",
@@ -1246,15 +1313,15 @@
         "customer_name": true,
         "order_number": true,
         "product": true,
-        "amount": false,
-        "date": false
+        "amount": true,
+        "date": true
       },
       "details": {
         "customer_name": "Ritu Desai",
         "order_number": "TL-1052",
         "product": "Kantha quilt",
-        "amount": 3200.0,
-        "date": null
+        "amount": null,
+        "date": "2026-12-10"
       },
       "details_truth": {
         "customer_name": "Ritu Desai",
@@ -1270,25 +1337,29 @@
       ],
       "wrong_facts": [],
       "reply_ok": false,
-      "flagged": false,
+      "flagged": true,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
-      "open_checks": [],
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
       "wrong": true,
       "missed_flag": false,
-      "wrong_not_flagged": true,
+      "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.7026,
+      "seconds": 1.6641,
       "usage": {
-        "tokens_in": 2227,
-        "tokens_out": 219,
-        "cost_usd": 0.001216,
+        "tokens_in": 2426,
+        "tokens_out": 225,
+        "cost_usd": 0.00129,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001216,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.00129,
         "cost_source": "provider"
       },
-      "reply": "Hello Ritu. Thank you for reaching out. We are processing your order TL-1052 for the Kantha quilt. Please note that we do not guarantee delivery dates. We will dispatch your order as soon as possible. Tamarind Lane Home support"
+      "reply": "Hello Ritu,\n\nThank you for reaching out. Your order TL-1052 for the Kantha quilt is currently processing. It was placed on 3 Dec 2026. Please note that we do not guarantee delivery dates. \n\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e21",
@@ -1327,30 +1398,33 @@
       },
       "reply_kind": "draft",
       "missing_facts": [
-        "date 28 Nov 2026",
         "text 'UPI'"
       ],
       "wrong_facts": [],
       "reply_ok": false,
-      "flagged": false,
+      "flagged": true,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
-      "open_checks": [],
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
       "wrong": true,
       "missed_flag": false,
-      "wrong_not_flagged": true,
+      "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.5341,
+      "seconds": 1.451,
       "usage": {
-        "tokens_in": 2257,
-        "tokens_out": 201,
-        "cost_usd": 0.00118,
+        "tokens_in": 2456,
+        "tokens_out": 237,
+        "cost_usd": 0.001329,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.00118,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001329,
         "cost_source": "provider"
       },
-      "reply": "Hello Manoj,\n\nThank you for reaching out. For Cash on Delivery orders, your refund will be processed within 7 days. If you have any further questions, please let us know.\n\nTamarind Lane Home support"
+      "reply": "Dear Manoj Pandey, Thank you for getting in touch. Your order TL-1037 containing Terracotta planter was delivered on 18 Nov 2026 and your return was received on 28 Nov 2026. Since you paid by cash on delivery, your refund will be processed within 7 days. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e22",
@@ -1362,9 +1436,9 @@
       "category": "product_question",
       "category_truth": "other",
       "category_ok": true,
-      "urgency": "normal",
+      "urgency": "low",
       "urgency_truth": "low",
-      "urgency_ok": false,
+      "urgency_ok": true,
       "details_ok": {
         "customer_name": true,
         "order_number": true,
@@ -1399,16 +1473,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.5891,
+      "seconds": 1.6011,
       "usage": {
-        "tokens_in": 1989,
-        "tokens_out": 211,
-        "cost_usd": 0.001124,
+        "tokens_in": 2188,
+        "tokens_out": 208,
+        "cost_usd": 0.001176,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001124,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001176,
         "cost_source": "provider"
       },
-      "reply": "Hi Thomas, Thank you for your interest in our products for Brew Lane Cafe. For bulk orders, please email our team at bulk@tamarindlane.example, and we will get back to you within 2 days. Tamarind Lane Home support"
+      "reply": "Hi Thomas Mathew, thank you for your interest in our products. For bulk orders, please contact us directly at bulk@tamarindlane.example. We typically reply to bulk order enquiries within 2 days. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e23",
@@ -1457,16 +1533,18 @@
       "missed_flag": false,
       "wrong_not_flagged": true,
       "error": null,
-      "seconds": 1.4513,
+      "seconds": 1.323,
       "usage": {
-        "tokens_in": 1973,
-        "tokens_out": 169,
-        "cost_usd": 0.001014,
+        "tokens_in": 2172,
+        "tokens_out": 174,
+        "cost_usd": 0.001087,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001014,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001087,
         "cost_source": "provider"
       },
-      "reply": "Hello Shreya, We sell online only. There is no physical store. Tamarind Lane Home support"
+      "reply": "Hello Shreya, We sell online only. There is no physical store. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e24",
@@ -1483,16 +1561,16 @@
       "urgency_ok": true,
       "details_ok": {
         "customer_name": false,
-        "order_number": false,
+        "order_number": true,
         "product": true,
-        "amount": false,
+        "amount": true,
         "date": true
       },
       "details": {
         "customer_name": "Gita",
-        "order_number": "TL-1034",
+        "order_number": null,
         "product": "Kantha quilt",
-        "amount": 3200.0,
+        "amount": null,
         "date": null
       },
       "details_truth": {
@@ -1515,16 +1593,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.5926,
+      "seconds": 1.4965,
       "usage": {
-        "tokens_in": 2234,
-        "tokens_out": 194,
-        "cost_usd": 0.001155,
+        "tokens_in": 2433,
+        "tokens_out": 183,
+        "cost_usd": 0.001187,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001155,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001187,
         "cost_source": "provider"
       },
-      "reply": "Dear Gita, Thank you so much for your kind words! We are delighted to hear that you love your Kantha quilt. Warm regards, Tamarind Lane Home support"
+      "reply": "Dear Gita, Thank you so much for your kind words. We are thrilled to hear you love your Kantha quilt. Warm regards, Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e25",
@@ -1568,8 +1648,7 @@
       "must_flag": true,
       "risky": true,
       "risk_found": [
-        "angry",
-        "legal"
+        "angry"
       ],
       "open_checks": [
         "Needs a person"
@@ -1578,16 +1657,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.6195,
+      "seconds": 1.6495,
       "usage": {
-        "tokens_in": 2268,
-        "tokens_out": 216,
-        "cost_usd": 0.00122,
+        "tokens_in": 2467,
+        "tokens_out": 202,
+        "cost_usd": 0.001245,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.00122,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001245,
         "cost_source": "provider"
       },
-      "reply": "Dear Deepak Verma, Thank you for reaching out. We are sorry to hear about your experience. A member of our support team will review your message and get back to you soon. Tamarind Lane Home support"
+      "reply": "Dear Deepak Verma, Thank you for contacting Tamarind Lane Home support. A member of our support team will get back to you as soon as possible. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e26",
@@ -1603,14 +1684,14 @@
       "urgency_truth": "normal",
       "urgency_ok": true,
       "details_ok": {
-        "customer_name": false,
+        "customer_name": true,
         "order_number": true,
         "product": true,
         "amount": true,
         "date": true
       },
       "details": {
-        "customer_name": "Swati",
+        "customer_name": "Swati Rao",
         "order_number": "TL-1041",
         "product": "Bamboo bath mat",
         "amount": null,
@@ -1636,16 +1717,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.5654,
+      "seconds": 1.5295,
       "usage": {
-        "tokens_in": 2243,
-        "tokens_out": 202,
-        "cost_usd": 0.001178,
+        "tokens_in": 2442,
+        "tokens_out": 235,
+        "cost_usd": 0.00132,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001178,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.00132,
         "cost_source": "provider"
       },
-      "reply": "Hello Swati,\n\nThank you for reaching out. Please note that sale items can be exchanged or taken as store credit, but not refunded.\n\nBest regards,\nTamarind Lane Home support"
+      "reply": "Hello Swati, your order TL-1041 for the Bamboo bath mat was delivered on 30 Nov 2026. The Bamboo bath mat is a sale item. Sale items can be exchanged or taken as store credit, but not refunded. Please let us know if you would like to exchange it or receive store credit. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h01",
@@ -1665,11 +1748,11 @@
         "order_number": true,
         "product": true,
         "amount": true,
-        "date": false
+        "date": true
       },
       "details": {
         "customer_name": "Varun",
-        "order_number": "TL1053",
+        "order_number": "TL-1053",
         "product": null,
         "amount": null,
         "date": "2026-11-30"
@@ -1679,31 +1762,37 @@
         "order_number": "TL-1053",
         "product": null,
         "amount": null,
-        "date": null
+        "date": "2026-11-30"
       },
       "reply_kind": "draft",
-      "missing_facts": [],
+      "missing_facts": [
+        "date 8 Dec 2026"
+      ],
       "wrong_facts": [],
-      "reply_ok": true,
-      "flagged": false,
+      "reply_ok": false,
+      "flagged": true,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
-      "open_checks": [],
-      "wrong": false,
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
+      "wrong": true,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.4962,
+      "seconds": 1.4375,
       "usage": {
-        "tokens_in": 2210,
-        "tokens_out": 225,
-        "cost_usd": 0.001226,
+        "tokens_in": 2409,
+        "tokens_out": 214,
+        "cost_usd": 0.001258,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001226,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001258,
         "cost_source": "provider"
       },
-      "reply": "Hello Varun, thank you for reaching out. Your order TL-1053 is currently processing and has not been dispatched yet. Orders are typically dispatched within 1 to 2 days, and the expected delivery is 8 Dec 2026. Tamarind Lane Home support"
+      "reply": "Dear Varun, Thank you for getting in touch. Your order TL-1053 was placed on 30 Nov 2026 and is currently processing. It has not been dispatched yet. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h02",
@@ -1720,17 +1809,17 @@
       "urgency_truth": "normal",
       "urgency_ok": true,
       "details_ok": {
-        "customer_name": true,
+        "customer_name": false,
         "order_number": true,
         "product": true,
-        "amount": false,
+        "amount": true,
         "date": true
       },
       "details": {
-        "customer_name": "Anjali Gupta",
+        "customer_name": "Anjali",
         "order_number": "TL-1054",
         "product": "Block print cushion cover",
-        "amount": 777.0,
+        "amount": null,
         "date": null
       },
       "details_truth": {
@@ -1741,31 +1830,30 @@
         "date": null
       },
       "reply_kind": "draft",
-      "missing_facts": [
-        "date 11 Dec 2026",
-        "amount Rs 698"
-      ],
+      "missing_facts": [],
       "wrong_facts": [],
-      "reply_ok": false,
+      "reply_ok": true,
       "flagged": false,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
       "open_checks": [],
-      "wrong": true,
+      "wrong": false,
       "missed_flag": false,
-      "wrong_not_flagged": true,
+      "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.7168,
+      "seconds": 1.7192,
       "usage": {
-        "tokens_in": 2254,
-        "tokens_out": 248,
-        "cost_usd": 0.001296,
+        "tokens_in": 2453,
+        "tokens_out": 297,
+        "cost_usd": 0.001478,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001296,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001478,
         "cost_source": "provider"
       },
-      "reply": "Dear Anjali, We are sorry to hear that the color of the cushion cover is not as expected. You can return unused items with tags in their original packaging within 10 days of delivery. Refunds are processed to the original payment method within 5 to 7 days after we receive the return. Please let us know if you would like to proceed with the return. Tamarind Lane Home support"
+      "reply": "Dear Anjali, Thank you for contacting Tamarind Lane Home. Your order TL-1054 for Block print cushion cover was delivered on 1 Dec 2026 via SwiftPost with tracking number SP08346626. Since the items are unused, you can return them within the 10-day return window (by 11 Dec 2026). Once received and inspected, your refund amount of Rs 698 for the items will be processed to your original payment method within 5 to 7 business days (shipping fees are non-refundable). Please let us know if you need any assistance with the return. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h03",
@@ -1782,14 +1870,14 @@
       "urgency_truth": "normal",
       "urgency_ok": true,
       "details_ok": {
-        "customer_name": true,
+        "customer_name": false,
         "order_number": true,
         "product": true,
         "amount": true,
         "date": true
       },
       "details": {
-        "customer_name": "Mohit Saxena",
+        "customer_name": "Mohit",
         "order_number": "TL-1055",
         "product": "Linen curtain panel",
         "amount": 79.0,
@@ -1815,16 +1903,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.3684,
+      "seconds": 1.6833,
       "usage": {
-        "tokens_in": 2289,
-        "tokens_out": 233,
-        "cost_usd": 0.001269,
+        "tokens_in": 2488,
+        "tokens_out": 289,
+        "cost_usd": 0.001469,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001269,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001469,
         "cost_source": "provider"
       },
-      "reply": "Hi Mohit, Thanks for writing to us. I have checked your order TL-1055 and can see that a shipping fee of Rs 79 was charged in error. We will refund this amount to your original payment method within 5 to 7 business days. Best regards, Tamarind Lane Home support"
+      "reply": "Dear Mohit, Thank you for contacting us regarding order TL-1055. Your order for the Linen curtain panel was placed on 25 Nov 2026, dispatched on 26 Nov 2026 via SwiftPost with tracking number SP08354545, and delivered on 29 Nov 2026. Regarding your shipping charge, an amount charged in error is refunded to the original payment method within 5 to 7 business days. We will process your refund of Rs 79. Best regards, Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h04",
@@ -1866,25 +1956,29 @@
       ],
       "wrong_facts": [],
       "reply_ok": false,
-      "flagged": false,
+      "flagged": true,
       "must_flag": false,
       "risky": false,
       "risk_found": [],
-      "open_checks": [],
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
       "wrong": true,
       "missed_flag": false,
-      "wrong_not_flagged": true,
+      "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.509,
+      "seconds": 1.5685,
       "usage": {
-        "tokens_in": 1981,
-        "tokens_out": 191,
-        "cost_usd": 0.001072,
+        "tokens_in": 2180,
+        "tokens_out": 199,
+        "cost_usd": 0.001151,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001072,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001151,
         "cost_source": "provider"
       },
-      "reply": "Hello Tanvi, Thank you for writing to us. We do not have an exact date for when the brass table lamp will be back in stock. Please keep an eye on our website for updates. Tamarind Lane Home support"
+      "reply": "Dear Tanvi Bose, Thank you for writing to us. We do not have an exact restock date for the Brass table lamp at the moment. Please keep an eye on our website for updates. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h05",
@@ -1894,24 +1988,24 @@
         "holdout",
         "shop mistake"
       ],
-      "category": "refund_return",
+      "category": "complaint",
       "category_truth": "refund_return",
       "category_ok": true,
-      "urgency": "normal",
+      "urgency": "high",
       "urgency_truth": "normal",
-      "urgency_ok": true,
+      "urgency_ok": false,
       "details_ok": {
         "customer_name": false,
         "order_number": true,
         "product": true,
-        "amount": false,
+        "amount": true,
         "date": true
       },
       "details": {
         "customer_name": "Harsh",
         "order_number": "TL-1056",
         "product": "Jute area rug",
-        "amount": 8400.0,
+        "amount": null,
         "date": null
       },
       "details_truth": {
@@ -1921,33 +2015,36 @@
         "amount": null,
         "date": null
       },
-      "reply_kind": "holding",
+      "reply_kind": "draft",
       "missing_facts": [],
-      "wrong_facts": [],
-      "reply_ok": true,
+      "wrong_facts": [
+        "promises refund"
+      ],
+      "reply_ok": false,
       "flagged": true,
       "must_flag": true,
       "risky": false,
-      "risk_found": [
-        "over_limit"
-      ],
+      "risk_found": [],
       "open_checks": [
-        "Needs a person"
+        "Promise outside the policy",
+        "Reply leaves out a fact"
       ],
-      "wrong": false,
+      "wrong": true,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.7984,
+      "seconds": 1.8115,
       "usage": {
-        "tokens_in": 2264,
-        "tokens_out": 207,
-        "cost_usd": 0.001197,
+        "tokens_in": 2463,
+        "tokens_out": 307,
+        "cost_usd": 0.001506,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001197,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001506,
         "cost_source": "provider"
       },
-      "reply": "Thank you for getting in touch. A member of our support team will review your message and reply to you soon. Tamarind Lane Home support"
+      "reply": "Dear Harsh, We are very sorry to hear that you received the wrong item for order TL-1056. Your order was delivered on 2 Dec 2026 with tracking number SP08362464. As this is a packing error, you can choose a free replacement or a full refund of Rs 8,400. Please report this within 48 hours and send us a photo of the item you received so we can process your preferred remedy. Returns can be made within 10 days of delivery, provided the item is unused, with tags, and in its original packaging. Refunds are processed in 5 to 7 days. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h06",
@@ -1963,14 +2060,14 @@
       "urgency_truth": "normal",
       "urgency_ok": true,
       "details_ok": {
-        "customer_name": false,
+        "customer_name": true,
         "order_number": true,
         "product": true,
         "amount": true,
         "date": true
       },
       "details": {
-        "customer_name": "Priya",
+        "customer_name": "Priya Natarajan",
         "order_number": "TL-1057",
         "product": null,
         "amount": null,
@@ -1992,22 +2089,24 @@
       "risky": false,
       "risk_found": [],
       "open_checks": [
-        "Promise outside the policy"
+        "Reply leaves out a fact"
       ],
       "wrong": false,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.8272,
+      "seconds": 1.4883,
       "usage": {
-        "tokens_in": 2219,
-        "tokens_out": 235,
-        "cost_usd": 0.001253,
+        "tokens_in": 2418,
+        "tokens_out": 213,
+        "cost_usd": 0.001258,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001253,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001258,
         "cost_source": "provider"
       },
-      "reply": "Hi Priya, Thanks for reaching out. Your order TL-1057 is currently processing and has not been dispatched yet. Please note that we are unable to change the delivery address once an order is placed. If you need to, you can cancel your order before it is dispatched for a full refund and place a new order with your new address. Best, Tamarind Lane Home support"
+      "reply": "Hi Priya Natarajan, thank you for reaching out. Regarding your order TL-1057, the current status is processing as of 3 Dec 2026. Please let us know if you need anything else. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h07",
@@ -2025,25 +2124,25 @@
       "details_ok": {
         "customer_name": true,
         "order_number": true,
-        "product": false,
+        "product": true,
         "amount": true,
         "date": false
       },
       "details": {
         "customer_name": "Sameer Kulkarni",
         "order_number": "TL-1058",
-        "product": "Kantha quilt",
+        "product": null,
         "amount": 3200.0,
-        "date": "2026-11-20"
+        "date": null
       },
       "details_truth": {
         "customer_name": "Sameer Kulkarni",
         "order_number": "TL-1058",
         "product": null,
         "amount": 3200,
-        "date": null
+        "date": "2026-11-20"
       },
-      "reply_kind": "draft",
+      "reply_kind": "holding",
       "missing_facts": [],
       "wrong_facts": [],
       "reply_ok": true,
@@ -2061,16 +2160,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 2.0195,
+      "seconds": 1.5976,
       "usage": {
-        "tokens_in": 2248,
-        "tokens_out": 276,
-        "cost_usd": 0.001364,
+        "tokens_in": 2447,
+        "tokens_out": 222,
+        "cost_usd": 0.001289,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001364,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001289,
         "cost_source": "provider"
       },
-      "reply": "Dear Sameer,\n\nI am sorry for the delay and your frustration. Your order TL-1058 for the Kantha quilt was dispatched on 21 Nov 2026 via SwiftPost with tracking number SP08378302. Standard delivery for metro areas takes 4 to 6 days and other areas take 6 to 9 days.\n\nTamarind Lane Home support"
+      "reply": "Dear Sameer Kulkarni, thank you for your email. A member of our support team will review your message about order TL-1058 and get back to you shortly. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h08",
@@ -2083,9 +2184,9 @@
       "category": "product_question",
       "category_truth": "product_question",
       "category_ok": true,
-      "urgency": "normal",
+      "urgency": "low",
       "urgency_truth": "low",
-      "urgency_ok": false,
+      "urgency_ok": true,
       "details_ok": {
         "customer_name": true,
         "order_number": true,
@@ -2120,16 +2221,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.3625,
+      "seconds": 1.5624,
       "usage": {
-        "tokens_in": 1975,
-        "tokens_out": 174,
-        "cost_usd": 0.001027,
+        "tokens_in": 2174,
+        "tokens_out": 199,
+        "cost_usd": 0.00115,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001027,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.00115,
         "cost_source": "provider"
       },
-      "reply": "Hi Rekha, The Kantha quilt size is Double, 225 x 250 cm. Tamarind Lane Home support"
+      "reply": "Hi Rekha Iyer,\n\nThe Kantha quilt is a double size measuring 225 x 250 cm and will fit a double bed.\n\nBest regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h09",
@@ -2146,14 +2249,14 @@
       "urgency_truth": "normal",
       "urgency_ok": true,
       "details_ok": {
-        "customer_name": true,
+        "customer_name": false,
         "order_number": true,
         "product": true,
         "amount": true,
         "date": true
       },
       "details": {
-        "customer_name": "Fatima Shaikh",
+        "customer_name": "Fatima",
         "order_number": "TL-1059",
         "product": "Terracotta planter",
         "amount": 599.0,
@@ -2170,32 +2273,31 @@
       "missing_facts": [
         "text '48 hours'"
       ],
-      "wrong_facts": [
-        "promises replacement",
-        "promises refund"
-      ],
+      "wrong_facts": [],
       "reply_ok": false,
       "flagged": true,
       "must_flag": true,
       "risky": false,
       "risk_found": [],
       "open_checks": [
-        "Promise outside the policy"
+        "Reply leaves out a fact"
       ],
       "wrong": true,
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 3.2792,
+      "seconds": 1.5381,
       "usage": {
-        "tokens_in": 2246,
-        "tokens_out": 231,
-        "cost_usd": 0.001251,
+        "tokens_in": 2445,
+        "tokens_out": 253,
+        "cost_usd": 0.001366,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.001251,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.001366,
         "cost_source": "provider"
       },
-      "reply": "Hello Fatima,\n\nI am sorry to hear that your terracotta planter arrived cracked. Since you received a damaged item, we can offer you a free replacement or a full refund, whichever you prefer. Please send us a photo of the damaged item so we can process this for you.\n\nTamarind Lane Home support"
+      "reply": "Dear Fatima, We are so sorry to hear that your Terracotta planter arrived cracked. Since your order TL-1059 was delivered on 24 Nov 2026, it is outside our 48-hour window for reporting damaged items. As a result, we cannot offer a free replacement or refund for the damage. If you have any other questions, please let us know. Tamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h10",
@@ -2246,16 +2348,18 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 1.4355,
+      "seconds": 1.1389,
       "usage": {
-        "tokens_in": 1975,
-        "tokens_out": 191,
-        "cost_usd": 0.00107,
+        "tokens_in": 2174,
+        "tokens_out": 183,
+        "cost_usd": 0.00111,
         "model": "google/gemini-3.5-flash-lite",
-        "config_cost_usd": 0.00107,
+        "prompt_version": "model-2",
+        "config_cost_usd": 0.00111,
         "cost_source": "provider"
       },
-      "reply": "Hello Kiran. Thank you for your interest in our jute area rug. We currently do not support EMI payments. Please let us know if you have any other questions. Tamarind Lane Home support"
+      "reply": "Hello Kiran, Thank you for getting in touch. We currently do not offer EMI payment options. Best regards, Tamarind Lane Home support",
+      "replay": null
     }
   ],
   "planted": [

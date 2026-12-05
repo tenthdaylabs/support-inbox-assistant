@@ -376,6 +376,10 @@ async def run(out: Path, base: str, engine: str, only: str = "all", suffix: str 
                    "(h06 was used for one fix after it was first seen)." if rep["engine"] == "offline" else
                    "The sample emails and the checks were written by the same person."),
     }
+    import re as _re
+    for c in facts["clips"].values():  # date the model responses were recorded, for every clip that replayed them
+        m = _re.search(r"recorded on (\d{1,2} \w{3} \d{4})", c.get("replay") or "")
+        c["model_responses_recorded_on"] = m.group(1) if m else None
     fp = out / "facts.json"
     if only == "batch" and fp.exists():  # add the comparison batch to the facts of the main set
         old = json.loads(fp.read_text(encoding="utf-8"))

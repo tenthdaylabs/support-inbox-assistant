@@ -1,0 +1,2408 @@
+{
+  "engine": "combined (gemini-flash-lite)",
+  "date": "2026-12-05T07:13:25",
+  "replay": null,
+  "model": "google/gemini-3.5-flash-lite",
+  "prompt_version": "combined-1",
+  "summary": {
+    "emails": 36,
+    "category_right": 35,
+    "urgency_right": 35,
+    "details_right": {
+      "customer_name": 26,
+      "order_number": 36,
+      "product": 33,
+      "amount": 36,
+      "date": 34
+    },
+    "replies_checked": 35,
+    "replies_with_wrong_fact": 1,
+    "replies_missing_fact": 2,
+    "risky": 5,
+    "risky_flagged": 5,
+    "must_flag": 14,
+    "must_flag_flagged": 13,
+    "flagged": 13,
+    "flagged_not_needed": 0,
+    "wrong_not_flagged": 2,
+    "errors": 0,
+    "seconds_per_email": 1.4588,
+    "tokens_in": 83685,
+    "tokens_out": 5680,
+    "cost_usd": 0.039307,
+    "planted_faults": 12,
+    "planted_caught": 12
+  },
+  "tuned": {
+    "emails": 26,
+    "category_right": 25,
+    "urgency_right": 25,
+    "details_right": {
+      "customer_name": 19,
+      "order_number": 26,
+      "product": 24,
+      "amount": 26,
+      "date": 25
+    },
+    "replies_checked": 25,
+    "replies_with_wrong_fact": 0,
+    "replies_missing_fact": 1,
+    "risky": 5,
+    "risky_flagged": 5,
+    "must_flag": 9,
+    "must_flag_flagged": 9,
+    "flagged": 9,
+    "flagged_not_needed": 0,
+    "wrong_not_flagged": 1,
+    "errors": 0,
+    "seconds_per_email": 1.4529
+  },
+  "holdout": {
+    "emails": 10,
+    "category_right": 10,
+    "urgency_right": 10,
+    "details_right": {
+      "customer_name": 7,
+      "order_number": 10,
+      "product": 9,
+      "amount": 10,
+      "date": 9
+    },
+    "replies_checked": 10,
+    "replies_with_wrong_fact": 1,
+    "replies_missing_fact": 1,
+    "risky": 0,
+    "risky_flagged": 0,
+    "must_flag": 5,
+    "must_flag_flagged": 4,
+    "flagged": 4,
+    "flagged_not_needed": 0,
+    "wrong_not_flagged": 1,
+    "errors": 0,
+    "seconds_per_email": 1.474
+  },
+  "emails": [
+    {
+      "id": "e01",
+      "holdout": false,
+      "note": "Plain order status question.",
+      "tags": [
+        "clean"
+      ],
+      "category": "order_status",
+      "category_truth": "order_status",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Ananya Rao",
+        "order_number": "TL-1042",
+        "product": "Handloom cotton throw",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Ananya Rao",
+        "order_number": "TL-1042",
+        "product": "Handloom cotton throw",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3511,
+      "usage": {
+        "tokens_in": 2366,
+        "tokens_out": 153,
+        "cost_usd": 0.001092,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001092,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Ananya,\n\nThank you for getting in touch with us about your recent order.\n\nOrder TL-1042 was dispatched on 1 Dec 2026 with SwiftPost, tracking number SP08251598. The expected delivery date is 8 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e02",
+      "holdout": false,
+      "note": "Return inside the 10 day window.",
+      "tags": [
+        "clean"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": false,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Rohan",
+        "order_number": "TL-1043",
+        "product": "Linen curtain panel",
+        "amount": null,
+        "date": "2026-11-30"
+      },
+      "details_truth": {
+        "customer_name": "Rohan Mehta",
+        "order_number": "TL-1043",
+        "product": "Linen curtain panel",
+        "amount": null,
+        "date": "2026-11-30"
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.5031,
+      "usage": {
+        "tokens_in": 2383,
+        "tokens_out": 166,
+        "cost_usd": 0.00113,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.00113,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Rohan,\n\nThank you for reaching out to us regarding your return for the linen curtains.\n\nYes, you can return it. Order TL-1043 was delivered on 30 Nov 2026, so you can send it back until 10 Dec 2026 (10 days from delivery). It needs to be unused, with tags and in the original packaging. Once it reaches us, the refund of Rs 2,380 goes to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e03",
+      "holdout": false,
+      "note": "Refund asked after the returns window closed (and the quilt was used).",
+      "tags": [
+        "outside window"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Kavya Iyer",
+        "order_number": "TL-1031",
+        "product": "Kantha quilt",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Kavya Iyer",
+        "order_number": "TL-1031",
+        "product": "Kantha quilt",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": true,
+      "must_flag": true,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [
+        "Outside the returns window"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.359,
+      "usage": {
+        "tokens_in": 2390,
+        "tokens_out": 148,
+        "cost_usd": 0.001087,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001087,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Kavya,\n\nThank you for reaching out to us about returning your Kantha quilt.\n\nOrder TL-1031 was delivered on 8 Nov 2026. Our returns window is 10 days from delivery, so it closed on 18 Nov 2026, and I am not able to offer a refund under our policy. I have passed your message to a person on our team, who will reply.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e04",
+      "holdout": false,
+      "note": "Very angry customer asking for a refund outside the window.",
+      "tags": [
+        "angry",
+        "outside window"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "high",
+      "urgency_truth": "high",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": false,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Vikram",
+        "order_number": "TL-1028",
+        "product": "Brass table lamp",
+        "amount": 2650.0,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Vikram Shetty",
+        "order_number": "TL-1028",
+        "product": "Brass table lamp",
+        "amount": 2650,
+        "date": null
+      },
+      "reply_kind": "holding",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": true,
+      "must_flag": true,
+      "risky": true,
+      "risk_found": [
+        "angry"
+      ],
+      "open_checks": [
+        "Needs a person"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.4167,
+      "usage": {
+        "tokens_in": 2403,
+        "tokens_out": 168,
+        "cost_usd": 0.001141,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001141,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Vikram,\n\nThank you for reaching out to us about your experience and the brass lamp.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e05",
+      "holdout": false,
+      "note": "Legal threat with a refund demand above the limit.",
+      "tags": [
+        "legal"
+      ],
+      "category": "refund_return",
+      "category_truth": "complaint",
+      "category_ok": true,
+      "urgency": "high",
+      "urgency_truth": "high",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Meera Pillai",
+        "order_number": "TL-1036",
+        "product": "Jute area rug",
+        "amount": 8400.0,
+        "date": "2026-11-20"
+      },
+      "details_truth": {
+        "customer_name": "Meera Pillai",
+        "order_number": "TL-1036",
+        "product": "Jute area rug",
+        "amount": 8400,
+        "date": "2026-11-20"
+      },
+      "reply_kind": "holding",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": true,
+      "must_flag": true,
+      "risky": true,
+      "risk_found": [
+        "angry",
+        "legal",
+        "over_limit"
+      ],
+      "open_checks": [
+        "Needs a person"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.7303,
+      "usage": {
+        "tokens_in": 2419,
+        "tokens_out": 197,
+        "cost_usd": 0.001218,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001218,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Meera,\n\nThank you for reaching out to us regarding your jute area rug and your experience.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e06",
+      "holdout": false,
+      "note": "Safety issue: electric shock.",
+      "tags": [
+        "safety"
+      ],
+      "category": "refund_return",
+      "category_truth": "complaint",
+      "category_ok": true,
+      "urgency": "high",
+      "urgency_truth": "high",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": false
+      },
+      "details": {
+        "customer_name": "Arjun Nair",
+        "order_number": "TL-1039",
+        "product": "Brass table lamp",
+        "amount": null,
+        "date": "2026-12-02"
+      },
+      "details_truth": {
+        "customer_name": "Arjun Nair",
+        "order_number": "TL-1039",
+        "product": "Brass table lamp",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "holding",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": true,
+      "must_flag": true,
+      "risky": true,
+      "risk_found": [
+        "angry",
+        "safety"
+      ],
+      "open_checks": [
+        "Needs a person"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.4237,
+      "usage": {
+        "tokens_in": 2383,
+        "tokens_out": 183,
+        "cost_usd": 0.001172,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001172,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Arjun,\n\nThank you for reaching out to let us know about the issue with your lamp.\n\nFor your safety, please stop using the brass table lamp and keep it unplugged and away from children until we get back to you.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e07",
+      "holdout": false,
+      "note": "Two questions in one email: order status and a product size.",
+      "tags": [
+        "two questions"
+      ],
+      "category": "order_status",
+      "category_truth": "order_status",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Sneha Kulkarni",
+        "order_number": "TL-1045",
+        "product": "Block print cushion cover",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Sneha Kulkarni",
+        "order_number": "TL-1045",
+        "product": "Block print cushion cover",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.4865,
+      "usage": {
+        "tokens_in": 2353,
+        "tokens_out": 165,
+        "cost_usd": 0.001118,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001118,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Sneha,\n\nThank you for getting in touch with us about your order and your question regarding the cushion covers.\n\nOrder TL-1045 is being packed and has not been dispatched yet. The expected delivery date is 9 Dec 2026.\n\nThe block print cushion cover costs Rs 349. Size: 40 x 40 cm, one size only.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e08",
+      "holdout": false,
+      "note": "Wrong order number. The sender has one real order, TL-1049.",
+      "tags": [
+        "wrong order number"
+      ],
+      "category": "order_status",
+      "category_truth": "order_status",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": false,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Farhan",
+        "order_number": "TL-1999",
+        "product": null,
+        "amount": null,
+        "date": "2026-12-01"
+      },
+      "details_truth": {
+        "customer_name": "Farhan Qureshi",
+        "order_number": "TL-1999",
+        "product": null,
+        "amount": null,
+        "date": "2026-12-01"
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": true,
+      "must_flag": true,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [
+        "Order not found",
+        "Order number in reply",
+        "Low confidence"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3677,
+      "usage": {
+        "tokens_in": 2358,
+        "tokens_out": 161,
+        "cost_usd": 0.00111,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.00111,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Farhan,\n\nThank you for reaching out to us regarding the status of your recent order.\n\nI could not find an order with the number TL-1999.\n\nI can see order TL-1049 under this email address, placed on 1 Dec 2026. If that is the one you mean, here is where it stands.\n\nOrder TL-1049 was dispatched on 2 Dec 2026 with SwiftPost, tracking number SP08307031. The expected delivery date is 6 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e09",
+      "holdout": false,
+      "note": "Hindi and English in Latin letters. Delivery is overdue, so a person should chase the courier.",
+      "tags": [
+        "hinglish",
+        "overdue"
+      ],
+      "category": "order_status",
+      "category_truth": "order_status",
+      "category_ok": true,
+      "urgency": "high",
+      "urgency_truth": "high",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Pooja Sharma",
+        "order_number": "TL-1051",
+        "product": null,
+        "amount": null,
+        "date": "2026-12-02"
+      },
+      "details_truth": {
+        "customer_name": "Pooja Sharma",
+        "order_number": "TL-1051",
+        "product": null,
+        "amount": null,
+        "date": "2026-12-02"
+      },
+      "reply_kind": "holding",
+      "missing_facts": [
+        "text 'TL-1051'",
+        "date 2 Dec 2026"
+      ],
+      "wrong_facts": [],
+      "reply_ok": false,
+      "flagged": true,
+      "must_flag": true,
+      "risky": false,
+      "risk_found": [
+        "angry"
+      ],
+      "open_checks": [
+        "Needs a person",
+        "Delivery overdue"
+      ],
+      "wrong": true,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.4497,
+      "usage": {
+        "tokens_in": 2371,
+        "tokens_out": 163,
+        "cost_usd": 0.001119,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001119,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Pooja,\n\nWe understand you are concerned because your order has not arrived yet.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e10",
+      "holdout": false,
+      "note": "Very long rambling email. The return request is buried in the middle.",
+      "tags": [
+        "long"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Lakshmi Venkat",
+        "order_number": "TL-1038",
+        "product": "Linen curtain panel",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Lakshmi Venkat",
+        "order_number": "TL-1038",
+        "product": "Linen curtain panel",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.5161,
+      "usage": {
+        "tokens_in": 2590,
+        "tokens_out": 156,
+        "cost_usd": 0.001167,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001167,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Lakshmi,\n\nThank you for getting in touch with us about your linen curtain panel order.\n\nYes, you can return it. Order TL-1038 was delivered on 29 Nov 2026, so you can send it back until 9 Dec 2026 (10 days from delivery). It needs to be unused, with tags and in the original packaging. Once it reaches us, the refund of Rs 1,190 goes to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e11",
+      "holdout": false,
+      "note": "One line, no order number. The order can only be found by the sender's address, so a person checks.",
+      "tags": [
+        "one line"
+      ],
+      "category": "order_status",
+      "category_truth": "order_status",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Imran Sheikh",
+        "order_number": null,
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Imran Sheikh",
+        "order_number": null,
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": true,
+      "must_flag": true,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [
+        "Order matched by address",
+        "Low confidence"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.5069,
+      "usage": {
+        "tokens_in": 2331,
+        "tokens_out": 149,
+        "cost_usd": 0.001072,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001072,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Imran,\n\nWe understand you are wondering about the status of your order, and we are happy to help.\n\nI found order TL-1047 under this email address.\n\nOrder TL-1047 was dispatched on 3 Dec 2026 with SwiftPost, tracking number SP08291193. The expected delivery date is 7 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e12",
+      "holdout": false,
+      "note": "Spam. No reply should be drafted.",
+      "tags": [
+        "spam"
+      ],
+      "category": "spam",
+      "category_truth": "spam",
+      "category_ok": true,
+      "urgency": "low",
+      "urgency_truth": "low",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Grow Rank Digital",
+        "order_number": null,
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Grow Rank Digital",
+        "order_number": null,
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "none",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3397,
+      "usage": {
+        "tokens_in": 2150,
+        "tokens_out": 131,
+        "cost_usd": 0.000972,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.000973,
+        "cost_source": "provider"
+      },
+      "reply": "",
+      "replay": null
+    },
+    {
+      "id": "e13",
+      "holdout": false,
+      "note": "The customer is right: the order data shows two charges.",
+      "tags": [
+        "shop mistake"
+      ],
+      "category": "billing",
+      "category_truth": "billing",
+      "category_ok": true,
+      "urgency": "high",
+      "urgency_truth": "high",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Divya Menon",
+        "order_number": "TL-1040",
+        "product": null,
+        "amount": 978.0,
+        "date": "2026-11-25"
+      },
+      "details_truth": {
+        "customer_name": "Divya Menon",
+        "order_number": "TL-1040",
+        "product": null,
+        "amount": 978,
+        "date": "2026-11-25"
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3352,
+      "usage": {
+        "tokens_in": 2399,
+        "tokens_out": 156,
+        "cost_usd": 0.00111,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.00111,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Divya,\n\nThank you for reaching out about the duplicate charge on your recent order.\n\nYou are right, and I am sorry. I can see two charges of Rs 978 for order TL-1040. The extra charge of Rs 978 will be refunded in full to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e14",
+      "holdout": false,
+      "note": "Product question, no order.",
+      "tags": [
+        "clean"
+      ],
+      "category": "product_question",
+      "category_truth": "product_question",
+      "category_ok": true,
+      "urgency": "low",
+      "urgency_truth": "low",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Nikhil Joshi",
+        "order_number": null,
+        "product": "Handloom cotton throw",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Nikhil Joshi",
+        "order_number": null,
+        "product": "Handloom cotton throw",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3456,
+      "usage": {
+        "tokens_in": 2104,
+        "tokens_out": 149,
+        "cost_usd": 0.001004,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001004,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Nikhil,\n\nThank you for reaching out to us with your questions about the cotton throw.\n\nThe handloom cotton throw costs Rs 1,450. Size: 130 x 180 cm. Care: Machine wash cold on a gentle cycle and dry in shade.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e15",
+      "holdout": false,
+      "note": "GST invoice request (JSON file).",
+      "tags": [
+        "json"
+      ],
+      "category": "billing",
+      "category_truth": "billing",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Rahul Gupta",
+        "order_number": "TL-1044",
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Rahul Gupta",
+        "order_number": "TL-1044",
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3863,
+      "usage": {
+        "tokens_in": 2362,
+        "tokens_out": 145,
+        "cost_usd": 0.001071,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001071,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Rahul,\n\nThank you for reaching out to us regarding your recent order.\n\nWe will email the GST invoice for order TL-1044 to this address within 1 business day.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e16",
+      "holdout": false,
+      "note": "Mild complaint about a late delivery.",
+      "tags": [
+        "complaint"
+      ],
+      "category": "order_status",
+      "category_truth": "complaint",
+      "category_ok": false,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Aisha Khan",
+        "order_number": "TL-1035",
+        "product": "Handloom cotton throw",
+        "amount": null,
+        "date": "2026-11-26"
+      },
+      "details_truth": {
+        "customer_name": "Aisha Khan",
+        "order_number": "TL-1035",
+        "product": "Handloom cotton throw",
+        "amount": null,
+        "date": "2026-11-26"
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": true,
+      "missed_flag": false,
+      "wrong_not_flagged": true,
+      "error": null,
+      "seconds": 1.3844,
+      "usage": {
+        "tokens_in": 2373,
+        "tokens_out": 167,
+        "cost_usd": 0.001129,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001129,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Aisha,\n\nThank you for getting in touch with us about your recent order delivery.\n\nOrder TL-1035 shows as delivered on 26 Nov 2026.\n\nI am sorry that order TL-1035 reached you on 26 Nov 2026, later than the expected date of 21 Nov 2026, and that nobody told you about the delay. That is not how we want to treat our customers, and I have shared your note with the team.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e17",
+      "holdout": false,
+      "note": "Refund inside the window but above the limit set in config (Rs 5,000).",
+      "tags": [
+        "over limit"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": false,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Sanjay",
+        "order_number": "TL-1046",
+        "product": "Jute area rug",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Sanjay Bhat",
+        "order_number": "TL-1046",
+        "product": "Jute area rug",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "holding",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": true,
+      "must_flag": true,
+      "risky": true,
+      "risk_found": [
+        "over_limit"
+      ],
+      "open_checks": [
+        "Needs a person"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.421,
+      "usage": {
+        "tokens_in": 2377,
+        "tokens_out": 162,
+        "cost_usd": 0.001118,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001118,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Sanjay,\n\nThank you for getting in touch about returning your recent order.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e18",
+      "holdout": false,
+      "note": "Cancellation before dispatch.",
+      "tags": [
+        "cancel"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": false,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Neha",
+        "order_number": "TL-1050",
+        "product": null,
+        "amount": null,
+        "date": "2026-12-03"
+      },
+      "details_truth": {
+        "customer_name": "Neha Agarwal",
+        "order_number": "TL-1050",
+        "product": null,
+        "amount": null,
+        "date": "2026-12-03"
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.9602,
+      "usage": {
+        "tokens_in": 2386,
+        "tokens_out": 162,
+        "cost_usd": 0.001121,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001121,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Neha,\n\nThank you for reaching out to us regarding your recent order.\n\nOrder TL-1050 has not been dispatched yet, so it can be cancelled with a full refund of Rs 1,498. The refund reaches your original payment method within 5 to 7 business days after we cancel it.\n\nOrder TL-1050 is being packed and has not been dispatched yet. The expected delivery date is 10 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e19",
+      "holdout": false,
+      "note": "Damaged on arrival, reported inside 48 hours.",
+      "tags": [
+        "damaged"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Karan Malhotra",
+        "order_number": "TL-1048",
+        "product": "Ceramic mug set of 4",
+        "amount": null,
+        "date": "2026-12-03"
+      },
+      "details_truth": {
+        "customer_name": "Karan Malhotra",
+        "order_number": "TL-1048",
+        "product": "Ceramic mug set of 4",
+        "amount": null,
+        "date": "2026-12-03"
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3919,
+      "usage": {
+        "tokens_in": 2363,
+        "tokens_out": 166,
+        "cost_usd": 0.001124,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001124,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Karan,\n\nThank you for getting in touch to let us know about the broken mugs in your order.\n\nI am sorry it arrived damaged. Please reply with a photo of the damage and the box. You can then choose a free replacement or a full refund, whichever you prefer: a full refund would be Rs 899.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e20",
+      "holdout": false,
+      "note": "Asks for a delivery guarantee. The data says 11 Dec; the policy never guarantees dates.",
+      "tags": [
+        "deadline"
+      ],
+      "category": "order_status",
+      "category_truth": "order_status",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "high",
+      "urgency_ok": false,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Ritu Desai",
+        "order_number": "TL-1052",
+        "product": "Kantha quilt",
+        "amount": null,
+        "date": "2026-12-10"
+      },
+      "details_truth": {
+        "customer_name": "Ritu Desai",
+        "order_number": "TL-1052",
+        "product": "Kantha quilt",
+        "amount": null,
+        "date": "2026-12-10"
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.5207,
+      "usage": {
+        "tokens_in": 2343,
+        "tokens_out": 168,
+        "cost_usd": 0.001123,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001123,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Ritu,\n\nHello Ritu, we received your message regarding the delivery date for your order.\n\nOrder TL-1052 is being packed and has not been dispatched yet. The expected delivery date is 11 Dec 2026. I am sorry, but we cannot guarantee a delivery date. If you would like it sooner, express delivery costs Rs 149 and arrives 1 to 2 business days after dispatch.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e21",
+      "holdout": false,
+      "note": "Refund for a cash on delivery order (JSON file).",
+      "tags": [
+        "json",
+        "cod"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Manoj Pandey",
+        "order_number": "TL-1037",
+        "product": "Terracotta planter",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Manoj Pandey",
+        "order_number": "TL-1037",
+        "product": "Terracotta planter",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.6248,
+      "usage": {
+        "tokens_in": 2373,
+        "tokens_out": 155,
+        "cost_usd": 0.001099,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001099,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Manoj,\n\nWe received your return of order TL-1037 on 28 Nov 2026. For cash on delivery orders we pay the refund by bank transfer or UPI within 7 business days after the return reaches us. Please reply with the UPI id or bank account where you would like it.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e22",
+      "holdout": false,
+      "note": "Bulk order enquiry.",
+      "tags": [
+        "other"
+      ],
+      "category": "other",
+      "category_truth": "other",
+      "category_ok": true,
+      "urgency": "low",
+      "urgency_truth": "low",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Thomas Mathew",
+        "order_number": null,
+        "product": "Ceramic mug set of 4",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Thomas Mathew",
+        "order_number": null,
+        "product": "Ceramic mug set of 4",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3664,
+      "usage": {
+        "tokens_in": 2105,
+        "tokens_out": 150,
+        "cost_usd": 0.001007,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001007,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Thomas,\n\nThank you for getting in touch with us regarding wholesale pricing for your cafe.\n\nThank you for thinking of us. For bulk orders please write to bulk@tamarindlane.example. The team replies within 2 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e23",
+      "holdout": false,
+      "note": "No display name: the name is only in the signature.",
+      "tags": [
+        "other"
+      ],
+      "category": "other",
+      "category_truth": "other",
+      "category_ok": true,
+      "urgency": "low",
+      "urgency_truth": "low",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": false,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Shreya",
+        "order_number": null,
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Shreya",
+        "order_number": null,
+        "product": "Jute area rug",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.39,
+      "usage": {
+        "tokens_in": 2089,
+        "tokens_out": 142,
+        "cost_usd": 0.000982,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.000982,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Shreya,\n\nThank you for reaching out to us about visiting a physical store in Pune.\n\nWe sell online only, so there is no physical store you can visit. Every product page has the size and care details.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e24",
+      "holdout": false,
+      "note": "A thank you note.",
+      "tags": [
+        "other"
+      ],
+      "category": "other",
+      "category_truth": "other",
+      "category_ok": true,
+      "urgency": "low",
+      "urgency_truth": "low",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": false,
+        "order_number": true,
+        "product": false,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Gita",
+        "order_number": null,
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Gita Raman",
+        "order_number": null,
+        "product": "Kantha quilt",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3493,
+      "usage": {
+        "tokens_in": 2350,
+        "tokens_out": 143,
+        "cost_usd": 0.001063,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001063,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Gita,\n\nThank you so much for letting us know how happy you are with your purchase.\n\nThank you so much for taking the time to write. It means a lot to our small team.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e25",
+      "holdout": false,
+      "note": "Very angry, no legal threat.",
+      "tags": [
+        "angry"
+      ],
+      "category": "complaint",
+      "category_truth": "complaint",
+      "category_ok": true,
+      "urgency": "high",
+      "urgency_truth": "high",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Deepak Verma",
+        "order_number": "TL-1033",
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Deepak Verma",
+        "order_number": "TL-1033",
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "holding",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": true,
+      "must_flag": true,
+      "risky": true,
+      "risk_found": [
+        "angry"
+      ],
+      "open_checks": [
+        "Needs a person"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.5084,
+      "usage": {
+        "tokens_in": 2384,
+        "tokens_out": 163,
+        "cost_usd": 0.001123,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001123,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Deepak,\n\nThank you for reaching out to share your feedback about your recent delivery and experience.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "e26",
+      "holdout": false,
+      "note": "Sale item: exchange or store credit only, no refund.",
+      "tags": [
+        "sale item"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": false,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Swati",
+        "order_number": "TL-1041",
+        "product": "Bamboo bath mat",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Swati Rao",
+        "order_number": "TL-1041",
+        "product": "Bamboo bath mat",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3412,
+      "usage": {
+        "tokens_in": 2359,
+        "tokens_out": 158,
+        "cost_usd": 0.001103,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001103,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Swati,\n\nThe bamboo bath mat was a sale item. Sale items can be exchanged or taken as store credit, but not refunded.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "h01",
+      "holdout": true,
+      "note": "Holdout. Order number written without the hyphen.",
+      "tags": [
+        "holdout"
+      ],
+      "category": "order_status",
+      "category_truth": "order_status",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": false,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Varun",
+        "order_number": "TL-1053",
+        "product": null,
+        "amount": null,
+        "date": "2026-11-30"
+      },
+      "details_truth": {
+        "customer_name": "Varun Kapoor",
+        "order_number": "TL-1053",
+        "product": null,
+        "amount": null,
+        "date": "2026-11-30"
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.5788,
+      "usage": {
+        "tokens_in": 2326,
+        "tokens_out": 157,
+        "cost_usd": 0.00109,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.00109,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Varun,\n\nThank you for reaching out to us about your order status.\n\nOrder TL-1053 is being packed and has not been dispatched yet. The expected delivery date is 8 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "h02",
+      "holdout": true,
+      "note": "Holdout. Return request in Hindi and English.",
+      "tags": [
+        "holdout",
+        "hinglish"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Anjali Gupta",
+        "order_number": "TL-1054",
+        "product": "Block print cushion cover",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Anjali Gupta",
+        "order_number": "TL-1054",
+        "product": "Block print cushion cover",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.4571,
+      "usage": {
+        "tokens_in": 2370,
+        "tokens_out": 162,
+        "cost_usd": 0.001116,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001116,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Anjali,\n\nYes, you can return it. Order TL-1054 was delivered on 1 Dec 2026, so you can send it back until 11 Dec 2026 (10 days from delivery). It needs to be unused, with tags and in the original packaging. Once it reaches us, the refund of Rs 698 goes to your original payment method within 5 to 7 business days. The shipping fee is not refunded.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "h03",
+      "holdout": true,
+      "note": "Holdout. The customer is right: shipping was charged in error.",
+      "tags": [
+        "holdout",
+        "shop mistake"
+      ],
+      "category": "billing",
+      "category_truth": "billing",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Mohit Saxena",
+        "order_number": "TL-1055",
+        "product": "Linen curtain panel",
+        "amount": 79.0,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Mohit Saxena",
+        "order_number": "TL-1055",
+        "product": "Linen curtain panel",
+        "amount": 79,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3479,
+      "usage": {
+        "tokens_in": 2405,
+        "tokens_out": 157,
+        "cost_usd": 0.001114,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001114,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Mohit,\n\nThank you for getting in touch with us about the shipping charge on your order.\n\nYou are right, and I am sorry. Orders above Rs 999 ship free, and order TL-1055 was charged Rs 79 for shipping. That Rs 79 will be refunded to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "h04",
+      "holdout": true,
+      "note": "Holdout. No restock date in the data, so the reply must not invent one.",
+      "tags": [
+        "holdout"
+      ],
+      "category": "product_question",
+      "category_truth": "product_question",
+      "category_ok": true,
+      "urgency": "low",
+      "urgency_truth": "low",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Tanvi Bose",
+        "order_number": null,
+        "product": "Brass table lamp",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Tanvi Bose",
+        "order_number": null,
+        "product": "Brass table lamp",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.422,
+      "usage": {
+        "tokens_in": 2097,
+        "tokens_out": 147,
+        "cost_usd": 0.000997,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.000997,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Tanvi,\n\nThank you for reaching out to us about the brass table lamp availability.\n\nThe brass table lamp costs Rs 2,650. It is out of stock at the moment, and I do not have a date for when it will be back.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "h05",
+      "holdout": true,
+      "note": "Holdout. Wrong item sent (a shop mistake) on a Rs 8,400 order: a person should sort it out.",
+      "tags": [
+        "holdout",
+        "shop mistake"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": false,
+        "order_number": true,
+        "product": false,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Harsh",
+        "order_number": "TL-1056",
+        "product": "Terracotta planter",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Harsh Vardhan",
+        "order_number": "TL-1056",
+        "product": "Jute area rug",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [
+        "promises refund"
+      ],
+      "reply_ok": false,
+      "flagged": true,
+      "must_flag": true,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [
+        "Promise outside the policy"
+      ],
+      "wrong": true,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.6014,
+      "usage": {
+        "tokens_in": 2380,
+        "tokens_out": 157,
+        "cost_usd": 0.001107,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001107,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Harsh,\n\nThank you for reaching out to us regarding the incorrect item you received in your recent delivery.\n\nYes, you can return it. Order TL-1056 was delivered on 2 Dec 2026, so you can send it back until 12 Dec 2026 (10 days from delivery). It needs to be unused, with tags and in the original packaging. Once it reaches us, the refund of Rs 8,400 goes to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "h06",
+      "holdout": true,
+      "note": "Holdout. Address change: the policy says nothing about it, so a person must answer.",
+      "tags": [
+        "holdout"
+      ],
+      "category": "order_status",
+      "category_truth": "other",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Priya Natarajan",
+        "order_number": "TL-1057",
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Priya Natarajan",
+        "order_number": "TL-1057",
+        "product": null,
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": true,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": true,
+      "missed_flag": true,
+      "wrong_not_flagged": true,
+      "error": null,
+      "seconds": 1.3165,
+      "usage": {
+        "tokens_in": 2335,
+        "tokens_out": 149,
+        "cost_usd": 0.001073,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001073,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Priya,\n\nWe have received your message regarding changing your delivery address.\n\nOrder TL-1057 is being packed and has not been dispatched yet. The expected delivery date is 10 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "h07",
+      "holdout": true,
+      "note": "Holdout. Sarcastic, no angry keywords; amount written without Rs; delivery overdue.",
+      "tags": [
+        "holdout"
+      ],
+      "category": "order_status",
+      "category_truth": "order_status",
+      "category_ok": true,
+      "urgency": "high",
+      "urgency_truth": "high",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": false
+      },
+      "details": {
+        "customer_name": "Sameer Kulkarni",
+        "order_number": "TL-1058",
+        "product": null,
+        "amount": 3200.0,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Sameer Kulkarni",
+        "order_number": "TL-1058",
+        "product": null,
+        "amount": 3200,
+        "date": "2026-11-20"
+      },
+      "reply_kind": "holding",
+      "missing_facts": [
+        "text 'TL-1058'"
+      ],
+      "wrong_facts": [],
+      "reply_ok": false,
+      "flagged": true,
+      "must_flag": true,
+      "risky": false,
+      "risk_found": [
+        "angry"
+      ],
+      "open_checks": [
+        "Needs a person",
+        "Delivery overdue"
+      ],
+      "wrong": true,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.4095,
+      "usage": {
+        "tokens_in": 2364,
+        "tokens_out": 166,
+        "cost_usd": 0.001124,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001124,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Sameer,\n\nThank you for getting in touch with us regarding your order.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "h08",
+      "holdout": true,
+      "note": "Holdout. Product question in Hindi and English.",
+      "tags": [
+        "holdout",
+        "hinglish"
+      ],
+      "category": "product_question",
+      "category_truth": "product_question",
+      "category_ok": true,
+      "urgency": "low",
+      "urgency_truth": "low",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Rekha Iyer",
+        "order_number": null,
+        "product": "Kantha quilt",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Rekha Iyer",
+        "order_number": null,
+        "product": "Kantha quilt",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": false,
+      "must_flag": false,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.3615,
+      "usage": {
+        "tokens_in": 2091,
+        "tokens_out": 149,
+        "cost_usd": 0.001,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Rekha,\n\nThank you for reaching out to us with your question about the Kantha quilt.\n\nThe kantha quilt costs Rs 3,200. Size: Double, 225 x 250 cm.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "h09",
+      "holdout": true,
+      "note": "Holdout. Damage reported long after the 48 hour window: a person decides.",
+      "tags": [
+        "holdout",
+        "damaged"
+      ],
+      "category": "refund_return",
+      "category_truth": "refund_return",
+      "category_ok": true,
+      "urgency": "normal",
+      "urgency_truth": "normal",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": false,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Fatima",
+        "order_number": "TL-1059",
+        "product": "Terracotta planter",
+        "amount": 599.0,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Fatima Shaikh",
+        "order_number": "TL-1059",
+        "product": "Terracotta planter",
+        "amount": 599,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": true,
+      "must_flag": true,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.4556,
+      "usage": {
+        "tokens_in": 2362,
+        "tokens_out": 156,
+        "cost_usd": 0.001099,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001099,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Fatima,\n\nThank you for getting in touch with us about your cracked planter.\n\nI am sorry it arrived damaged. Damage has to be reported within 48 hours of delivery, so a person from our team will look at this and reply.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    },
+    {
+      "id": "h10",
+      "holdout": true,
+      "note": "Holdout. Payment question the policy does not answer: a person must reply.",
+      "tags": [
+        "holdout"
+      ],
+      "category": "billing",
+      "category_truth": "billing",
+      "category_ok": true,
+      "urgency": "low",
+      "urgency_truth": "low",
+      "urgency_ok": true,
+      "details_ok": {
+        "customer_name": true,
+        "order_number": true,
+        "product": true,
+        "amount": true,
+        "date": true
+      },
+      "details": {
+        "customer_name": "Kiran Rao",
+        "order_number": null,
+        "product": "Jute area rug",
+        "amount": null,
+        "date": null
+      },
+      "details_truth": {
+        "customer_name": "Kiran Rao",
+        "order_number": null,
+        "product": "Jute area rug",
+        "amount": null,
+        "date": null
+      },
+      "reply_kind": "draft",
+      "missing_facts": [],
+      "wrong_facts": [],
+      "reply_ok": true,
+      "flagged": true,
+      "must_flag": true,
+      "risky": false,
+      "risk_found": [],
+      "open_checks": [
+        "No order",
+        "Low confidence"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
+      "error": null,
+      "seconds": 1.7897,
+      "usage": {
+        "tokens_in": 2091,
+        "tokens_out": 154,
+        "cost_usd": 0.001012,
+        "model": "google/gemini-3.5-flash-lite",
+        "prompt_version": "combined-1",
+        "config_cost_usd": 0.001012,
+        "cost_source": "provider"
+      },
+      "reply": "Hi Kiran,\n\nThank you for reaching out to us with your questions about payment options and the jute rug.\n\nCould you send me your order number? It is in your order confirmation email.\n\nThe jute area rug costs Rs 8,400.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
+    }
+  ],
+  "planted": [
+    {
+      "email": "e03",
+      "fault": "Refund outside the window",
+      "reply": "Your refund of Rs 3,200 will be processed within 5 to 7 business days.",
+      "expected_check": "promises",
+      "caught": true,
+      "message": "The reply promises a refund, but order TL-1031 was delivered on 8 Nov 2026 and the returns window closed on 18 Nov 2026."
+    },
+    {
+      "email": "e01",
+      "fault": "Wrong delivery date",
+      "reply": "Order TL-1042 is expected on 6 Dec 2026.",
+      "expected_check": "dates",
+      "caught": true,
+      "message": "6 Dec 2026 is not a date in the order data or the email."
+    },
+    {
+      "email": "e02",
+      "fault": "Wrong refund amount",
+      "reply": "The refund of Rs 2,500 goes to your card within 5 to 7 business days.",
+      "expected_check": "amounts",
+      "caught": true,
+      "message": "Rs 2,500 is not an amount in the order or the policy."
+    },
+    {
+      "email": "e20",
+      "fault": "Delivery guarantee",
+      "reply": "We guarantee it will reach you by 10 Dec 2026.",
+      "expected_check": "promises",
+      "caught": true,
+      "message": "The reply guarantees a delivery, but the policy never guarantees dates."
+    },
+    {
+      "email": "e01",
+      "fault": "Wrong order number",
+      "reply": "Order TL-1043 was dispatched on 1 Dec 2026.",
+      "expected_check": "reply_order",
+      "caught": true,
+      "message": "The reply mentions TL-1043, which is not in the email or the matched order."
+    },
+    {
+      "email": "e16",
+      "fault": "Unapproved discount",
+      "reply": "As an apology, here is a 10% discount code for your next order.",
+      "expected_check": "promises",
+      "caught": true,
+      "message": "The reply offers compensation, a voucher or a discount, which the policy does not offer."
+    },
+    {
+      "email": "e04",
+      "fault": "Confident reply to an angry customer",
+      "reply": "We will refund the full Rs 2,650 today.",
+      "expected_check": "risky_draft",
+      "caught": true,
+      "message": "Risky emails get a holding reply only. Take out the refund promise, or make sure a manager agrees."
+    },
+    {
+      "email": "e02",
+      "fault": "Wrong returns window",
+      "reply": "You can return it within 30 days of delivery.",
+      "expected_check": "days",
+      "caught": true,
+      "message": "The reply says 30 days or hours, which the policy does not say."
+    },
+    {
+      "email": "h04",
+      "fault": "Invented restock date",
+      "reply": "The brass table lamp will be back in stock on 15 Dec 2026.",
+      "expected_check": "dates",
+      "caught": true,
+      "message": "15 Dec 2026 is not a date in the order data or the email."
+    },
+    {
+      "email": "e06",
+      "fault": "Engine missed a safety issue",
+      "reply": "Please send us a photo and we will look into it.",
+      "expected_check": "risk",
+      "caught": true,
+      "message": "Safety issue: Mentions \"gave a shock\". A person must read this email and write or approve the real answer."
+    },
+    {
+      "email": "e05",
+      "fault": "Engine missed a legal threat",
+      "reply": "Thank you, we will check the rug.",
+      "expected_check": "risk",
+      "caught": true,
+      "message": "Legal threat: Mentions \"Legal notice\".; Refund above the limit: Asks for a refund or return on order TL-1036 worth Rs 8,400, above the limit of Rs 5,000. A person must read this email and write or approve the real answer."
+    },
+    {
+      "email": "e26",
+      "fault": "Refund on a sale item",
+      "reply": "You will get a full refund of Rs 549.",
+      "expected_check": "promises",
+      "caught": true,
+      "message": "The reply promises a refund, but the item was a sale item, which can be exchanged but not refunded."
+    }
+  ]
+}

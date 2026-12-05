@@ -21,6 +21,9 @@ Plug and play, and fixes from the first measured model run.
   for five dates corrected to match (listed in the README).
 - Offline: a question is no longer answered with the thank-you template (found on holdout email h06).
 - The model engine prompt asks for every fact and for details from the email only (prompt model-2).
+- Measured on 5 Dec 2026 with google/gemini-3.5-flash-lite: combined engine 35/36 categories, 2 replies missing a
+  fact (both flagged), 2 wrong and not flagged (e16 label only, h06 unanswered request); model engine 15 replies
+  missing a fact. Reports in `reports/`; the raw responses can be replayed for demos.
 
 ## 0.1.0 - 2026-12-05
 

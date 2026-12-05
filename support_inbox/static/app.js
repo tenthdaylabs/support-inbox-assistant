@@ -369,7 +369,7 @@ function renderBatch(rep) {
   $("#bout").innerHTML = `
   ${rep.replay ? `<div class="replayband">${esc(rep.replay)}. Model ${esc(rep.model || "")}, prompt ${esc(rep.prompt_version || "")}. No model was called for this run.</div>` : ""}
   ${rep.engine === "offline" ? `<div class="caveat"><b>Best case.</b> The offline rules and these samples were written by the same person, and the rules were tuned on e01 to e26.
-    Only the holdout (h01 to h10, marked with a green edge) was not used for tuning: category right on ${ho.category_right} of ${ho.emails} there. Expect lower numbers on real email.</div>` : ""}
+    Only the holdout (h01 to h10, marked with a green edge) was not used for tuning (one fix since, found on h06): category right on ${ho.category_right} of ${ho.emails} there. Expect lower numbers on real email.</div>` : ""}
   <div class="stats">
     ${tile(s.category_right, s.emails, "category right")}
     ${tile(s.urgency_right, s.emails, "urgency right")}
