@@ -1,0 +1,37 @@
+{
+  "id": "e02",
+  "file": "e02.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "refund_return",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Rohan Mehta",
+    "order_number": "TL-1043",
+    "product": "Linen curtain panel",
+    "amount": null,
+    "date": "2026-11-30"
+  },
+  "order": "TL-1043",
+  "facts": [
+    {
+      "date": "2026-12-10"
+    },
+    {
+      "amount": 2380
+    },
+    {
+      "days": 7
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Return inside the 10 day window.",
+  "tags": [
+    "clean"
+  ]
+}

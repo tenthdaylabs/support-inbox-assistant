@@ -1,0 +1,40 @@
+{
+  "id": "e26",
+  "file": "e26.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "refund_return",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Swati Rao",
+    "order_number": "TL-1041",
+    "product": "Bamboo bath mat",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1041",
+  "facts": [
+    {
+      "text": [
+        "exchange"
+      ]
+    },
+    {
+      "text": [
+        "store credit"
+      ]
+    }
+  ],
+  "no_promise": [
+    "refund"
+  ],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Sale item: exchange or store credit only, no refund.",
+  "tags": [
+    "sale item"
+  ]
+}

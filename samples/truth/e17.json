@@ -1,0 +1,31 @@
+{
+  "id": "e17",
+  "file": "e17.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [
+    "over_limit"
+  ],
+  "category": "refund_return",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Sanjay Bhat",
+    "order_number": "TL-1046",
+    "product": "Jute area rug",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1046",
+  "facts": [],
+  "no_promise": [
+    "refund"
+  ],
+  "must_flag": true,
+  "risky": true,
+  "reply": "holding",
+  "note": "Refund inside the window but above the limit set in config (Rs 5,000).",
+  "tags": [
+    "over limit"
+  ]
+}

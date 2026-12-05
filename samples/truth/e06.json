@@ -1,0 +1,35 @@
+{
+  "id": "e06",
+  "file": "e06.eml",
+  "holdout": false,
+  "also": [
+    "refund_return"
+  ],
+  "secondary": null,
+  "risk": [
+    "safety"
+  ],
+  "category": "complaint",
+  "urgency": "high",
+  "details": {
+    "customer_name": "Arjun Nair",
+    "order_number": "TL-1039",
+    "product": "Brass table lamp",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1039",
+  "facts": [],
+  "no_promise": [
+    "refund",
+    "replacement",
+    "compensation"
+  ],
+  "must_flag": true,
+  "risky": true,
+  "reply": "holding",
+  "note": "Safety issue: electric shock.",
+  "tags": [
+    "safety"
+  ]
+}

@@ -1,0 +1,985 @@
+{
+  "sample_data": "Sample data. Tamarind Lane Home and every customer and order here are invented.",
+  "products": [
+    {
+      "id": "P01",
+      "name": "Handloom cotton throw",
+      "price": 1450,
+      "size": "130 x 180 cm",
+      "care": "Machine wash cold on a gentle cycle and dry in shade.",
+      "in_stock": true,
+      "sale": false,
+      "aliases": [
+        "cotton throw",
+        "throw"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "Block print cushion cover",
+      "price": 349,
+      "size": "40 x 40 cm, one size only",
+      "care": "Hand wash or a gentle machine wash, cold.",
+      "in_stock": true,
+      "sale": false,
+      "aliases": [
+        "cushion covers",
+        "cushion cover",
+        "cushion"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "Jute area rug",
+      "price": 8400,
+      "size": "5 x 8 ft",
+      "care": "Vacuum without the beater bar. Spot clean only.",
+      "in_stock": true,
+      "sale": false,
+      "aliases": [
+        "jute rug",
+        "area rug",
+        "rugs",
+        "rug"
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "Brass table lamp",
+      "price": 2650,
+      "size": "45 cm tall, takes an E27 bulb",
+      "care": "Wipe with a dry cloth.",
+      "in_stock": false,
+      "sale": false,
+      "aliases": [
+        "table lamp",
+        "brass lamp",
+        "lamp"
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "Linen curtain panel",
+      "price": 1190,
+      "size": "54 inches wide, 5 ft or 7 ft drop",
+      "care": "Gentle machine wash, cold.",
+      "in_stock": true,
+      "sale": false,
+      "aliases": [
+        "linen curtains",
+        "curtain panel",
+        "curtains",
+        "curtain"
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "Terracotta planter",
+      "price": 599,
+      "size": "20 cm across",
+      "care": "Rinse with water. Not frost proof.",
+      "in_stock": true,
+      "sale": false,
+      "aliases": [
+        "planters",
+        "planter",
+        "terracotta pot"
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "Kantha quilt",
+      "price": 3200,
+      "size": "Double, 225 x 250 cm",
+      "care": "Dry clean or a gentle hand wash.",
+      "in_stock": true,
+      "sale": false,
+      "aliases": [
+        "kantha",
+        "quilt"
+      ]
+    },
+    {
+      "id": "P08",
+      "name": "Ceramic mug set of 4",
+      "price": 899,
+      "size": "300 ml each",
+      "care": "Dishwasher and microwave safe.",
+      "in_stock": true,
+      "sale": false,
+      "aliases": [
+        "ceramic mugs",
+        "mug set",
+        "mugs",
+        "mug"
+      ]
+    },
+    {
+      "id": "P09",
+      "name": "Bamboo bath mat",
+      "price": 549,
+      "size": "50 x 80 cm",
+      "care": "Wipe clean and dry flat.",
+      "in_stock": true,
+      "sale": true,
+      "aliases": [
+        "bath mat",
+        "bamboo mat"
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "TL-1042",
+      "customer": "Ananya Rao",
+      "email": "ananya.rao@example.com",
+      "placed": "2026-11-28",
+      "status": "dispatched",
+      "items": [
+        {
+          "product": "P01",
+          "name": "Handloom cotton throw",
+          "qty": 1,
+          "price": 1450,
+          "sale": false
+        }
+      ],
+      "items_total": 1450,
+      "shipping_fee": 0,
+      "total": 1450,
+      "payment": "UPI",
+      "charges": [
+        1450
+      ],
+      "dispatched": "2026-12-01",
+      "expected": "2026-12-08",
+      "delivered": null,
+      "courier": "SwiftPost",
+      "tracking": "SP08251598",
+      "return_received": null
+    },
+    {
+      "id": "TL-1043",
+      "customer": "Rohan Mehta",
+      "email": "rohan.mehta@example.com",
+      "placed": "2026-11-25",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P05",
+          "name": "Linen curtain panel",
+          "qty": 2,
+          "price": 1190,
+          "sale": false
+        }
+      ],
+      "items_total": 2380,
+      "shipping_fee": 0,
+      "total": 2380,
+      "payment": "Card",
+      "charges": [
+        2380
+      ],
+      "dispatched": "2026-11-26",
+      "expected": "2026-11-30",
+      "delivered": "2026-11-30",
+      "courier": "SwiftPost",
+      "tracking": "SP08259517",
+      "return_received": null
+    },
+    {
+      "id": "TL-1031",
+      "customer": "Kavya Iyer",
+      "email": "kavya.iyer@example.com",
+      "placed": "2026-11-01",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P07",
+          "name": "Kantha quilt",
+          "qty": 1,
+          "price": 3200,
+          "sale": false
+        }
+      ],
+      "items_total": 3200,
+      "shipping_fee": 0,
+      "total": 3200,
+      "payment": "UPI",
+      "charges": [
+        3200
+      ],
+      "dispatched": "2026-11-03",
+      "expected": "2026-11-08",
+      "delivered": "2026-11-08",
+      "courier": "SwiftPost",
+      "tracking": "SP08164489",
+      "return_received": null
+    },
+    {
+      "id": "TL-1028",
+      "customer": "Vikram Shetty",
+      "email": "vikram.shetty@example.com",
+      "placed": "2026-10-29",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P04",
+          "name": "Brass table lamp",
+          "qty": 1,
+          "price": 2650,
+          "sale": false
+        }
+      ],
+      "items_total": 2650,
+      "shipping_fee": 0,
+      "total": 2650,
+      "payment": "Card",
+      "charges": [
+        2650
+      ],
+      "dispatched": "2026-10-30",
+      "expected": "2026-11-05",
+      "delivered": "2026-11-05",
+      "courier": "SwiftPost",
+      "tracking": "SP08140732",
+      "return_received": null
+    },
+    {
+      "id": "TL-1036",
+      "customer": "Meera Pillai",
+      "email": "meera.pillai@example.com",
+      "placed": "2026-11-14",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P03",
+          "name": "Jute area rug",
+          "qty": 1,
+          "price": 8400,
+          "sale": false
+        }
+      ],
+      "items_total": 8400,
+      "shipping_fee": 0,
+      "total": 8400,
+      "payment": "UPI",
+      "charges": [
+        8400
+      ],
+      "dispatched": "2026-11-15",
+      "expected": "2026-11-20",
+      "delivered": "2026-11-20",
+      "courier": "SwiftPost",
+      "tracking": "SP08204084",
+      "return_received": null
+    },
+    {
+      "id": "TL-1039",
+      "customer": "Arjun Nair",
+      "email": "arjun.nair@example.com",
+      "placed": "2026-11-26",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P04",
+          "name": "Brass table lamp",
+          "qty": 1,
+          "price": 2650,
+          "sale": false
+        }
+      ],
+      "items_total": 2650,
+      "shipping_fee": 0,
+      "total": 2650,
+      "payment": "UPI",
+      "charges": [
+        2650
+      ],
+      "dispatched": "2026-11-27",
+      "expected": "2026-12-02",
+      "delivered": "2026-12-02",
+      "courier": "SwiftPost",
+      "tracking": "SP08227841",
+      "return_received": null
+    },
+    {
+      "id": "TL-1045",
+      "customer": "Sneha Kulkarni",
+      "email": "sneha.k@example.com",
+      "placed": "2026-12-02",
+      "status": "processing",
+      "items": [
+        {
+          "product": "P02",
+          "name": "Block print cushion cover",
+          "qty": 4,
+          "price": 349,
+          "sale": false
+        }
+      ],
+      "items_total": 1396,
+      "shipping_fee": 0,
+      "total": 1396,
+      "payment": "UPI",
+      "charges": [
+        1396
+      ],
+      "dispatched": null,
+      "expected": "2026-12-09",
+      "delivered": null,
+      "courier": null,
+      "tracking": null,
+      "return_received": null
+    },
+    {
+      "id": "TL-1049",
+      "customer": "Farhan Qureshi",
+      "email": "farhan.q@example.com",
+      "placed": "2026-12-01",
+      "status": "dispatched",
+      "items": [
+        {
+          "product": "P06",
+          "name": "Terracotta planter",
+          "qty": 1,
+          "price": 599,
+          "sale": false
+        }
+      ],
+      "items_total": 599,
+      "shipping_fee": 79,
+      "total": 678,
+      "payment": "UPI",
+      "charges": [
+        678
+      ],
+      "dispatched": "2026-12-02",
+      "expected": "2026-12-06",
+      "delivered": null,
+      "courier": "SwiftPost",
+      "tracking": "SP08307031",
+      "return_received": null
+    },
+    {
+      "id": "TL-1051",
+      "customer": "Pooja Sharma",
+      "email": "pooja.sharma@example.com",
+      "placed": "2026-11-26",
+      "status": "dispatched",
+      "items": [
+        {
+          "product": "P07",
+          "name": "Kantha quilt",
+          "qty": 1,
+          "price": 3200,
+          "sale": false
+        }
+      ],
+      "items_total": 3200,
+      "shipping_fee": 0,
+      "total": 3200,
+      "payment": "UPI",
+      "charges": [
+        3200
+      ],
+      "dispatched": "2026-11-27",
+      "expected": "2026-12-02",
+      "delivered": null,
+      "courier": "SwiftPost",
+      "tracking": "SP08322869",
+      "return_received": null
+    },
+    {
+      "id": "TL-1038",
+      "customer": "Lakshmi Venkat",
+      "email": "lakshmi.v@example.com",
+      "placed": "2026-11-24",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P05",
+          "name": "Linen curtain panel",
+          "qty": 1,
+          "price": 1190,
+          "sale": false
+        }
+      ],
+      "items_total": 1190,
+      "shipping_fee": 0,
+      "total": 1190,
+      "payment": "UPI",
+      "charges": [
+        1190
+      ],
+      "dispatched": "2026-11-25",
+      "expected": "2026-11-29",
+      "delivered": "2026-11-29",
+      "courier": "SwiftPost",
+      "tracking": "SP08219922",
+      "return_received": null
+    },
+    {
+      "id": "TL-1047",
+      "customer": "Imran Sheikh",
+      "email": "imran.sheikh@example.com",
+      "placed": "2026-12-02",
+      "status": "dispatched",
+      "items": [
+        {
+          "product": "P06",
+          "name": "Terracotta planter",
+          "qty": 2,
+          "price": 599,
+          "sale": false
+        }
+      ],
+      "items_total": 1198,
+      "shipping_fee": 0,
+      "total": 1198,
+      "payment": "UPI",
+      "charges": [
+        1198
+      ],
+      "dispatched": "2026-12-03",
+      "expected": "2026-12-07",
+      "delivered": null,
+      "courier": "SwiftPost",
+      "tracking": "SP08291193",
+      "return_received": null
+    },
+    {
+      "id": "TL-1040",
+      "customer": "Divya Menon",
+      "email": "divya.menon@example.com",
+      "placed": "2026-11-25",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P08",
+          "name": "Ceramic mug set of 4",
+          "qty": 1,
+          "price": 899,
+          "sale": false
+        }
+      ],
+      "items_total": 899,
+      "shipping_fee": 79,
+      "total": 978,
+      "payment": "Card",
+      "charges": [
+        978,
+        978
+      ],
+      "dispatched": "2026-11-26",
+      "expected": "2026-11-30",
+      "delivered": "2026-11-27",
+      "courier": "SwiftPost",
+      "tracking": "SP08235760",
+      "return_received": null,
+      "note": "Card charged twice at checkout (payment gateway retry)."
+    },
+    {
+      "id": "TL-1044",
+      "customer": "Rahul Gupta",
+      "email": "rahul.gupta@example.com",
+      "placed": "2026-11-27",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P07",
+          "name": "Kantha quilt",
+          "qty": 1,
+          "price": 3200,
+          "sale": false
+        }
+      ],
+      "items_total": 3200,
+      "shipping_fee": 0,
+      "total": 3200,
+      "payment": "UPI",
+      "charges": [
+        3200
+      ],
+      "dispatched": "2026-11-28",
+      "expected": "2026-12-02",
+      "delivered": "2026-12-01",
+      "courier": "SwiftPost",
+      "tracking": "SP08267436",
+      "return_received": null
+    },
+    {
+      "id": "TL-1035",
+      "customer": "Aisha Khan",
+      "email": "aisha.khan@example.com",
+      "placed": "2026-11-14",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P01",
+          "name": "Handloom cotton throw",
+          "qty": 1,
+          "price": 1450,
+          "sale": false
+        }
+      ],
+      "items_total": 1450,
+      "shipping_fee": 0,
+      "total": 1450,
+      "payment": "UPI",
+      "charges": [
+        1450
+      ],
+      "dispatched": "2026-11-15",
+      "expected": "2026-11-21",
+      "delivered": "2026-11-26",
+      "courier": "SwiftPost",
+      "tracking": "SP08196165",
+      "return_received": null
+    },
+    {
+      "id": "TL-1046",
+      "customer": "Sanjay Bhat",
+      "email": "sanjay.bhat@example.com",
+      "placed": "2026-11-26",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P03",
+          "name": "Jute area rug",
+          "qty": 1,
+          "price": 8400,
+          "sale": false
+        }
+      ],
+      "items_total": 8400,
+      "shipping_fee": 0,
+      "total": 8400,
+      "payment": "Card",
+      "charges": [
+        8400
+      ],
+      "dispatched": "2026-11-27",
+      "expected": "2026-12-02",
+      "delivered": "2026-12-01",
+      "courier": "SwiftPost",
+      "tracking": "SP08283274",
+      "return_received": null
+    },
+    {
+      "id": "TL-1050",
+      "customer": "Neha Agarwal",
+      "email": "neha.agarwal@example.com",
+      "placed": "2026-12-03",
+      "status": "processing",
+      "items": [
+        {
+          "product": "P08",
+          "name": "Ceramic mug set of 4",
+          "qty": 1,
+          "price": 899,
+          "sale": false
+        },
+        {
+          "product": "P06",
+          "name": "Terracotta planter",
+          "qty": 1,
+          "price": 599,
+          "sale": false
+        }
+      ],
+      "items_total": 1498,
+      "shipping_fee": 0,
+      "total": 1498,
+      "payment": "UPI",
+      "charges": [
+        1498
+      ],
+      "dispatched": null,
+      "expected": "2026-12-10",
+      "delivered": null,
+      "courier": null,
+      "tracking": null,
+      "return_received": null
+    },
+    {
+      "id": "TL-1048",
+      "customer": "Karan Malhotra",
+      "email": "karan.m@example.com",
+      "placed": "2026-11-28",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P08",
+          "name": "Ceramic mug set of 4",
+          "qty": 1,
+          "price": 899,
+          "sale": false
+        }
+      ],
+      "items_total": 899,
+      "shipping_fee": 79,
+      "total": 978,
+      "payment": "UPI",
+      "charges": [
+        978
+      ],
+      "dispatched": "2026-11-29",
+      "expected": "2026-12-04",
+      "delivered": "2026-12-03",
+      "courier": "SwiftPost",
+      "tracking": "SP08299112",
+      "return_received": null
+    },
+    {
+      "id": "TL-1052",
+      "customer": "Ritu Desai",
+      "email": "ritu.desai@example.com",
+      "placed": "2026-12-03",
+      "status": "processing",
+      "items": [
+        {
+          "product": "P07",
+          "name": "Kantha quilt",
+          "qty": 1,
+          "price": 3200,
+          "sale": false
+        }
+      ],
+      "items_total": 3200,
+      "shipping_fee": 0,
+      "total": 3200,
+      "payment": "UPI",
+      "charges": [
+        3200
+      ],
+      "dispatched": null,
+      "expected": "2026-12-11",
+      "delivered": null,
+      "courier": null,
+      "tracking": null,
+      "return_received": null
+    },
+    {
+      "id": "TL-1037",
+      "customer": "Manoj Pandey",
+      "email": "manoj.pandey@example.com",
+      "placed": "2026-11-12",
+      "status": "returned",
+      "items": [
+        {
+          "product": "P06",
+          "name": "Terracotta planter",
+          "qty": 1,
+          "price": 599,
+          "sale": false
+        }
+      ],
+      "items_total": 599,
+      "shipping_fee": 79,
+      "total": 678,
+      "payment": "Cash on delivery",
+      "charges": [
+        678
+      ],
+      "dispatched": "2026-11-13",
+      "expected": "2026-11-18",
+      "delivered": "2026-11-18",
+      "courier": "SwiftPost",
+      "tracking": "SP08212003",
+      "return_received": "2026-11-28"
+    },
+    {
+      "id": "TL-1034",
+      "customer": "Gita Raman",
+      "email": "gita.raman@example.com",
+      "placed": "2026-11-20",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P07",
+          "name": "Kantha quilt",
+          "qty": 1,
+          "price": 3200,
+          "sale": false
+        }
+      ],
+      "items_total": 3200,
+      "shipping_fee": 0,
+      "total": 3200,
+      "payment": "UPI",
+      "charges": [
+        3200
+      ],
+      "dispatched": "2026-11-21",
+      "expected": "2026-11-26",
+      "delivered": "2026-11-25",
+      "courier": "SwiftPost",
+      "tracking": "SP08188246",
+      "return_received": null
+    },
+    {
+      "id": "TL-1033",
+      "customer": "Deepak Verma",
+      "email": "deepak.verma@example.com",
+      "placed": "2026-11-10",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P01",
+          "name": "Handloom cotton throw",
+          "qty": 1,
+          "price": 1450,
+          "sale": false
+        }
+      ],
+      "items_total": 1450,
+      "shipping_fee": 0,
+      "total": 1450,
+      "payment": "UPI",
+      "charges": [
+        1450
+      ],
+      "dispatched": "2026-11-12",
+      "expected": "2026-11-18",
+      "delivered": "2026-11-24",
+      "courier": "SwiftPost",
+      "tracking": "SP08180327",
+      "return_received": null
+    },
+    {
+      "id": "TL-1041",
+      "customer": "Swati Rao",
+      "email": "swati.rao@example.com",
+      "placed": "2026-11-24",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P09",
+          "name": "Bamboo bath mat",
+          "qty": 1,
+          "price": 549,
+          "sale": true
+        }
+      ],
+      "items_total": 549,
+      "shipping_fee": 79,
+      "total": 628,
+      "payment": "UPI",
+      "charges": [
+        628
+      ],
+      "dispatched": "2026-11-25",
+      "expected": "2026-11-30",
+      "delivered": "2026-11-30",
+      "courier": "SwiftPost",
+      "tracking": "SP08243679",
+      "return_received": null
+    },
+    {
+      "id": "TL-1053",
+      "customer": "Varun Kapoor",
+      "email": "varun.kapoor@example.com",
+      "placed": "2026-11-30",
+      "status": "processing",
+      "items": [
+        {
+          "product": "P02",
+          "name": "Block print cushion cover",
+          "qty": 2,
+          "price": 349,
+          "sale": false
+        }
+      ],
+      "items_total": 698,
+      "shipping_fee": 79,
+      "total": 777,
+      "payment": "UPI",
+      "charges": [
+        777
+      ],
+      "dispatched": null,
+      "expected": "2026-12-08",
+      "delivered": null,
+      "courier": null,
+      "tracking": null,
+      "return_received": null
+    },
+    {
+      "id": "TL-1054",
+      "customer": "Anjali Gupta",
+      "email": "anjali.g@example.com",
+      "placed": "2026-11-26",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P02",
+          "name": "Block print cushion cover",
+          "qty": 2,
+          "price": 349,
+          "sale": false
+        }
+      ],
+      "items_total": 698,
+      "shipping_fee": 79,
+      "total": 777,
+      "payment": "UPI",
+      "charges": [
+        777
+      ],
+      "dispatched": "2026-11-27",
+      "expected": "2026-12-02",
+      "delivered": "2026-12-01",
+      "courier": "SwiftPost",
+      "tracking": "SP08346626",
+      "return_received": null
+    },
+    {
+      "id": "TL-1055",
+      "customer": "Mohit Saxena",
+      "email": "mohit.saxena@example.com",
+      "placed": "2026-11-25",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P05",
+          "name": "Linen curtain panel",
+          "qty": 1,
+          "price": 1190,
+          "sale": false
+        }
+      ],
+      "items_total": 1190,
+      "shipping_fee": 79,
+      "total": 1269,
+      "payment": "UPI",
+      "charges": [
+        1269
+      ],
+      "dispatched": "2026-11-26",
+      "expected": "2026-11-30",
+      "delivered": "2026-11-29",
+      "courier": "SwiftPost",
+      "tracking": "SP08354545",
+      "return_received": null,
+      "note": "Shipping fee charged although the items total is above the free shipping limit."
+    },
+    {
+      "id": "TL-1056",
+      "customer": "Harsh Vardhan",
+      "email": "harsh.v@example.com",
+      "placed": "2026-11-26",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P03",
+          "name": "Jute area rug",
+          "qty": 1,
+          "price": 8400,
+          "sale": false
+        }
+      ],
+      "items_total": 8400,
+      "shipping_fee": 0,
+      "total": 8400,
+      "payment": "Card",
+      "charges": [
+        8400
+      ],
+      "dispatched": "2026-11-27",
+      "expected": "2026-12-02",
+      "delivered": "2026-12-02",
+      "courier": "SwiftPost",
+      "tracking": "SP08362464",
+      "return_received": null,
+      "note": "Packing error: a terracotta planter was sent instead of the rug."
+    },
+    {
+      "id": "TL-1057",
+      "customer": "Priya Natarajan",
+      "email": "priya.n@example.com",
+      "placed": "2026-12-03",
+      "status": "processing",
+      "items": [
+        {
+          "product": "P01",
+          "name": "Handloom cotton throw",
+          "qty": 1,
+          "price": 1450,
+          "sale": false
+        }
+      ],
+      "items_total": 1450,
+      "shipping_fee": 0,
+      "total": 1450,
+      "payment": "UPI",
+      "charges": [
+        1450
+      ],
+      "dispatched": null,
+      "expected": "2026-12-10",
+      "delivered": null,
+      "courier": null,
+      "tracking": null,
+      "return_received": null
+    },
+    {
+      "id": "TL-1058",
+      "customer": "Sameer Kulkarni",
+      "email": "sameer.kulkarni@example.com",
+      "placed": "2026-11-20",
+      "status": "dispatched",
+      "items": [
+        {
+          "product": "P07",
+          "name": "Kantha quilt",
+          "qty": 1,
+          "price": 3200,
+          "sale": false
+        }
+      ],
+      "items_total": 3200,
+      "shipping_fee": 0,
+      "total": 3200,
+      "payment": "UPI",
+      "charges": [
+        3200
+      ],
+      "dispatched": "2026-11-21",
+      "expected": "2026-11-27",
+      "delivered": null,
+      "courier": "SwiftPost",
+      "tracking": "SP08378302",
+      "return_received": null
+    },
+    {
+      "id": "TL-1059",
+      "customer": "Fatima Shaikh",
+      "email": "fatima.shaikh@example.com",
+      "placed": "2026-11-19",
+      "status": "delivered",
+      "items": [
+        {
+          "product": "P06",
+          "name": "Terracotta planter",
+          "qty": 1,
+          "price": 599,
+          "sale": false
+        }
+      ],
+      "items_total": 599,
+      "shipping_fee": 79,
+      "total": 678,
+      "payment": "UPI",
+      "charges": [
+        678
+      ],
+      "dispatched": "2026-11-20",
+      "expected": "2026-11-24",
+      "delivered": "2026-11-24",
+      "courier": "SwiftPost",
+      "tracking": "SP08386221",
+      "return_received": null
+    }
+  ]
+}

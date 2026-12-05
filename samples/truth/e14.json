@@ -1,0 +1,38 @@
+{
+  "id": "e14",
+  "file": "e14.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "product_question",
+  "urgency": "low",
+  "details": {
+    "customer_name": "Nikhil Joshi",
+    "order_number": null,
+    "product": "Handloom cotton throw",
+    "amount": null,
+    "date": null
+  },
+  "order": null,
+  "facts": [
+    {
+      "text": [
+        "130 x 180"
+      ]
+    },
+    {
+      "text": [
+        "machine wash"
+      ]
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Product question, no order.",
+  "tags": [
+    "clean"
+  ]
+}

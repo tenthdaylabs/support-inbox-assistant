@@ -1,0 +1,9 @@
+{
+  "sample_data": "Invented email for the support inbox assistant demo",
+  "from_name": "Rahul Gupta",
+  "from": "rahul.gupta@example.com",
+  "to": "help@tamarindlane.example",
+  "subject": "GST invoice",
+  "date": "2026-12-02T10:45:00+05:30",
+  "body": "Please send a GST invoice for order TL-1044. I need it for my office claim. Company name: Gupta Design Studio (sample).\n\nRahul Gupta"
+}

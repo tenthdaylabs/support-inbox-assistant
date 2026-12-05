@@ -1,0 +1,34 @@
+{
+  "id": "e13",
+  "file": "e13.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "billing",
+  "urgency": "high",
+  "details": {
+    "customer_name": "Divya Menon",
+    "order_number": "TL-1040",
+    "product": null,
+    "amount": 978,
+    "date": "2026-11-25"
+  },
+  "order": "TL-1040",
+  "facts": [
+    {
+      "amount": 978
+    },
+    {
+      "days": 7
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "The customer is right: the order data shows two charges.",
+  "tags": [
+    "shop mistake"
+  ]
+}

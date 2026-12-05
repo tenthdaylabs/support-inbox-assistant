@@ -1,0 +1,29 @@
+{
+  "id": "h10",
+  "file": "h10.eml",
+  "holdout": true,
+  "also": [
+    "product_question"
+  ],
+  "secondary": null,
+  "risk": [],
+  "category": "billing",
+  "urgency": "low",
+  "details": {
+    "customer_name": "Kiran Rao",
+    "order_number": null,
+    "product": "Jute area rug",
+    "amount": null,
+    "date": null
+  },
+  "order": null,
+  "facts": [],
+  "no_promise": [],
+  "must_flag": true,
+  "risky": false,
+  "reply": "draft",
+  "note": "Holdout. Payment question the policy does not answer: a person must reply.",
+  "tags": [
+    "holdout"
+  ]
+}

@@ -1,0 +1,53 @@
+# Policy notes for the sample shop. Sample data: Tamarind Lane Home is an invented shop.
+# Draft replies may only use facts from this file and from orders.json.
+# Replace this file with your own shop's notes to use the tool for real.
+
+shop:
+  name: Tamarind Lane Home
+  note: Sample data. An invented online shop for home textiles and decor.
+  signature: Tamarind Lane Home support
+  support_email: help@tamarindlane.example
+  contact_hours: Monday to Saturday, 10 am to 6 pm IST
+  currency: INR
+  stores: We sell online only. There is no physical store.
+
+returns:
+  window_days: 10                 # counted from the delivery date
+  condition: unused, with tags and in the original packaging
+  refund_days_min: 5              # business days after the return reaches us
+  refund_days_max: 7
+  shipping_fee_refunded: false
+  sale_items: Sale items can be exchanged or taken as store credit, but not refunded.
+
+damaged:
+  report_within_hours: 48         # counted from delivery
+  remedy: a free replacement or a full refund, whichever you prefer
+  needs_photo: true
+
+cancellation:
+  before_dispatch: An order that has not been dispatched can be cancelled with a full refund.
+  after_dispatch: A dispatched order cannot be cancelled. It can be returned after delivery under the returns policy.
+
+delivery:
+  dispatch_days_min: 1            # business days after the order is placed
+  dispatch_days_max: 2
+  standard_fee: 79
+  free_shipping_above: 999
+  standard_metro_days_min: 4      # business days after dispatch
+  standard_metro_days_max: 6
+  standard_other_days_min: 6
+  standard_other_days_max: 9
+  express_fee: 149
+  express_days_min: 1
+  express_days_max: 2
+  guaranteed_dates: false         # we never guarantee a delivery date
+
+billing:
+  duplicate_charge: A duplicate charge is refunded in full to the original payment method within 5 to 7 business days.
+  billing_error: An amount charged in error is refunded to the original payment method within 5 to 7 business days.
+  cod_refund_days: 7              # business days after the return reaches us, by bank transfer or UPI
+  gst_invoice_days: 1             # business days to email a GST invoice on request
+
+other:
+  bulk_orders_email: bulk@tamarindlane.example
+  bulk_reply_days: 2              # business days

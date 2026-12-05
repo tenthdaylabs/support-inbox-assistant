@@ -1,0 +1,29 @@
+{
+  "id": "h06",
+  "file": "h06.eml",
+  "holdout": true,
+  "also": [
+    "order_status"
+  ],
+  "secondary": null,
+  "risk": [],
+  "category": "other",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Priya Natarajan",
+    "order_number": "TL-1057",
+    "product": null,
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1057",
+  "facts": [],
+  "no_promise": [],
+  "must_flag": true,
+  "risky": false,
+  "reply": "draft",
+  "note": "Holdout. Address change: the policy says nothing about it, so a person must answer.",
+  "tags": [
+    "holdout"
+  ]
+}

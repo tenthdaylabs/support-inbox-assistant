@@ -1,0 +1,42 @@
+{
+  "id": "e21",
+  "file": "e21.json",
+  "holdout": false,
+  "also": [
+    "billing"
+  ],
+  "secondary": null,
+  "risk": [],
+  "category": "refund_return",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Manoj Pandey",
+    "order_number": "TL-1037",
+    "product": "Terracotta planter",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1037",
+  "facts": [
+    {
+      "date": "2026-11-28"
+    },
+    {
+      "days": 7
+    },
+    {
+      "text": [
+        "UPI"
+      ]
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Refund for a cash on delivery order (JSON file).",
+  "tags": [
+    "json",
+    "cod"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "h04",
+  "file": "h04.eml",
+  "holdout": true,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "product_question",
+  "urgency": "low",
+  "details": {
+    "customer_name": "Tanvi Bose",
+    "order_number": null,
+    "product": "Brass table lamp",
+    "amount": null,
+    "date": null
+  },
+  "order": null,
+  "facts": [
+    {
+      "text": [
+        "not in stock",
+        "out of stock"
+      ]
+    }
+  ],
+  "no_promise": [
+    "guarantee"
+  ],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Holdout. No restock date in the data, so the reply must not invent one.",
+  "tags": [
+    "holdout"
+  ]
+}

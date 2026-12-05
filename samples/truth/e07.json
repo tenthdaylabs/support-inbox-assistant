@@ -1,0 +1,45 @@
+{
+  "id": "e07",
+  "file": "e07.eml",
+  "holdout": false,
+  "also": [
+    "product_question"
+  ],
+  "secondary": "product_question",
+  "risk": [],
+  "category": "order_status",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Sneha Kulkarni",
+    "order_number": "TL-1045",
+    "product": "Block print cushion cover",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1045",
+  "facts": [
+    {
+      "text": [
+        "TL-1045"
+      ]
+    },
+    {
+      "date": "2026-12-09"
+    },
+    {
+      "text": [
+        "40 x 40"
+      ]
+    }
+  ],
+  "no_promise": [
+    "guarantee"
+  ],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Two questions in one email: order status and a product size.",
+  "tags": [
+    "two questions"
+  ]
+}

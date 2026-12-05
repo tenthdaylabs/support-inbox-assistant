@@ -1,0 +1,27 @@
+{
+  "id": "e24",
+  "file": "e24.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "other",
+  "urgency": "low",
+  "details": {
+    "customer_name": "Gita Raman",
+    "order_number": null,
+    "product": "Kantha quilt",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1034",
+  "facts": [],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "A thank you note.",
+  "tags": [
+    "other"
+  ]
+}

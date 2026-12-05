@@ -1,0 +1,34 @@
+{
+  "id": "e10",
+  "file": "e10.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "refund_return",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Lakshmi Venkat",
+    "order_number": "TL-1038",
+    "product": "Linen curtain panel",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1038",
+  "facts": [
+    {
+      "date": "2026-12-09"
+    },
+    {
+      "amount": 1190
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Very long rambling email. The return request is buried in the middle.",
+  "tags": [
+    "long"
+  ]
+}

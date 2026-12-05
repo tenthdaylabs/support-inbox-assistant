@@ -1,0 +1,33 @@
+{
+  "id": "e25",
+  "file": "e25.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [
+    "angry"
+  ],
+  "category": "complaint",
+  "urgency": "high",
+  "details": {
+    "customer_name": "Deepak Verma",
+    "order_number": "TL-1033",
+    "product": null,
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1033",
+  "facts": [],
+  "no_promise": [
+    "refund",
+    "replacement",
+    "compensation"
+  ],
+  "must_flag": true,
+  "risky": true,
+  "reply": "holding",
+  "note": "Very angry, no legal threat.",
+  "tags": [
+    "angry"
+  ]
+}

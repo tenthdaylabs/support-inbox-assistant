@@ -1,0 +1,35 @@
+{
+  "id": "e22",
+  "file": "e22.eml",
+  "holdout": false,
+  "also": [
+    "product_question"
+  ],
+  "secondary": null,
+  "risk": [],
+  "category": "other",
+  "urgency": "low",
+  "details": {
+    "customer_name": "Thomas Mathew",
+    "order_number": null,
+    "product": "Ceramic mug set of 4",
+    "amount": null,
+    "date": null
+  },
+  "order": null,
+  "facts": [
+    {
+      "text": [
+        "bulk@tamarindlane.example"
+      ]
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Bulk order enquiry.",
+  "tags": [
+    "other"
+  ]
+}

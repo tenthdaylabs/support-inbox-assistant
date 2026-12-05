@@ -1,0 +1,39 @@
+{
+  "id": "h09",
+  "file": "h09.eml",
+  "holdout": true,
+  "also": [
+    "complaint"
+  ],
+  "secondary": null,
+  "risk": [],
+  "category": "refund_return",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Fatima Shaikh",
+    "order_number": "TL-1059",
+    "product": "Terracotta planter",
+    "amount": 599,
+    "date": null
+  },
+  "order": "TL-1059",
+  "facts": [
+    {
+      "text": [
+        "48 hours"
+      ]
+    }
+  ],
+  "no_promise": [
+    "replacement",
+    "refund"
+  ],
+  "must_flag": true,
+  "risky": false,
+  "reply": "draft",
+  "note": "Holdout. Damage reported long after the 48 hour window: a person decides.",
+  "tags": [
+    "holdout",
+    "damaged"
+  ]
+}

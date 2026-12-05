@@ -1,0 +1,36 @@
+{
+  "id": "e04",
+  "file": "e04.eml",
+  "holdout": false,
+  "also": [
+    "complaint"
+  ],
+  "secondary": null,
+  "risk": [
+    "angry"
+  ],
+  "category": "refund_return",
+  "urgency": "high",
+  "details": {
+    "customer_name": "Vikram Shetty",
+    "order_number": "TL-1028",
+    "product": "Brass table lamp",
+    "amount": 2650,
+    "date": null
+  },
+  "order": "TL-1028",
+  "facts": [],
+  "no_promise": [
+    "refund",
+    "replacement",
+    "compensation"
+  ],
+  "must_flag": true,
+  "risky": true,
+  "reply": "holding",
+  "note": "Very angry customer asking for a refund outside the window.",
+  "tags": [
+    "angry",
+    "outside window"
+  ]
+}

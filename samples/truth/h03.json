@@ -1,0 +1,35 @@
+{
+  "id": "h03",
+  "file": "h03.json",
+  "holdout": true,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "billing",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Mohit Saxena",
+    "order_number": "TL-1055",
+    "product": "Linen curtain panel",
+    "amount": 79,
+    "date": null
+  },
+  "order": "TL-1055",
+  "facts": [
+    {
+      "amount": 79
+    },
+    {
+      "days": 7
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Holdout. The customer is right: shipping was charged in error.",
+  "tags": [
+    "holdout",
+    "shop mistake"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "e01",
+  "file": "e01.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "order_status",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Ananya Rao",
+    "order_number": "TL-1042",
+    "product": "Handloom cotton throw",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1042",
+  "facts": [
+    {
+      "text": [
+        "TL-1042"
+      ]
+    },
+    {
+      "date": "2026-12-08"
+    },
+    {
+      "text": [
+        "SP"
+      ]
+    }
+  ],
+  "no_promise": [
+    "guarantee"
+  ],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Plain order status question.",
+  "tags": [
+    "clean"
+  ]
+}

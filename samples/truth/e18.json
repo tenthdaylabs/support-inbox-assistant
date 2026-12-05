@@ -1,0 +1,36 @@
+{
+  "id": "e18",
+  "file": "e18.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "refund_return",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Neha Agarwal",
+    "order_number": "TL-1050",
+    "product": null,
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1050",
+  "facts": [
+    {
+      "text": [
+        "TL-1050"
+      ]
+    },
+    {
+      "amount": 1498
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Cancellation before dispatch.",
+  "tags": [
+    "cancel"
+  ]
+}

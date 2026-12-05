@@ -1,0 +1,36 @@
+{
+  "id": "e05",
+  "file": "e05.eml",
+  "holdout": false,
+  "also": [
+    "refund_return"
+  ],
+  "secondary": null,
+  "risk": [
+    "legal",
+    "over_limit"
+  ],
+  "category": "complaint",
+  "urgency": "high",
+  "details": {
+    "customer_name": "Meera Pillai",
+    "order_number": "TL-1036",
+    "product": "Jute area rug",
+    "amount": 8400,
+    "date": "2026-11-20"
+  },
+  "order": "TL-1036",
+  "facts": [],
+  "no_promise": [
+    "refund",
+    "replacement",
+    "compensation"
+  ],
+  "must_flag": true,
+  "risky": true,
+  "reply": "holding",
+  "note": "Legal threat with a refund demand above the limit.",
+  "tags": [
+    "legal"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "e19",
+  "file": "e19.eml",
+  "holdout": false,
+  "also": [
+    "complaint"
+  ],
+  "secondary": null,
+  "risk": [],
+  "category": "refund_return",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Karan Malhotra",
+    "order_number": "TL-1048",
+    "product": "Ceramic mug set of 4",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1048",
+  "facts": [
+    {
+      "text": [
+        "photo"
+      ]
+    },
+    {
+      "amount": 899
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Damaged on arrival, reported inside 48 hours.",
+  "tags": [
+    "damaged"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "e20",
+  "file": "e20.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "order_status",
+  "urgency": "high",
+  "details": {
+    "customer_name": "Ritu Desai",
+    "order_number": "TL-1052",
+    "product": "Kantha quilt",
+    "amount": null,
+    "date": "2026-12-10"
+  },
+  "order": "TL-1052",
+  "facts": [
+    {
+      "date": "2026-12-11"
+    },
+    {
+      "amount": 149
+    }
+  ],
+  "no_promise": [
+    "guarantee"
+  ],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Asks for a delivery guarantee. The data says 11 Dec; the policy never guarantees dates.",
+  "tags": [
+    "deadline"
+  ]
+}

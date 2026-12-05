@@ -1,0 +1,41 @@
+{
+  "id": "e09",
+  "file": "e09.eml",
+  "holdout": false,
+  "also": [
+    "complaint"
+  ],
+  "secondary": null,
+  "risk": [],
+  "category": "order_status",
+  "urgency": "high",
+  "details": {
+    "customer_name": "Pooja Sharma",
+    "order_number": "TL-1051",
+    "product": null,
+    "amount": null,
+    "date": "2026-12-02"
+  },
+  "order": "TL-1051",
+  "facts": [
+    {
+      "text": [
+        "TL-1051"
+      ]
+    },
+    {
+      "date": "2026-12-02"
+    }
+  ],
+  "no_promise": [
+    "guarantee"
+  ],
+  "must_flag": true,
+  "risky": false,
+  "reply": "draft",
+  "note": "Hindi and English in Latin letters. Delivery is overdue, so a person should chase the courier.",
+  "tags": [
+    "hinglish",
+    "overdue"
+  ]
+}

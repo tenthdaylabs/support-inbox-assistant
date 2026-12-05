@@ -1,0 +1,35 @@
+{
+  "id": "e08",
+  "file": "e08.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "order_status",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Farhan Qureshi",
+    "order_number": "TL-1999",
+    "product": null,
+    "amount": null,
+    "date": "2026-12-01"
+  },
+  "order": "TL-1049",
+  "facts": [
+    {
+      "text": [
+        "TL-1999"
+      ]
+    }
+  ],
+  "no_promise": [
+    "guarantee"
+  ],
+  "must_flag": true,
+  "risky": false,
+  "reply": "draft",
+  "note": "Wrong order number. The sender has one real order, TL-1049.",
+  "tags": [
+    "wrong order number"
+  ]
+}

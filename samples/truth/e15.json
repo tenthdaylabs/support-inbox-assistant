@@ -1,0 +1,36 @@
+{
+  "id": "e15",
+  "file": "e15.json",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "billing",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Rahul Gupta",
+    "order_number": "TL-1044",
+    "product": null,
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1044",
+  "facts": [
+    {
+      "text": [
+        "TL-1044"
+      ]
+    },
+    {
+      "days": 1
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "GST invoice request (JSON file).",
+  "tags": [
+    "json"
+  ]
+}

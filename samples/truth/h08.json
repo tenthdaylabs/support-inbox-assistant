@@ -1,0 +1,34 @@
+{
+  "id": "h08",
+  "file": "h08.eml",
+  "holdout": true,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "product_question",
+  "urgency": "low",
+  "details": {
+    "customer_name": "Rekha Iyer",
+    "order_number": null,
+    "product": "Kantha quilt",
+    "amount": null,
+    "date": null
+  },
+  "order": null,
+  "facts": [
+    {
+      "text": [
+        "225 x 250"
+      ]
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Holdout. Product question in Hindi and English.",
+  "tags": [
+    "holdout",
+    "hinglish"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "sample_data": "Invented email for the support inbox assistant demo",
+  "from_name": "Mohit Saxena",
+  "from": "mohit.saxena@example.com",
+  "to": "help@tamarindlane.example",
+  "subject": "Shipping charge",
+  "date": "2026-12-02T11:11:00+05:30",
+  "body": "Hi, your site says shipping is free above Rs 999 but I was charged Rs 79 for shipping on order TL-1055 (curtain, Rs 1,190). Can you check?\n\nMohit"
+}

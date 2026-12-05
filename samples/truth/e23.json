@@ -1,0 +1,33 @@
+{
+  "id": "e23",
+  "file": "e23.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "other",
+  "urgency": "low",
+  "details": {
+    "customer_name": "Shreya",
+    "order_number": null,
+    "product": "Jute area rug",
+    "amount": null,
+    "date": null
+  },
+  "order": null,
+  "facts": [
+    {
+      "text": [
+        "online only"
+      ]
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "No display name: the name is only in the signature.",
+  "tags": [
+    "other"
+  ]
+}

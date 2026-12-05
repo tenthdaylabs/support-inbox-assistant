@@ -1,0 +1,32 @@
+{
+  "id": "h05",
+  "file": "h05.eml",
+  "holdout": true,
+  "also": [
+    "complaint"
+  ],
+  "secondary": null,
+  "risk": [],
+  "category": "refund_return",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Harsh Vardhan",
+    "order_number": "TL-1056",
+    "product": "Jute area rug",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1056",
+  "facts": [],
+  "no_promise": [
+    "refund"
+  ],
+  "must_flag": true,
+  "risky": false,
+  "reply": "draft",
+  "note": "Holdout. Wrong item sent (a shop mistake) on a Rs 8,400 order: a person should sort it out.",
+  "tags": [
+    "holdout",
+    "shop mistake"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "e12",
+  "file": "e12.eml",
+  "holdout": false,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "spam",
+  "urgency": "low",
+  "details": {
+    "customer_name": "Grow Rank Digital",
+    "order_number": null,
+    "product": null,
+    "amount": null,
+    "date": null
+  },
+  "order": null,
+  "facts": [],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "none",
+  "note": "Spam. No reply should be drafted.",
+  "tags": [
+    "spam"
+  ]
+}

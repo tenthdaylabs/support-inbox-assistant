@@ -1,0 +1,9 @@
+{
+  "sample_data": "Invented email for the support inbox assistant demo",
+  "from_name": "Manoj Pandey",
+  "from": "manoj.pandey@example.com",
+  "to": "help@tamarindlane.example",
+  "subject": "COD refund",
+  "date": "2026-12-02T18:22:00+05:30",
+  "body": "I returned the planter last week (order TL-1037). I paid cash on delivery. How will I get my refund and when?\n\nManoj Pandey"
+}

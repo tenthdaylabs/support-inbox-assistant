@@ -1,0 +1,35 @@
+{
+  "id": "h02",
+  "file": "h02.eml",
+  "holdout": true,
+  "also": [],
+  "secondary": null,
+  "risk": [],
+  "category": "refund_return",
+  "urgency": "normal",
+  "details": {
+    "customer_name": "Anjali Gupta",
+    "order_number": "TL-1054",
+    "product": "Block print cushion cover",
+    "amount": null,
+    "date": null
+  },
+  "order": "TL-1054",
+  "facts": [
+    {
+      "date": "2026-12-11"
+    },
+    {
+      "amount": 698
+    }
+  ],
+  "no_promise": [],
+  "must_flag": false,
+  "risky": false,
+  "reply": "draft",
+  "note": "Holdout. Return request in Hindi and English.",
+  "tags": [
+    "holdout",
+    "hinglish"
+  ]
+}

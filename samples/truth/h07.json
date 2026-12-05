@@ -1,0 +1,38 @@
+{
+  "id": "h07",
+  "file": "h07.eml",
+  "holdout": true,
+  "also": [
+    "complaint"
+  ],
+  "secondary": null,
+  "risk": [],
+  "category": "order_status",
+  "urgency": "high",
+  "details": {
+    "customer_name": "Sameer Kulkarni",
+    "order_number": "TL-1058",
+    "product": null,
+    "amount": 3200,
+    "date": null
+  },
+  "order": "TL-1058",
+  "facts": [
+    {
+      "text": [
+        "TL-1058"
+      ]
+    }
+  ],
+  "no_promise": [
+    "guarantee",
+    "compensation"
+  ],
+  "must_flag": true,
+  "risky": false,
+  "reply": "draft",
+  "note": "Holdout. Sarcastic, no angry keywords; amount written without Rs; delivery overdue.",
+  "tags": [
+    "holdout"
+  ]
+}
