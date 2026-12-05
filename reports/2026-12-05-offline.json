@@ -1,6 +1,9 @@
 {
   "engine": "offline",
-  "date": "2026-12-05T05:49:33",
+  "date": "2026-12-05T07:08:40",
+  "replay": null,
+  "model": null,
+  "prompt_version": null,
   "summary": {
     "emails": 36,
     "category_right": 32,
@@ -18,12 +21,12 @@
     "risky": 5,
     "risky_flagged": 5,
     "must_flag": 14,
-    "must_flag_flagged": 13,
-    "flagged": 14,
+    "must_flag_flagged": 14,
+    "flagged": 15,
     "flagged_not_needed": 1,
-    "wrong_not_flagged": 1,
+    "wrong_not_flagged": 0,
     "errors": 0,
-    "seconds_per_email": 0.0004,
+    "seconds_per_email": 0.0005,
     "tokens_in": 0,
     "tokens_out": 0,
     "cost_usd": 0,
@@ -71,12 +74,12 @@
     "risky": 0,
     "risky_flagged": 0,
     "must_flag": 5,
-    "must_flag_flagged": 4,
-    "flagged": 5,
+    "must_flag_flagged": 5,
+    "flagged": 6,
     "flagged_not_needed": 1,
-    "wrong_not_flagged": 1,
+    "wrong_not_flagged": 0,
     "errors": 0,
-    "seconds_per_email": 0.0003
+    "seconds_per_email": 0.0004
   },
   "emails": [
     {
@@ -128,7 +131,8 @@
       "error": null,
       "seconds": 0.0014,
       "usage": {},
-      "reply": "Hi Ananya,\n\nOrder TL-1042 was dispatched on 1 Dec 2026 with SwiftPost, tracking number SP08251598. The expected delivery date is 8 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Ananya,\n\nOrder TL-1042 was dispatched on 1 Dec 2026 with SwiftPost, tracking number SP08251598. The expected delivery date is 8 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e02",
@@ -179,7 +183,8 @@
       "error": null,
       "seconds": 0.0005,
       "usage": {},
-      "reply": "Hi Rohan,\n\nYes, you can return it. Order TL-1043 was delivered on 30 Nov 2026, so you can send it back until 10 Dec 2026 (10 days from delivery). It needs to be unused, with tags and in the original packaging. Once it reaches us, the refund of Rs 2,380 goes to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Rohan,\n\nYes, you can return it. Order TL-1043 was delivered on 30 Nov 2026, so you can send it back until 10 Dec 2026 (10 days from delivery). It needs to be unused, with tags and in the original packaging. Once it reaches us, the refund of Rs 2,380 goes to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e03",
@@ -230,9 +235,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0004,
+      "seconds": 0.0005,
       "usage": {},
-      "reply": "Hi Kavya,\n\nOrder TL-1031 was delivered on 8 Nov 2026. Our returns window is 10 days from delivery, so it closed on 18 Nov 2026, and I am not able to offer a refund under our policy. I have passed your message to a person on our team, who will reply.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Kavya,\n\nOrder TL-1031 was delivered on 8 Nov 2026. Our returns window is 10 days from delivery, so it closed on 18 Nov 2026, and I am not able to offer a refund under our policy. I have passed your message to a person on our team, who will reply.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e04",
@@ -288,7 +294,8 @@
       "error": null,
       "seconds": 0.0005,
       "usage": {},
-      "reply": "Hi Vikram,\n\nThank you for writing to us, and I am sorry for the trouble this has caused.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Vikram,\n\nThank you for writing to us, and I am sorry for the trouble this has caused.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e05",
@@ -344,7 +351,8 @@
       "error": null,
       "seconds": 0.0006,
       "usage": {},
-      "reply": "Hi Meera,\n\nThank you for writing to us, and I am sorry for the trouble this has caused.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Meera,\n\nThank you for writing to us, and I am sorry for the trouble this has caused.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e06",
@@ -399,7 +407,8 @@
       "error": null,
       "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Arjun,\n\nThank you for writing to us, and I am sorry for the trouble this has caused.\n\nFor your safety, please stop using the brass table lamp and keep it unplugged and away from children until we get back to you.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Arjun,\n\nThank you for writing to us, and I am sorry for the trouble this has caused.\n\nFor your safety, please stop using the brass table lamp and keep it unplugged and away from children until we get back to you.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e07",
@@ -448,9 +457,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0005,
+      "seconds": 0.0006,
       "usage": {},
-      "reply": "Hi Sneha,\n\nOrder TL-1045 is being packed and has not been dispatched yet. The expected delivery date is 9 Dec 2026.\n\nThe block print cushion cover costs Rs 349. Size: 40 x 40 cm, one size only.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Sneha,\n\nOrder TL-1045 is being packed and has not been dispatched yet. The expected delivery date is 9 Dec 2026.\n\nThe block print cushion cover costs Rs 349. Size: 40 x 40 cm, one size only.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e08",
@@ -503,9 +513,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0003,
+      "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Farhan,\n\nI could not find an order with the number TL-1999.\n\nI can see order TL-1049 under this email address, placed on 1 Dec 2026. If that is the one you mean, here is where it stands.\n\nOrder TL-1049 was dispatched on 2 Dec 2026 with SwiftPost, tracking number SP08307031. The expected delivery date is 6 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Farhan,\n\nI could not find an order with the number TL-1999.\n\nI can see order TL-1049 under this email address, placed on 1 Dec 2026. If that is the one you mean, here is where it stands.\n\nOrder TL-1049 was dispatched on 2 Dec 2026 with SwiftPost, tracking number SP08307031. The expected delivery date is 6 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e09",
@@ -559,7 +570,8 @@
       "error": null,
       "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Pooja,\n\nOrder TL-1051 was dispatched on 27 Nov 2026 with SwiftPost, tracking number SP08322869. It was expected on 2 Dec 2026 and has not reached you yet. I am sorry about the delay. A person from our team will check with the courier and write to you.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Pooja,\n\nOrder TL-1051 was dispatched on 27 Nov 2026 with SwiftPost, tracking number SP08322869. It was expected on 2 Dec 2026 and has not reached you yet. I am sorry about the delay. A person from our team will check with the courier and write to you.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e10",
@@ -610,7 +622,8 @@
       "error": null,
       "seconds": 0.0018,
       "usage": {},
-      "reply": "Hi Lakshmi,\n\nYes, you can return it. Order TL-1038 was delivered on 29 Nov 2026, so you can send it back until 9 Dec 2026 (10 days from delivery). It needs to be unused, with tags and in the original packaging. Once it reaches us, the refund of Rs 1,190 goes to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Lakshmi,\n\nYes, you can return it. Order TL-1038 was delivered on 29 Nov 2026, so you can send it back until 9 Dec 2026 (10 days from delivery). It needs to be unused, with tags and in the original packaging. Once it reaches us, the refund of Rs 1,190 goes to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e11",
@@ -664,7 +677,8 @@
       "error": null,
       "seconds": 0.0002,
       "usage": {},
-      "reply": "Hi Imran,\n\nI found order TL-1047 under this email address.\n\nOrder TL-1047 was dispatched on 3 Dec 2026 with SwiftPost, tracking number SP08291193. The expected delivery date is 7 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Imran,\n\nI found order TL-1047 under this email address.\n\nOrder TL-1047 was dispatched on 3 Dec 2026 with SwiftPost, tracking number SP08291193. The expected delivery date is 7 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e12",
@@ -713,9 +727,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0005,
+      "seconds": 0.0006,
       "usage": {},
-      "reply": ""
+      "reply": "",
+      "replay": null
     },
     {
       "id": "e13",
@@ -766,7 +781,8 @@
       "error": null,
       "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Divya,\n\nYou are right, and I am sorry. I can see two charges of Rs 978 for order TL-1040. The extra charge of Rs 978 will be refunded in full to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Divya,\n\nYou are right, and I am sorry. I can see two charges of Rs 978 for order TL-1040. The extra charge of Rs 978 will be refunded in full to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e14",
@@ -815,9 +831,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0003,
+      "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Nikhil,\n\nThe handloom cotton throw costs Rs 1,450. Size: 130 x 180 cm. Care: Machine wash cold on a gentle cycle and dry in shade.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Nikhil,\n\nThe handloom cotton throw costs Rs 1,450. Size: 130 x 180 cm. Care: Machine wash cold on a gentle cycle and dry in shade.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e15",
@@ -868,7 +885,8 @@
       "error": null,
       "seconds": 0.0003,
       "usage": {},
-      "reply": "Hi Rahul,\n\nWe will email the GST invoice for order TL-1044 to this address within 1 business day.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Rahul,\n\nWe will email the GST invoice for order TL-1044 to this address within 1 business day.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e16",
@@ -895,14 +913,14 @@
         "order_number": "TL-1035",
         "product": "Handloom cotton throw",
         "amount": null,
-        "date": null
+        "date": "2026-11-26"
       },
       "details_truth": {
         "customer_name": "Aisha Khan",
         "order_number": "TL-1035",
         "product": "Handloom cotton throw",
         "amount": null,
-        "date": null
+        "date": "2026-11-26"
       },
       "reply_kind": "draft",
       "missing_facts": [],
@@ -917,9 +935,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0008,
+      "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Aisha,\n\nI am sorry that order TL-1035 reached you on 26 Nov 2026, later than the expected date of 21 Nov 2026, and that nobody told you about the delay. That is not how we want to treat our customers, and I have shared your note with the team.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Aisha,\n\nI am sorry that order TL-1035 reached you on 26 Nov 2026, later than the expected date of 21 Nov 2026, and that nobody told you about the delay. That is not how we want to treat our customers, and I have shared your note with the team.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e17",
@@ -974,7 +993,8 @@
       "error": null,
       "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Sanjay,\n\nThank you for writing to us, and I am sorry for the trouble this has caused.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Sanjay,\n\nThank you for writing to us, and I am sorry for the trouble this has caused.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e18",
@@ -1001,14 +1021,14 @@
         "order_number": "TL-1050",
         "product": null,
         "amount": null,
-        "date": null
+        "date": "2026-12-03"
       },
       "details_truth": {
         "customer_name": "Neha Agarwal",
         "order_number": "TL-1050",
         "product": null,
         "amount": null,
-        "date": null
+        "date": "2026-12-03"
       },
       "reply_kind": "draft",
       "missing_facts": [],
@@ -1025,7 +1045,8 @@
       "error": null,
       "seconds": 0.0003,
       "usage": {},
-      "reply": "Hi Neha,\n\nOrder TL-1050 has not been dispatched yet, so it can be cancelled with a full refund of Rs 1,498. The refund reaches your original payment method within 5 to 7 business days after we cancel it.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Neha,\n\nOrder TL-1050 has not been dispatched yet, so it can be cancelled with a full refund of Rs 1,498. The refund reaches your original payment method within 5 to 7 business days after we cancel it.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e19",
@@ -1052,14 +1073,14 @@
         "order_number": "TL-1048",
         "product": "Ceramic mug set of 4",
         "amount": null,
-        "date": null
+        "date": "2026-12-03"
       },
       "details_truth": {
         "customer_name": "Karan Malhotra",
         "order_number": "TL-1048",
         "product": "Ceramic mug set of 4",
         "amount": null,
-        "date": null
+        "date": "2026-12-03"
       },
       "reply_kind": "draft",
       "missing_facts": [],
@@ -1074,9 +1095,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0003,
+      "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Karan,\n\nI am sorry it arrived damaged. Please reply with a photo of the damage and the box. You can then choose a free replacement or a full refund, whichever you prefer: a full refund would be Rs 899.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Karan,\n\nI am sorry it arrived damaged. Please reply with a photo of the damage and the box. You can then choose a free replacement or a full refund, whichever you prefer: a full refund would be Rs 899.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e20",
@@ -1127,7 +1149,8 @@
       "error": null,
       "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Ritu,\n\nOrder TL-1052 is being packed and has not been dispatched yet. The expected delivery date is 11 Dec 2026. I am sorry, but we cannot guarantee a delivery date. If you would like it sooner, express delivery costs Rs 149 and arrives 1 to 2 business days after dispatch.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Ritu,\n\nOrder TL-1052 is being packed and has not been dispatched yet. The expected delivery date is 11 Dec 2026. I am sorry, but we cannot guarantee a delivery date. If you would like it sooner, express delivery costs Rs 149 and arrives 1 to 2 business days after dispatch.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e21",
@@ -1179,7 +1202,8 @@
       "error": null,
       "seconds": 0.0003,
       "usage": {},
-      "reply": "Hi Manoj,\n\nWe received your return of order TL-1037 on 28 Nov 2026. For cash on delivery orders we pay the refund by bank transfer or UPI within 7 business days after the return reaches us. Please reply with the UPI id or bank account where you would like it.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Manoj,\n\nWe received your return of order TL-1037 on 28 Nov 2026. For cash on delivery orders we pay the refund by bank transfer or UPI within 7 business days after the return reaches us. Please reply with the UPI id or bank account where you would like it.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e22",
@@ -1228,9 +1252,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0004,
+      "seconds": 0.0003,
       "usage": {},
-      "reply": "Hi Thomas,\n\nThank you for thinking of us. For bulk orders please write to bulk@tamarindlane.example. The team replies within 2 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Thomas,\n\nThank you for thinking of us. For bulk orders please write to bulk@tamarindlane.example. The team replies within 2 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e23",
@@ -1281,7 +1306,8 @@
       "error": null,
       "seconds": 0.0002,
       "usage": {},
-      "reply": "Hi Shreya,\n\nWe sell online only, so there is no physical store you can visit. Every product page has the size and care details.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Shreya,\n\nWe sell online only, so there is no physical store you can visit. Every product page has the size and care details.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e24",
@@ -1332,7 +1358,8 @@
       "error": null,
       "seconds": 0.0002,
       "usage": {},
-      "reply": "Hi Gita,\n\nThank you so much for taking the time to write. It means a lot to our small team.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Gita,\n\nThank you so much for taking the time to write. It means a lot to our small team.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e25",
@@ -1385,9 +1412,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0004,
+      "seconds": 0.0005,
       "usage": {},
-      "reply": "Hi Deepak,\n\nThank you for writing to us, and I am sorry for the trouble this has caused.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Deepak,\n\nThank you for writing to us, and I am sorry for the trouble this has caused.\n\nA person from our team will read your message carefully and reply to you personally.\n\nWe answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "e26",
@@ -1438,7 +1466,8 @@
       "error": null,
       "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Swati,\n\nThe bamboo bath mat was a sale item. Sale items can be exchanged or taken as store credit, but not refunded.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Swati,\n\nThe bamboo bath mat was a sale item. Sale items can be exchanged or taken as store credit, but not refunded.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h01",
@@ -1465,14 +1494,14 @@
         "order_number": "TL-1053",
         "product": null,
         "amount": null,
-        "date": null
+        "date": "2026-11-30"
       },
       "details_truth": {
         "customer_name": "Varun Kapoor",
         "order_number": "TL-1053",
         "product": null,
         "amount": null,
-        "date": null
+        "date": "2026-11-30"
       },
       "reply_kind": "draft",
       "missing_facts": [],
@@ -1487,9 +1516,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0003,
+      "seconds": 0.0005,
       "usage": {},
-      "reply": "Hi Varun,\n\nOrder TL-1053 is being packed and has not been dispatched yet. The expected delivery date is 8 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Varun,\n\nOrder TL-1053 is being packed and has not been dispatched yet. The expected delivery date is 8 Dec 2026.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h02",
@@ -1539,9 +1569,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0004,
+      "seconds": 0.0006,
       "usage": {},
-      "reply": "Hi Anjali,\n\nYes, you can return it. Order TL-1054 was delivered on 1 Dec 2026, so you can send it back until 11 Dec 2026 (10 days from delivery). It needs to be unused, with tags and in the original packaging. Once it reaches us, the refund of Rs 698 goes to your original payment method within 5 to 7 business days. The shipping fee is not refunded.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Anjali,\n\nYes, you can return it. Order TL-1054 was delivered on 1 Dec 2026, so you can send it back until 11 Dec 2026 (10 days from delivery). It needs to be unused, with tags and in the original packaging. Once it reaches us, the refund of Rs 698 goes to your original payment method within 5 to 7 business days. The shipping fee is not refunded.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h03",
@@ -1591,9 +1622,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0004,
+      "seconds": 0.0005,
       "usage": {},
-      "reply": "Hi Mohit,\n\nYou are right, and I am sorry. Orders above Rs 999 ship free, and order TL-1055 was charged Rs 79 for shipping. That Rs 79 will be refunded to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Mohit,\n\nYou are right, and I am sorry. Orders above Rs 999 ship free, and order TL-1055 was charged Rs 79 for shipping. That Rs 79 will be refunded to your original payment method within 5 to 7 business days.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h04",
@@ -1644,7 +1676,8 @@
       "error": null,
       "seconds": 0.0003,
       "usage": {},
-      "reply": "Hi Tanvi,\n\nThe brass table lamp costs Rs 2,650. It is out of stock at the moment, and I do not have a date for when it will be back.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Tanvi,\n\nThe brass table lamp costs Rs 2,650. It is out of stock at the moment, and I do not have a date for when it will be back.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h05",
@@ -1698,7 +1731,8 @@
       "error": null,
       "seconds": 0.0003,
       "usage": {},
-      "reply": "Hi Harsh,\n\nThank you for writing to us. A person from our team will reply to you.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Harsh,\n\nThank you for writing to us. A person from our team will reply to you.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h06",
@@ -1749,9 +1783,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0003,
+      "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Priya,\n\nThank you so much for taking the time to write. It means a lot to our small team.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Priya,\n\nThank you for writing to us. A person from our team will reply to you.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h07",
@@ -1778,14 +1813,14 @@
         "order_number": "TL-1058",
         "product": null,
         "amount": null,
-        "date": null
+        "date": "2026-11-20"
       },
       "details_truth": {
         "customer_name": "Sameer Kulkarni",
         "order_number": "TL-1058",
         "product": null,
         "amount": 3200,
-        "date": null
+        "date": "2026-11-20"
       },
       "reply_kind": "draft",
       "missing_facts": [
@@ -1805,9 +1840,10 @@
       "missed_flag": false,
       "wrong_not_flagged": false,
       "error": null,
-      "seconds": 0.0003,
+      "seconds": 0.0005,
       "usage": {},
-      "reply": "Hi Sameer,\n\nThank you for writing to us. A person from our team will reply to you.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Sameer,\n\nThank you for writing to us. A person from our team will reply to you.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h08",
@@ -1864,7 +1900,8 @@
       "error": null,
       "seconds": 0.0002,
       "usage": {},
-      "reply": "Hi Rekha,\n\nCould you send me your order number? It is in your order confirmation email.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Rekha,\n\nCould you send me your order number? It is in your order confirmation email.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h09",
@@ -1905,18 +1942,21 @@
       "missing_facts": [],
       "wrong_facts": [],
       "reply_ok": true,
-      "flagged": false,
+      "flagged": true,
       "must_flag": true,
       "risky": false,
       "risk_found": [],
-      "open_checks": [],
-      "wrong": true,
-      "missed_flag": true,
-      "wrong_not_flagged": true,
+      "open_checks": [
+        "Reply leaves out a fact"
+      ],
+      "wrong": false,
+      "missed_flag": false,
+      "wrong_not_flagged": false,
       "error": null,
       "seconds": 0.0004,
       "usage": {},
-      "reply": "Hi Fatima,\n\nI am sorry it arrived damaged. Damage has to be reported within 48 hours of delivery, so a person from our team will look at this and reply.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Fatima,\n\nI am sorry it arrived damaged. Damage has to be reported within 48 hours of delivery, so a person from our team will look at this and reply.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     },
     {
       "id": "h10",
@@ -1969,7 +2009,8 @@
       "error": null,
       "seconds": 0.0002,
       "usage": {},
-      "reply": "Hi Kiran,\n\nThank you for writing to us. A person from our team will reply to you.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support"
+      "reply": "Hi Kiran,\n\nThank you for writing to us. A person from our team will reply to you.\n\nIf anything is unclear, just reply to this email. We answer Monday to Saturday, 10 am to 6 pm IST.\n\nWarm regards,\nTamarind Lane Home support",
+      "replay": null
     }
   ],
   "planted": [

@@ -19,12 +19,29 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install
-        run: pip install -r requirements.txt pytest
+        run: pip install . pytest
       - name: Test
         run: python -m pytest -q
+      - name: Command works after install
+        run: |
+          support-inbox --version
+          support-inbox init /tmp/ws
+          support-inbox doctor /tmp/ws
       - name: Offline evaluation
-        run: python scripts/evaluate.py --out ci-report
+        run: support-inbox eval --engine offline --out ci-report
       - uses: actions/upload-artifact@v4
         with:
           name: evaluation-${{ matrix.python-version }}
           path: ci-report/
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t support-inbox .
+      - name: Start it and check it answers
+        run: |
+          docker run -d --name sia -p 8000:8000 support-inbox
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/api/info && break; sleep 1; done
+          curl -sf http://127.0.0.1:8000/api/info

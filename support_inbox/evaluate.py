@@ -6,14 +6,23 @@ import json
 import time
 from datetime import date, datetime
 
-from app import emails as email_io
-from app import facts
-from app.checks import run_checks
-from app.config import ROOT, load_config, shop_paths
-from app.engines.base import DETAIL_FIELDS, get_engine
-from app.shop import Shop
+from support_inbox import emails as email_io
+from support_inbox import facts
+from support_inbox.checks import run_checks
+from support_inbox.config import DEFAULTS, SAMPLES, load_config
+from support_inbox.engines.base import DETAIL_FIELDS, get_engine
+from support_inbox.shop import Shop, make_shop
 
-SAMPLES = ROOT / "samples"
+
+
+def demo_config() -> dict:
+    """The evaluation always runs on the invented sample shop, with the model settings of the current config."""
+    cfg = load_config(DEFAULTS / "settings.yaml")
+    cur = load_config()
+    for k in ("model_engine", "providers", "models"):
+        if k in cur:
+            cfg[k] = cur[k]
+    return cfg
 
 
 def load_truths() -> list[dict]:
@@ -118,8 +127,8 @@ def planted_test(shop: Shop, settings: dict) -> list[dict]:
 
 
 def evaluate(engine_name: str = "offline", progress=None, engine=None) -> dict:
-    cfg = load_config()
-    shop = Shop(*shop_paths(cfg))
+    cfg = demo_config()
+    shop = make_shop(cfg)
     settings = cfg.get("checks", {})
     eng = engine or get_engine(engine_name, shop, cfg)
     truths = load_truths()
@@ -153,7 +162,8 @@ def evaluate(engine_name: str = "offline", progress=None, engine=None) -> dict:
                "risk_found": list(ck["risk"]), "open_checks": [f"{c['label']}" for c in ck["checks"]
                                                                 if c["status"] in ("warn", "fail")],
                "wrong": wrong, "missed_flag": missed_flag, "wrong_not_flagged": wrong and not flagged, "error": err,
-               "seconds": round(secs, 4), "usage": res.get("usage") or {}, "reply": res.get("reply", "")}
+               "seconds": round(secs, 4), "usage": res.get("usage") or {}, "reply": res.get("reply", ""),
+               "replay": res.get("replay")}
         rows.append(row)
         if progress:
             progress(n, len(truths), row)
@@ -186,8 +196,11 @@ def evaluate(engine_name: str = "offline", progress=None, engine=None) -> dict:
     tokens_out = sum(r["usage"].get("tokens_out", 0) for r in rows)
     cost = sum(r["usage"].get("cost_usd", 0) for r in rows)
     planted = planted_test(shop, settings)
+    replay = next((r["replay"] for r in rows if r.get("replay")), None)
     return {
-        "engine": getattr(eng, "label", None) or engine_name, "date": datetime.now().isoformat(timespec="seconds"),
+        "engine": getattr(eng, "label", None) or eng.name, "date": datetime.now().isoformat(timespec="seconds"),
+        "replay": replay, "model": getattr(eng, "model", {}).get("id") if hasattr(eng, "model") else None,
+        "prompt_version": getattr(eng, "prompt_version", None),
         "summary": {**part(rows), "tokens_in": tokens_in, "tokens_out": tokens_out, "cost_usd": round(cost, 6),
                     "planted_faults": len(planted), "planted_caught": sum(p["caught"] for p in planted)},
         "tuned": part([r for r in rows if not r["holdout"]]),
@@ -205,10 +218,16 @@ def to_markdown(rep: dict) -> str:
 
     L = [f"# Evaluation: {rep['engine']} engine, {rep['date'][:10]}", "",
          f"Sample data: {s['emails']} invented emails to an invented shop. Ground truth in `samples/truth/`.", ""]
+    if rep.get("replay"):
+        L += [f"**{rep['replay']}.** No model was called for this report; the tokens and cost are those of the "
+              f"recording.", ""]
+    if rep.get("model"):
+        L += [f"Model: {rep['model']}, prompt version {rep.get('prompt_version')}.", ""]
     if off:
         L += ["**Best case.** The offline rules and the sample emails were written by the same person, and the rules were "
-              "tuned while looking at e01 to e26. Only h01 to h10 (the holdout) were not used for tuning, and ten "
-              "emails is a small holdout. Expect lower numbers on real email.", ""]
+              "tuned while looking at e01 to e26. Only h01 to h10 (the holdout) were not used for tuning (one fix "
+              "since, for h06: a question is not a thank you note), and ten emails is a small holdout. Expect lower "
+              "numbers on real email.", ""]
     L += ["| Measure | All | Tuned (e01-e26) | Holdout (h01-h10) |", "|---|---|---|---|"]
 
     def row(name, f):
@@ -266,3 +285,27 @@ def to_markdown(rep: dict) -> str:
             bits.append("NOT flagged though it must be")
         L.append(f"- **{r['id']}** ({r['note']}): " + "; ".join(bits))
     return "\n".join(L) + "\n"
+
+
+def cli(engine: str = "offline", out: str = "reports") -> int:
+    """Run the evaluation, print one line per email, write reports/<date>-<engine>.md and .json."""
+    import re
+    from pathlib import Path
+
+    def progress(n, total, r):
+        state = "WRONG, not flagged" if r["wrong_not_flagged"] else ("wrong, flagged" if r["wrong"] else "ok")
+        print(f"[{n:2}/{total}] {r['id']}  {str(r['category']):16} {str(r['urgency']):6} "
+              f"{'flagged' if r['flagged'] else '       '}  {state}  {r['seconds']} s", flush=True)
+
+    rep = evaluate(engine, progress=progress)
+    o = Path(out)
+    o.mkdir(parents=True, exist_ok=True)
+    stem = f"{datetime.now().date().isoformat()}-{re.sub(r'[^a-z0-9-]+', '-', engine.lower())}"
+    (o / f"{stem}.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
+    (o / f"{stem}.md").write_text(to_markdown(rep), encoding="utf-8")
+    s = rep["summary"]
+    print(f"\nCategory {s['category_right']}/{s['emails']}, urgency {s['urgency_right']}/{s['emails']}, "
+          f"wrong facts in {s['replies_with_wrong_fact']} replies, risky flagged {s['risky_flagged']}/{s['risky']}, "
+          f"wrong and not flagged {s['wrong_not_flagged']}, planted faults caught {s['planted_caught']}/{s['planted_faults']}.")
+    print(f"Report: {o / stem}.md")
+    return 0

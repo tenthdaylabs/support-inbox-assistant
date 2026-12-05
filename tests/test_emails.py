@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from app import emails
+from support_inbox import emails
 
 
 def test_eml(sample):

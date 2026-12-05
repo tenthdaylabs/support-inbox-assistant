@@ -1,6 +1,6 @@
 from datetime import date
 
-from app import facts
+from support_inbox import facts
 
 
 def test_order_numbers_normalised():
