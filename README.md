@@ -11,6 +11,12 @@ A person approves every reply. **It never sends anything.**
 
 Last verified: 2026-12-05
 
+## Demo
+
+https://github.com/user-attachments/assets/f6e1cf82-7dca-4a22-b146-36685948a768
+
+The full demo, 67 seconds, sample data only. Also on YouTube: https://youtube.com/shorts/KmWoBozGD5M
+
 ## Quick start (two minutes)
 
 You need Python 3.10 or newer.
